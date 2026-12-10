@@ -113,7 +113,7 @@ Vitrine avec les vraies données (y compris les états vides) : **`/design-syste
 | `timeline/` | `Timeline` (alternée sur desktop) |
 | `programme/` | `Programme` (onglets par jour ; cartes « à venir » tant qu'aucune session n'est publiée), `ProgrammeDay`, `ProgrammeFormats` |
 | `speaker/` | `GuestGrid`, `SpeakerCard` |
-| `gallery/` | `Gallery` (mosaïque + visionneuse clavier), `GallerySection`, `VideoGallery` (lecteur « façade ») |
+| `gallery/` | `Gallery` (mosaïque + visionneuse clavier, focus rendu à la vignette), `GallerySection`, `AlbumIndex`, `VideoGallery` (lecteur « façade ») |
 | `presse/` | `ArticleList`, `ArticleCard`, `ArticleBody`, `ArticleSkeleton`, `PressList`, `PressKit` |
 | `participation/` | `ParticipationOptions` (cartes ancrées), `ParticipationSteps` |
 | `business/` | `BusinessForum`, `ForumHistory` |
@@ -148,6 +148,7 @@ L'ordre, les titres et l'affichage de chaque section se règlent dans **`src/dat
 | `/participer` | Profils de participation avec ancres (`#visiteur`, `#exposant`...), démarche en 3 étapes, FAQ pratique (+ JSON-LD), appel au contact |
 | `/presse` | Actualités, revue de presse (liens à retrouver signalés), espace médias (`PressKit`, documents à venir) et accréditation (`#accreditation`) |
 | `/presse/actualites/[slug]` | Actualité prérendue : en-tête, corps en colonne de lecture, lien vers l'édition liée, « À lire aussi », JSON-LD NewsArticle, OpenGraph `article`, présente dans le sitemap |
+| `/galerie` | Index des albums par édition (`AlbumIndex`, couleurs de l'édition, « Photos à venir »), une mosaïque par album rempli (`#album-<année>`), vidéos si disponibles, appel aux photos |
 | `404` | `src/app/not-found.tsx`, page d'erreur aux couleurs du festival |
 
 ## Performance

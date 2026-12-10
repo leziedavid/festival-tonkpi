@@ -2,7 +2,7 @@
 
 import { Icon } from "@iconify/react";
 import Image from "next/image";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { GalleryItem } from "@/types";
 import { cn } from "@/lib/utils";
@@ -22,6 +22,12 @@ export function Gallery({ items, limit, className }: GalleryProps) {
   const visible = limit ? items.slice(0, limit) : items;
   const [index, setIndex] = useState<number | null>(null);
   const current = index === null ? undefined : visible[index];
+  /* À la fermeture, le focus revient sur la vignette de la dernière image affichée. */
+  const thumbnails = useRef<(HTMLButtonElement | null)[]>([]);
+  const lastIndex = useRef(0);
+  useEffect(() => {
+    if (index !== null) lastIndex.current = index;
+  }, [index]);
 
   const go = useCallback(
     (delta: number) => setIndex((i) => (i === null ? i : (i + delta + visible.length) % visible.length)),
@@ -36,6 +42,9 @@ export function Gallery({ items, limit, className }: GalleryProps) {
         {visible.map((item, i) => (
           <li key={item.id} className="break-inside-avoid">
             <button
+              ref={(node) => {
+                thumbnails.current[i] = node;
+              }}
               type="button"
               onClick={() => setIndex(i)}
               className="group relative block w-full overflow-hidden rounded-xl bg-kola-800"
@@ -60,6 +69,10 @@ export function Gallery({ items, limit, className }: GalleryProps) {
       <Dialog open={index !== null} onOpenChange={(open) => !open && setIndex(null)}>
         <DialogContent
           className="max-w-[min(92vw,80rem)] border-none bg-kola-950 p-0 text-kola-50 sm:max-w-[min(92vw,80rem)] [&>button]:top-3 [&>button]:right-3 [&>button]:z-10 [&>button]:rounded-full [&>button]:bg-black/50 [&>button]:p-1.5 [&>button]:text-white"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            thumbnails.current[lastIndex.current]?.focus();
+          }}
           onKeyDown={(event) => {
             if (event.key === "ArrowRight") go(1);
             if (event.key === "ArrowLeft") go(-1);
