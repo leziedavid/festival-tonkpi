@@ -107,6 +107,7 @@ Vitrine avec les vraies données (y compris les états vides) : **`/design-syste
 | Dossier | Composants |
 | --- | --- |
 | `layout/` | `SiteHeader` (transparent → verre au défilement, menu plein écran accessible), `SiteFooter`, `NavLinks` |
+| `culture/` | `CultureChapterHeader`, `CultureTopicSection` (visuel alterné, points clés) |
 | `home/` | `Hero` (image ou vidéo, compte à rebours, CTA), `FestivalIntro`, `RegionIntro`, `CultureHighlights`, `TouristSites` |
 | `initiator/` | `InitiatorSection` (variante `detailed` pour « Le Festival ») |
 | `edition/` | `EditionHero` (identité de l'édition) + `EditionHeroSkeleton`, `EditionCard`, `EditionGrid`, `EditionPager`, `EditionOverview`, `EditionSpeech`, `EditionAwards`, `EditionReview` (bilan + sources) |
@@ -121,6 +122,7 @@ Vitrine avec les vraies données (y compris les états vides) : **`/design-syste
 | `common/` | `Statistics`, `Countdown`, `FAQ` (+ JSON-LD), `Testimonials`, `SponsorGrid`, `Contact`, `CtaBanner`, `PageHeader`, `Breadcrumbs` (+ JSON-LD), `MediaImage`, `StatusBadge`, `EmptyState`, `AppLink`... |
 
 Conventions des sections :
+- `RegionIntro`, `CultureHighlights` et `TouristSites` acceptent un `id` (identifiants uniques par page) ;
 - `PageHeader` accepte `mountainsClassName` : les montagnes prennent la couleur de la section suivante ;
 - toutes acceptent `title`, `eyebrow`, `description`, `tone`, `id` et **`hidden`** (section activable) ;
 - liste vide : `emptyMessage` affiche « à venir » ; `emptyMessage={false}` masque la section ;
@@ -149,6 +151,7 @@ L'ordre, les titres et l'affichage de chaque section se règlent dans **`src/dat
 | `/presse` | Actualités, revue de presse (liens à retrouver signalés), espace médias (`PressKit`, documents à venir) et accréditation (`#accreditation`) |
 | `/presse/actualites/[slug]` | Actualité prérendue : en-tête, corps en colonne de lecture, lien vers l'édition liée, « À lire aussi », JSON-LD NewsArticle, OpenGraph `article`, présente dans le sitemap |
 | `/galerie` | Index des albums par édition (`AlbumIndex`, couleurs de l'édition, « Photos à venir »), une mosaïque par album rempli (`#album-<année>`), vidéos si disponibles, appel aux photos |
+| `/culture-dan` | Sommaire, territoire, puis trois chapitres (`cultureChapters` : un peuple, des arts vivants, une terre) ; une section par rubrique ancrée sur sa clé (`#masques`, `#montagnes`, `#sites`...), sites touristiques, appel au festival |
 | `404` | `src/app/not-found.tsx`, page d'erreur aux couleurs du festival |
 
 ## Performance

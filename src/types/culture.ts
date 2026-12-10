@@ -48,3 +48,13 @@ export interface Region {
   intro: RichText;
   status: VerificationStatus;
 }
+
+/** Chapitre de la page Culture Dan, regroupant plusieurs rubriques. */
+export interface CultureChapter {
+  id: string;
+  title: string;
+  intro: string;
+  /** Icône Solar. */
+  icon: string;
+  topicKeys: CultureTopicKey[];
+}

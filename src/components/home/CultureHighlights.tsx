@@ -17,17 +17,18 @@ export interface CultureHighlightsProps {
   basePath?: string;
   tone?: SectionTone;
   hidden?: boolean;
+  id?: string;
 }
 
 const MOTIFS: MotifVariant[] = ["losanges", "points", "tissage", "montagnes"];
 
 /** Rubriques phares de la culture Dan, en grandes cartes illustrées. */
-export function CultureHighlights({ topics, eyebrow, title, description, link, basePath = "/culture-dan", tone = "dark", hidden }: CultureHighlightsProps) {
+export function CultureHighlights({ topics, eyebrow, title, description, link, basePath = "/culture-dan", tone = "dark", hidden, id = "peuple-dan" }: CultureHighlightsProps) {
   if (topics.length === 0) return null;
   return (
-    <Section tone={tone} hidden={hidden} id="peuple-dan" aria-labelledby="peuple-dan-title">
+    <Section tone={tone} hidden={hidden} id={id} aria-labelledby={`${id}-title`}>
       <SectionHeading
-        id="peuple-dan-title"
+        id={`${id}-title`}
         eyebrow={eyebrow}
         title={title}
         description={description}

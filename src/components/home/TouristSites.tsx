@@ -24,16 +24,17 @@ export interface TouristSitesProps {
   limit?: number;
   tone?: SectionTone;
   hidden?: boolean;
+  id?: string;
 }
 
 /** Sites touristiques du Tonkpi : la première carte en grand format. */
-export function TouristSites({ sites, eyebrow, title, description, link, limit, tone = "sand", hidden }: TouristSitesProps) {
+export function TouristSites({ sites, eyebrow, title, description, link, limit, tone = "sand", hidden, id = "sites-touristiques" }: TouristSitesProps) {
   const visible = limit ? sites.slice(0, limit) : sites;
   if (visible.length === 0) return null;
   return (
-    <Section tone={tone} hidden={hidden} id="region" aria-labelledby="region-title">
+    <Section tone={tone} hidden={hidden} id={id} aria-labelledby={`${id}-title`}>
       <SectionHeading
-        id="region-title"
+        id={`${id}-title`}
         eyebrow={eyebrow}
         title={title}
         description={description}

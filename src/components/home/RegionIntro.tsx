@@ -14,17 +14,18 @@ export interface RegionIntroProps {
   title: string;
   link?: Link;
   hidden?: boolean;
+  id?: string;
 }
 
 /** Présentation du Tonkpi : texte, départements et silhouette des montagnes de Man. */
-export function RegionIntro({ region, eyebrow, title, link, hidden }: RegionIntroProps) {
+export function RegionIntro({ region, eyebrow, title, link, hidden, id = "tonkpi" }: RegionIntroProps) {
   if (hidden) return null;
   return (
-    <section id="tonkpi" aria-labelledby="tonkpi-title" className="tone-forest relative isolate overflow-hidden bg-background pt-20 text-foreground md:pt-32">
+    <section id={id} aria-labelledby={`${id}-title`} className="tone-forest relative isolate overflow-hidden bg-background pt-20 text-foreground md:pt-32">
       <MotifPattern variant="montagnes" fade="radial" color="#e5bb5c" className="-z-10 opacity-[0.07]" />
       <Container className="grid gap-12 pb-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
         <div>
-          <SectionHeading id="tonkpi-title" eyebrow={eyebrow} title={title} size="xl" className="mb-6 md:mb-8" />
+          <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} size="xl" className="mb-6 md:mb-8" />
           <Reveal className="space-y-4 text-lead text-muted-foreground">
             {region.intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>

@@ -1,4 +1,4 @@
-import type { CultureTopic, Region, TouristSite } from "@/types";
+import type { CultureChapter, CultureTopic, Region, TouristSite } from "@/types";
 
 /**
  * Contenus de la page « Culture Dan ».
@@ -241,5 +241,30 @@ export const touristSites: TouristSite[] = [
     kind: "foret",
     description: "Une forêt où les singes sont protégés par la tradition, au contact des habitants.",
     status: "draft",
+  },
+];
+
+/** Organisation éditoriale de la page Culture Dan, en trois chapitres. */
+export const cultureChapters: CultureChapter[] = [
+  {
+    id: "un-peuple",
+    title: "Un peuple",
+    intro: "Une histoire, une organisation sociale et une spiritualité transmises de génération en génération.",
+    icon: "solar:users-group-rounded-linear",
+    topicKeys: ["histoire", "traditions", "croyances", "villages"],
+  },
+  {
+    id: "des-arts",
+    title: "Des arts vivants",
+    intro: "Masques, danses, musiques, parures et saveurs : un patrimoine qui se vit et se partage.",
+    icon: "solar:mask-happly-linear",
+    topicKeys: ["masques", "danse", "musique", "vetements", "fetes", "gastronomie"],
+  },
+  {
+    id: "une-terre",
+    title: "Une terre",
+    intro: "Les montagnes de Man, la forêt et des sites naturels d'exception.",
+    icon: "solar:mountains-linear",
+    topicKeys: ["montagnes", "foret", "sites"],
   },
 ];
