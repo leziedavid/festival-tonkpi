@@ -23,6 +23,10 @@ export interface FestivalInfo {
   /** Année de l'édition mise en avant (Accueil, menu). */
   currentEditionYear: number;
   heroImage?: ImageAsset;
+  /** Images qui se succèdent en fondu dans la bannière d'accueil (la première sert aussi d'image fixe). */
+  heroImages?: ImageAsset[];
+  /** Diptyque de présentation (accueil et page Le Festival). */
+  introImages?: [ImageAsset, ImageAsset];
   heroVideo?: { src: string; poster?: ImageAsset };
   contacts: ContactChannel[];
   socials: SocialLink[];

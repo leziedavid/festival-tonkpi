@@ -4,7 +4,7 @@ import { FestivalIntro } from "@/components/home";
 import { InitiatorSection } from "@/components/initiator";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { getEditionSummaries, getFaq, getFestival, getFestivalStatistics, getInitiator } from "@/services";
+import { getEditionSummaries, getFaq, getFestival, getFestivalStatistics, getInitiator, getPageVisual } from "@/services";
 
 const PATH = "/le-festival";
 const TITLE = "Le Festival";
@@ -27,6 +27,7 @@ export default async function FestivalPage() {
   return (
     <>
       <PageHeader
+        image={await getPageVisual("le-festival")}
         eyebrow={`Depuis ${festival.foundedYear}`}
         title={festival.name}
         description={`${festival.tagline}. Chaque année à ${city}, au cœur de la région du ${region} (${country}).`}
@@ -35,6 +36,7 @@ export default async function FestivalPage() {
       />
 
       <FestivalIntro
+        images={festival.introImages}
         eyebrow="Notre mission"
         title="La culture, moteur du Tonkpi"
         mission={festival.mission}

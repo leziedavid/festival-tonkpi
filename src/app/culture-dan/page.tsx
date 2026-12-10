@@ -5,7 +5,7 @@ import { RegionIntro, TouristSites } from "@/components/home";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import type { MotifVariant } from "@/types";
-import { getCultureChapters, getRegion, getTouristSites } from "@/services";
+import { getCultureChapters, getPageVisual, getRegion, getTouristSites } from "@/services";
 
 const PATH = "/culture-dan";
 const TITLE = "Culture Dan";
@@ -24,6 +24,7 @@ export default async function CultureDanPage() {
   return (
     <>
       <PageHeader
+        image={await getPageVisual("culture-dan")}
         eyebrow="Patrimoine"
         title="La culture Dan"
         description="Au cœur des montagnes de l'Ouest ivoirien, le peuple Dan perpétue un patrimoine d'une richesse exceptionnelle : masques, danses, musiques, savoir-faire et traditions orales."

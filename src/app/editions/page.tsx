@@ -3,7 +3,7 @@ import { EditionGrid } from "@/components/edition";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Timeline } from "@/components/timeline";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { getEditionSummaries, getFestival, getFestivalStatistics, getTimeline } from "@/services";
+import { getEditionSummaries, getFestival, getFestivalStatistics, getPageVisual, getTimeline } from "@/services";
 
 const PATH = "/editions";
 const TITLE = "Les éditions";
@@ -26,6 +26,7 @@ export default async function EditionsPage() {
   return (
     <>
       <PageHeader
+        image={await getPageVisual("editions")}
         eyebrow={first && last ? `${first.year} – ${last.year}` : "Chronologie"}
         title={TITLE}
         description={`Chaque édition du ${festival.name} porte un thème et une identité visuelle propres. Retrouvez ici la mémoire officielle du festival, enrichie au fil des archives.`}

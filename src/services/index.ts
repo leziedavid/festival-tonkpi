@@ -7,3 +7,4 @@ export * from "./media.service";
 export * from "./partners.service";
 export * from "./programme.service";
 export * from "./site.service";
+export * from "./visuals.service";

@@ -4,7 +4,7 @@ import { ParticipationOptions } from "@/components/participation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { getContactShortcuts, getContactSubjects, getFestival } from "@/services";
+import { getContactShortcuts, getContactSubjects, getFestival, getPageVisual } from "@/services";
 
 const PATH = "/contact";
 const TITLE = "Contact";
@@ -22,6 +22,7 @@ export default async function ContactPage() {
   return (
     <>
       <PageHeader
+        image={await getPageVisual("contact")}
         eyebrow="Comité d'organisation"
         title="Contactez-nous"
         description="Une question, un projet de partenariat, une demande d'accréditation ou des archives à partager : écrivez au comité du Festival Tonkpi Nihidaley."

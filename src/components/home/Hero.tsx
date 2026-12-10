@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AppLink } from "@/components/common/AppLink";
 import { Container } from "@/components/common/Container";
 import { Countdown } from "@/components/common/Countdown";
+import { ImageSlideshow } from "@/components/common/ImageSlideshow";
 import { MediaImage } from "@/components/common/MediaImage";
 import { MotifBand, MotifPattern } from "@/components/common/Motif";
 import { Mountains } from "@/components/common/Mountains";
@@ -17,6 +18,8 @@ export interface HeroProps {
   subtitle: string;
   eyebrow?: ReactNode;
   image?: ImageAsset;
+  /** Plusieurs images : diaporama en fondu (prioritaire sur `image`). */
+  images?: ImageAsset[];
   video?: { src: string; poster?: ImageAsset };
   countdown?: { target?: string; caption?: string };
   primaryCta?: Link;
@@ -30,7 +33,7 @@ export interface HeroProps {
  * titre, compte à rebours et appels à l'action.
  * Le H1 n'est pas animé pour préserver le LCP.
  */
-export function Hero({ title, highlight, subtitle, eyebrow, image, video, countdown, primaryCta, secondaryCta, meta = [] }: HeroProps) {
+export function Hero({ title, highlight, subtitle, eyebrow, image, images, video, countdown, primaryCta, secondaryCta, meta = [] }: HeroProps) {
   const parts = highlight ? title.split(highlight) : [title];
 
   return (
@@ -50,8 +53,10 @@ export function Hero({ title, highlight, subtitle, eyebrow, image, video, countd
           >
             <source src={video.src} type="video/mp4" />
           </video>
+        ) : images && images.length > 1 ? (
+          <ImageSlideshow images={images} priority />
         ) : (
-          <MediaImage image={image} fill priority sizes="100vw" fallback={{ motif: "losanges", from: "#33241a", to: "#120b07" }} />
+          <MediaImage image={image ?? images?.[0]} fill priority sizes="100vw" fallback={{ motif: "losanges", from: "#33241a", to: "#120b07" }} />
         )}
       </div>
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-kola-950/70 via-kola-950/35 to-kola-950/90" />

@@ -5,7 +5,7 @@ import { Programme, ProgrammeFormats } from "@/components/programme";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { editionLabel, formatDateRange } from "@/lib/format";
 import { breadcrumbJsonLd, buildMetadata, eventJsonLd } from "@/lib/seo";
-import { getCurrentEdition, getProgramme, getProgrammeFormats, getSessionCategories } from "@/services";
+import { getCurrentEdition, getPageVisual, getProgramme, getProgrammeFormats, getSessionCategories } from "@/services";
 
 const PATH = "/programme";
 
@@ -36,6 +36,7 @@ export default async function ProgrammePage() {
   return (
     <>
       <PageHeader
+        image={await getPageVisual("programme")}
         eyebrow={
           <>
             <OrdinalText text={editionLabel(edition.number)} /> · {edition.year}

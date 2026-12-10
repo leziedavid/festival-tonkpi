@@ -3,7 +3,7 @@ import { AppLink, CtaBanner, FAQ, PageHeader } from "@/components/common";
 import { ParticipationOptions, ParticipationSteps } from "@/components/participation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { getCurrentEdition, getFaq, getParticipationOptions, getParticipationSteps } from "@/services";
+import { getCurrentEdition, getFaq, getPageVisual, getParticipationOptions, getParticipationSteps } from "@/services";
 
 const PATH = "/participer";
 const TITLE = "Participer";
@@ -25,6 +25,7 @@ export default async function ParticipatePage() {
   return (
     <>
       <PageHeader
+        image={await getPageVisual("participer")}
         eyebrow={`Édition ${edition.year}`}
         title="Faites vivre le festival avec nous"
         description="Que vous veniez découvrir les masques et les danses, présenter vos créations, soutenir l'événement ou le raconter, il y a une place pour vous au Festival Tonkpi Nihidaley."

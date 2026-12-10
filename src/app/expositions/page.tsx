@@ -5,7 +5,7 @@ import { CultureHighlights } from "@/components/home";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/button";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { getArtisans, getCultureTopics, getExhibitions, getVillages } from "@/services";
+import { getArtisans, getCultureTopics, getExhibitions, getPageVisual, getVillages } from "@/services";
 
 const PATH = "/expositions";
 const TITLE = "Expositions";
@@ -35,6 +35,7 @@ export default async function ExhibitionsPage() {
   return (
     <>
       <PageHeader
+        image={await getPageVisual("expositions")}
         eyebrow="Arts et espaces"
         title="Expositions, villages et savoir-faire"
         description="Photographie, sculpture, peinture, artisanat et saveurs du terroir : le festival ouvre ses espaces aux créateurs du Tonkpi et fait découvrir la richesse des arts Dan."

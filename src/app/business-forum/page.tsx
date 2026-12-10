@@ -5,7 +5,7 @@ import { RegionIntro } from "@/components/home";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/button";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { getBusinessForums, getCurrentEdition, getInvestmentSectors, getRegion } from "@/services";
+import { getBusinessForums, getCurrentEdition, getInvestmentSectors, getPageVisual, getRegion } from "@/services";
 
 const PATH = "/business-forum";
 const TITLE = "Business Forum";
@@ -27,6 +27,7 @@ export default async function BusinessForumPage() {
   return (
     <>
       <PageHeader
+        image={await getPageVisual("business-forum")}
         eyebrow={TITLE}
         title="La culture, moteur de l'investissement"
         description="Depuis la première édition, le festival associe la célébration du patrimoine Dan à un forum économique : un lieu de rencontre entre institutions, entreprises et porteurs de projets pour faire du Tonkpi une destination d'avenir."

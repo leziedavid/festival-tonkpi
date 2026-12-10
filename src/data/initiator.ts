@@ -1,4 +1,5 @@
 import type { Initiator } from "@/types";
+import { photo } from "./photos";
 
 /**
  * Initiateur du festival.
@@ -11,6 +12,7 @@ export const initiator: Initiator = {
   id: "albert-toikeusse-mabri",
   name: "Albert Toikeusse Mabri",
   honorific: "Monsieur le Ministre",
+  photo: photo("2026-mabri", "45% 30%"),
   shortBio: "Homme d'État ivoirien, initiateur du Festival Tonkpi Nihidaley.",
   biography: [
     "Homme d'État ivoirien, Albert Toikeusse Mabri est l'initiateur du Festival Tonkpi Nihidaley, lancé en 2017 pour faire de la culture Dan un moteur du développement de la région du Tonkpi.",

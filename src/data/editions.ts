@@ -1,4 +1,5 @@
 import type { Edition, EditionTheme, Source } from "@/types";
+import { photo } from "./photos";
 
 /**
  * Les éditions du Festival Tonkpi Nihidaley.
@@ -63,8 +64,6 @@ const NO_RELATIONS = {
   awards: [],
 } satisfies Partial<Edition>;
 
-const TO_DOCUMENT_SUMMARY =
-  "Les archives publiques de cette édition restent à compléter. Toute contribution (photos, programme, articles) est la bienvenue.";
 
 export const editions: Edition[] = [
   {
@@ -76,6 +75,7 @@ export const editions: Edition[] = [
     theme: "Culture et développement : enjeux et perspectives pour la région du Tonkpi",
     themeStatus: "verified",
     identity: {
+      banner: photo("2017-danseurs-percussions"),
       theme: THEMES[2017],
       slogan: "La culture, premier levier du Tonkpi",
       sloganIsOfficial: false,
@@ -135,6 +135,7 @@ export const editions: Edition[] = [
     theme: "Culture et cohésion sociale",
     themeStatus: "verified",
     identity: {
+      banner: photo("2018-visite-officielle"),
       theme: THEMES[2018],
       slogan: "Ensemble, autour de nos traditions",
       sloganIsOfficial: false,
@@ -166,6 +167,7 @@ export const editions: Edition[] = [
     theme: "Paix et culture",
     themeStatus: "verified",
     identity: {
+      banner: photo("2019-defile-masques"),
       theme: THEMES[2019],
       slogan: "La culture au service de la paix",
       sloganIsOfficial: false,
@@ -198,7 +200,7 @@ export const editions: Edition[] = [
     slug: "2021",
     theme: "Culture et hospitalité",
     themeStatus: "draft",
-    identity: { theme: THEMES[2021], sloganIsOfficial: false },
+    identity: { banner: photo("2021-musiciens"), theme: THEMES[2021], sloganIsOfficial: false },
     summary:
       "La quatrième édition, la première après une année sans festival, accueille le peuple Agni et l'Afrique du Sud comme invités spéciaux, avec un forum économique consacré au café des montagnes.",
     dates: { start: "2021-12-08", end: "2021-12-12" },
@@ -225,7 +227,7 @@ export const editions: Edition[] = [
     year: 2022,
     slug: "2022",
     themeStatus: "to-document",
-    identity: { theme: THEMES[2022], sloganIsOfficial: false },
+    identity: { banner: photo("2022-concours-beaute", "50% 30%"), theme: THEMES[2022], sloganIsOfficial: false },
     summary:
       "La cinquième édition s'ouvre le 7 décembre 2022 à Man. Son colloque est consacré au thème « Culture et religion ».",
     datesStatus: "to-document",
@@ -245,6 +247,7 @@ export const editions: Edition[] = [
     theme: "Culture et tourisme",
     themeStatus: "verified",
     identity: {
+      banner: photo("2023-officiels"),
       theme: THEMES[2023],
       slogan: "Le Tonkpi, destination culture",
       sloganIsOfficial: false,
@@ -268,7 +271,7 @@ export const editions: Edition[] = [
     slug: "2024",
     theme: "Culture et intégration",
     themeStatus: "draft",
-    identity: { theme: THEMES[2024], sloganIsOfficial: false },
+    identity: { banner: photo("2024-lancement"), theme: THEMES[2024], sloganIsOfficial: false },
     summary:
       "La septième édition, consacrée à la culture et à l'intégration, accueille les Agni du Sud-Comoé et réunit des Dan venus de Guinée et du Liberia.",
     dates: { start: "2024-12-18", end: "2024-12-22" },
@@ -289,6 +292,7 @@ export const editions: Edition[] = [
     theme: "Culture et alliances interethniques",
     themeStatus: "verified",
     identity: {
+      banner: photo("2025-lancement", "50% 35%"),
       theme: THEMES[2025],
       slogan: "Nos alliances, notre force",
       sloganIsOfficial: false,
@@ -313,6 +317,7 @@ export const editions: Edition[] = [
     theme: "Culture et Communication",
     themeStatus: "verified",
     identity: {
+      banner: photo("2026-passage-masque"),
       theme: THEMES[2026],
       slogan: "Faire rayonner la culture Dan",
       sloganIsOfficial: false,

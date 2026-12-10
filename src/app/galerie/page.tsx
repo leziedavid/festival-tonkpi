@@ -2,7 +2,7 @@ import { CtaBanner, PageHeader, Section, SectionHeading } from "@/components/com
 import { AlbumIndex, GallerySection, VideoGallery, type AlbumIndexItem } from "@/components/gallery";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { getEditionSummaries, getGalleryAlbums, getVideos } from "@/services";
+import { getEditionSummaries, getGalleryAlbums, getPageVisual, getVideos } from "@/services";
 
 const PATH = "/galerie";
 const TITLE = "Galerie";
@@ -32,6 +32,7 @@ export default async function GalleryPage() {
   return (
     <>
       <PageHeader
+        image={await getPageVisual("galerie")}
         eyebrow="En images"
         title="La galerie du festival"
         description="Masques, danses, concerts, expositions et paysages : revivez le Festival Tonkpi Nihidaley édition après édition."

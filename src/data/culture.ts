@@ -1,4 +1,5 @@
 import type { CultureChapter, CultureTopic, Region, TouristSite } from "@/types";
+import { photo } from "./photos";
 
 /**
  * Contenus de la page « Culture Dan ».
@@ -43,7 +44,7 @@ export const cultureTopics: CultureTopic[] = [
       "Contes, proverbes, chants et récits fondateurs portent la mémoire collective. Les cérémonies rythment la vie du village et marquent les grandes étapes de l'existence.",
       "Le festival offre une scène à ces traditions et favorise leur transmission auprès des plus jeunes.",
     ],
-    images: [],
+    images: [photo("2017-chefs-coutumiers"), photo("2019-notables")],
     sources: [],
     status: "draft",
   },
@@ -57,7 +58,7 @@ export const cultureTopics: CultureTopic[] = [
       "La finesse des masques Dan, leurs visages ovales aux traits épurés, a fait leur renommée internationale. Le festival les présente dans le respect des règles coutumières qui encadrent leurs sorties.",
     ],
     highlights: ["Masques de cérémonie", "Masques danseurs", "Échassiers", "Respect des règles coutumières"],
-    images: [],
+    images: [photo("2019-defile-masques"), photo("2026-passage-masque"), photo("2017-masque-echasses", "50% 25%"), photo("2017-masque-ceremonie")],
     sources: [],
     status: "draft",
   },
@@ -70,7 +71,7 @@ export const cultureTopics: CultureTopic[] = [
       "La région de Man est célèbre pour ses danses acrobatiques, notamment les danseurs sur échasses et les jongleurs, dont les performances impressionnent les visiteurs.",
       "Les spectacles de danses traditionnelles occupent une place centrale dans la programmation du festival.",
     ],
-    images: [],
+    images: [photo("2017-danse-femmes"), photo("2026-danse-lancement"), photo("2019-accueil-danse"), photo("2017-danse-nocturne")],
     sources: [],
     status: "draft",
   },
@@ -83,7 +84,7 @@ export const cultureTopics: CultureTopic[] = [
       "La musique accompagne les sorties de masques, les travaux collectifs, les fêtes et les cérémonies. Percussions et chants polyphoniques en sont les piliers.",
       "Sur la scène du festival, les ensembles traditionnels côtoient les artistes contemporains, du concert au slam.",
     ],
-    images: [],
+    images: [photo("2021-musiciens"), photo("2017-danseurs-percussions")],
     sources: [],
     status: "draft",
   },
@@ -109,7 +110,7 @@ export const cultureTopics: CultureTopic[] = [
       "Le riz occupe une place essentielle dans l'alimentation de la région, accompagné de sauces préparées avec les produits du terroir.",
       "Le village gastronomique du festival permet de découvrir ces saveurs et le savoir-faire des cuisinières et cuisiniers locaux.",
     ],
-    images: [],
+    images: [photo("2017-offrandes"), photo("2021-cafe-montagnes"), photo("2021-degustation")],
     sources: [],
     status: "draft",
   },
@@ -122,7 +123,7 @@ export const cultureTopics: CultureTopic[] = [
       "Tissages, étoffes teintes, raphia et parures composent les tenues de fête et de cérémonie. Les costumes des masques sont eux-mêmes de véritables créations.",
       "Le festival met à l'honneur les artisans et créateurs qui perpétuent et réinventent ces savoir-faire.",
     ],
-    images: [],
+    images: [photo("2017-tenues-dan"), photo("2019-ambiance"), photo("2017-coiffes-plumes")],
     sources: [],
     status: "draft",
   },
@@ -148,7 +149,7 @@ export const cultureTopics: CultureTopic[] = [
       "Fêtes agricoles, funérailles, initiations et réjouissances collectives rythment l'année et donnent lieu aux sorties de masques, aux danses et aux chants.",
       "Le Festival Tonkpi Nihidaley prolonge cet esprit de rassemblement à l'échelle de toute la région.",
     ],
-    images: [],
+    images: [photo("2019-scene-festival"), photo("2019-concert-nuit"), photo("2019-miss")],
     sources: [],
     status: "draft",
   },

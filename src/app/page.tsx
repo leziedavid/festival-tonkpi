@@ -95,7 +95,7 @@ export default async function HomePage() {
 
   const sections: Record<HomeSectionKey, (config: HomeSectionConfig) => ReactNode> = {
     festival: (c) => (
-      <FestivalIntro mission={festival.mission} values={festival.values} eyebrow={c.eyebrow} title={c.title ?? festival.name} link={c.link} foundedYear={festival.foundedYear} />
+      <FestivalIntro images={festival.introImages} mission={festival.mission} values={festival.values} eyebrow={c.eyebrow} title={c.title ?? festival.name} link={c.link} foundedYear={festival.foundedYear} />
     ),
     tonkpi: (c) => <RegionIntro region={region} eyebrow={c.eyebrow} title={c.title ?? region.name} link={c.link} />,
     "peuple-dan": (c) => <CultureHighlights topics={featuredTopics} eyebrow={c.eyebrow} title={c.title ?? "Le peuple Dan"} description={c.description} link={c.link} />,
@@ -165,6 +165,7 @@ export default async function HomePage() {
         highlight={content.hero.highlight}
         subtitle={festival.tagline}
         image={festival.heroImage}
+        images={festival.heroImages}
         video={festival.heroVideo}
         countdown={{ target: edition.dates?.start }}
         primaryCta={content.hero.primaryCta}
