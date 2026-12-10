@@ -110,7 +110,7 @@ Vitrine avec les vraies données (y compris les états vides) : **`/design-syste
 | `culture/` | `CultureChapterHeader`, `CultureTopicSection` (visuel alterné, points clés) |
 | `home/` | `Hero` (image ou vidéo, compte à rebours, CTA), `FestivalIntro`, `RegionIntro`, `CultureHighlights`, `TouristSites` |
 | `initiator/` | `InitiatorSection` (variante `detailed` pour « Le Festival ») |
-| `edition/` | `EditionHero` (identité de l'édition) + `EditionHeroSkeleton`, `EditionCard`, `EditionGrid`, `EditionPager`, `EditionOverview`, `EditionSpeech`, `EditionAwards`, `EditionReview` (bilan + sources) |
+| `edition/` | `EditionHero` (identité de l'édition) + `EditionHeroSkeleton`, `EditionCard`, `EditionGrid`, `EditionPager`, `EditionOverview`, `EditionSpeech`, `EditionAwards`, `EditionReview` (bilan + sources), `EditionThemes` (liste année / thème) |
 | `timeline/` | `Timeline` (alternée sur desktop) |
 | `programme/` | `Programme` (onglets par jour ; cartes « à venir » tant qu'aucune session n'est publiée), `ProgrammeDay`, `ProgrammeFormats` |
 | `speaker/` | `GuestGrid`, `SpeakerCard` |
@@ -152,6 +152,7 @@ L'ordre, les titres et l'affichage de chaque section se règlent dans **`src/dat
 | `/presse/actualites/[slug]` | Actualité prérendue : en-tête, corps en colonne de lecture, lien vers l'édition liée, « À lire aussi », JSON-LD NewsArticle, OpenGraph `article`, présente dans le sitemap |
 | `/galerie` | Index des albums par édition (`AlbumIndex`, couleurs de l'édition, « Photos à venir »), une mosaïque par album rempli (`#album-<année>`), vidéos si disponibles, appel aux photos |
 | `/culture-dan` | Sommaire, territoire, puis trois chapitres (`cultureChapters` : un peuple, des arts vivants, une terre) ; une section par rubrique ancrée sur sa clé (`#masques`, `#montagnes`, `#sites`...), sites touristiques, appel au festival |
+| `/le-festival` | Mission et valeurs, initiateur détaillé (`#initiateur` : biographie, vision, jalons), « une édition, un thème » (`EditionThemes`), chiffres, FAQ du festival, appel à participer |
 | `404` | `src/app/not-found.tsx`, page d'erreur aux couleurs du festival |
 
 ## Performance
