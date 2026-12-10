@@ -1,4 +1,4 @@
-import type { ProgrammeDay, SessionCategory } from "@/types";
+import type { ProgrammeDay, ProgrammeFormat, SessionCategory, Source } from "@/types";
 
 /**
  * Programme de l'édition en cours (2026).
@@ -30,3 +30,42 @@ export const sessionCategories: Record<SessionCategory, { label: string; icon: s
   gastronomie: { label: "Gastronomie", icon: "solar:chef-hat-linear" },
   autre: { label: "Autre", icon: "solar:calendar-linear" },
 };
+
+/**
+ * Les grands rendez-vous : activités du programme officiel de la 1re édition (2017),
+ * regroupées par famille. Seules des activités sourcées figurent ici.
+ */
+export const programmeFormats: ProgrammeFormat[] = [
+  {
+    id: "savoirs",
+    title: "Savoirs et économie",
+    icon: "solar:case-round-linear",
+    activities: ["Forum économique « Investir dans le Tonkpi »", "Colloque scientifique"],
+  },
+  {
+    id: "scene",
+    title: "Arts de la scène",
+    icon: "solar:mask-happly-linear",
+    activities: ["Masques Dan", "Spectacles de danses traditionnelles", "Parade carnavalesque", "Concerts", "Contes", "Slam"],
+  },
+  {
+    id: "arts-visuels",
+    title: "Arts visuels et artisanat",
+    icon: "solar:pallete-2-linear",
+    activities: ["Expositions", "Expositions photographiques", "Sculpture", "Peinture", "Marché artisanal"],
+  },
+  {
+    id: "villages",
+    title: "Villages et saveurs",
+    icon: "solar:chef-hat-linear",
+    activities: ["Village du festival", "Village gastronomique"],
+  },
+  {
+    id: "nature",
+    title: "Nature, sport et découverte",
+    icon: "solar:running-round-linear",
+    activities: ["Randonnées", "Visites touristiques", "Sports patrimoniaux", "Marche de la paix", "Fitness", "Activités pour les enfants"],
+  },
+];
+
+export const programmeFormatsSource: Source = { label: "Programme officiel de la 1re édition (2017)" };

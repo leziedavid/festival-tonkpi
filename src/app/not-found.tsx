@@ -15,7 +15,7 @@ export default function NotFound() {
         <Button asChild size="lg" variant="gold">
           <AppLink href="/">
             <Icon icon="solar:home-2-linear" aria-hidden />
-            Retour à l'accueil
+            Retour à l&apos;accueil
           </AppLink>
         </Button>
         <Button asChild size="lg" variant="outline">

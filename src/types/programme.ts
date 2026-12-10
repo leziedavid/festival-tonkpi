@@ -38,3 +38,12 @@ export interface ProgrammeDay {
   title?: string;
   sessions: ProgrammeSession[];
 }
+
+/** Famille d'activités (« les grands rendez-vous »), illustrée par des activités réellement programmées. */
+export interface ProgrammeFormat {
+  id: EntityId;
+  title: string;
+  /** Nom d'icône Solar. */
+  icon: string;
+  activities: string[];
+}

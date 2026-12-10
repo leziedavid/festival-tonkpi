@@ -111,7 +111,7 @@ Vitrine avec les vraies données (y compris les états vides) : **`/design-syste
 | `initiator/` | `InitiatorSection` (variante `detailed` pour « Le Festival ») |
 | `edition/` | `EditionHero` (identité de l'édition) + `EditionHeroSkeleton`, `EditionCard`, `EditionGrid`, `EditionPager`, `EditionOverview`, `EditionSpeech`, `EditionAwards`, `EditionReview` (bilan + sources) |
 | `timeline/` | `Timeline` (alternée sur desktop) |
-| `programme/` | `Programme` (onglets par jour), `ProgrammeDay` |
+| `programme/` | `Programme` (onglets par jour ; cartes « à venir » tant qu'aucune session n'est publiée), `ProgrammeDay`, `ProgrammeFormats` |
 | `speaker/` | `GuestGrid`, `SpeakerCard` |
 | `gallery/` | `Gallery` (mosaïque + visionneuse clavier), `GallerySection`, `VideoGallery` (lecteur « façade ») |
 | `presse/` | `ArticleList`, `ArticleCard`, `PressList` |
@@ -140,6 +140,7 @@ L'ordre, les titres et l'affichage de chaque section se règlent dans **`src/dat
 | `/` | Accueil pilotée par `src/data/home.ts` |
 | `/editions` | En-tête, chiffres, chronologie officielle, grille des éditions, appel aux archives |
 | `/editions/[slug]` | Fiche d'édition aux couleurs de son identité, prérendue pour chaque année. Chaque section (discours, chiffres, programme, invités, artistes, forum, expositions, palmarès, partenaires, galerie, vidéos, presse, témoignages, bilan) disparaît tant que ses données manquent ; les sources sont toujours citées. Le paramètre d'URL est lu sous `<Suspense>` (navigation instantanée). |
+| `/programme` | Programme de l'édition en cours (journées, onglets dès que les sessions sont publiées), grands rendez-vous issus du programme 2017 (`programmeFormats`, source citée), appel à participation |
 | `404` | `src/app/not-found.tsx`, page d'erreur aux couleurs du festival |
 
 ## Performance
