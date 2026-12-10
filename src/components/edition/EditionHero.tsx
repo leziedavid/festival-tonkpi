@@ -27,7 +27,7 @@ export function EditionHero({ edition, breadcrumbs }: EditionHeroProps) {
       <header className="tone-edition relative isolate overflow-hidden bg-background pt-32 text-foreground md:pt-40">
         {identity.banner && (
           <>
-            <MediaImage image={identity.banner} fill priority sizes="100vw" className="-z-20" />
+            <MediaImage image={identity.banner} fill priority quality={90} sizes="100vw" className="-z-20" />
             <div aria-hidden className="scrim-text absolute inset-0 -z-10" />
           </>
         )}

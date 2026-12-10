@@ -16,7 +16,7 @@ export interface ImageSlideshowProps {
 }
 
 /**
- * Diaporama d'arrière-plan : fondu enchaîné et zoom lent (effet « Ken Burns »).
+ * Diaporama d'arrière-plan : fondu enchaîné, sans zoom (les photos d'origine sont de définition modeste).
  * Décoratif (aria-hidden) : les images portent leur texte alternatif mais ne sont pas annoncées.
  * Arrêté si l'utilisateur réduit les animations ou si l'onglet est masqué.
  */
@@ -47,7 +47,8 @@ export function ImageSlideshow({ images, interval = 6500, sizes = "100vw", prior
             fill
             sizes={sizes}
             priority={priority && index === 0}
-            className={cn("h-full w-full", index === active && "motion-safe:animate-ken-burns")}
+            quality={90}
+            className="h-full w-full"
           />
         </div>
       ))}

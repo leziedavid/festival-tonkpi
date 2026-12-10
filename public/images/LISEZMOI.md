@@ -8,7 +8,7 @@ image d'une rubrique sans toucher aux autres.
 | --- | --- | --- |
 | `gallery/<année>/` | **Photos de référence** de chaque édition (`<année>-<sujet>.jpg`), albums de la galerie | Déposer la photo, puis l'ajouter dans `src/data/photos.ts` (description, crédit) |
 | `editions/<année>/banniere.jpg` | Bannière de la page de l'édition et de sa carte | Remplacer `banniere.jpg` (format paysage) |
-| `banners/accueil/01.jpg … 04.jpg` | Diaporama de la page d'accueil | Remplacer un fichier numéroté |
+| `banners/accueil/01.jpg … 03.jpg` | Diaporama de la page d'accueil (photos d'au moins 1 300 px de large, sinon floues en plein écran) | Remplacer un fichier numéroté |
 | `banners/festival/diptyque-1.jpg, -2.jpg` | Diptyque « Le festival » (accueil et page Le Festival) | Remplacer (format portrait) |
 | `banners/pages/<page>.jpg` | Photo d'en-tête de chaque page (editions, programme, contact…) | Remplacer le fichier de la page |
 | `culture/<rubrique>/` | Rubriques de la page Culture Dan (masques, danse, musique, traditions, vetements, fetes, gastronomie) | Déposer la photo, puis l'ajouter à la rubrique dans `src/data/culture.ts` |

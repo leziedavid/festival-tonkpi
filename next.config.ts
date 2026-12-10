@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   typedRoutes: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // 90 : bannières plein écran (photos d'origine de définition modeste).
+    qualities: [75, 90],
     // Vignettes des vidéos YouTube (lecteur « façade »).
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
   },

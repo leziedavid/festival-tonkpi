@@ -116,13 +116,6 @@
   --container-site: 80rem;
   --container-wide: 90rem;
   --container-reading: 46rem;
-
-  /* Zoom lent des diaporamas (ImageSlideshow). */
-  --animate-ken-burns: ken-burns 9s ease-out both;
-  @keyframes ken-burns {
-    from { transform: scale(1.1); }
-    to { transform: scale(1); }
-  }
 }
 
 /* ---------- Jetons sémantiques (shadcn/ui) : ton clair par défaut ---------- */

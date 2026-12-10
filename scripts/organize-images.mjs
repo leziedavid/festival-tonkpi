@@ -10,6 +10,17 @@ import sharp from "sharp";
 
 const ROOT = join(import.meta.dirname, "..", "public", "images");
 const g = (id) => join(ROOT, "gallery", id.slice(0, 4), `${id}.jpg`);
+const ORIGINALS = join(ROOT, "..", "..", "archives-photos", "originaux");
+/**
+ * Source d'une copie : l'original non recompressé quand il existe et ne dépasse pas 1600 px
+ * (meilleure netteté pour les bannières), sinon la photo de référence.
+ */
+async function sourceOf(id) {
+  const original = join(ORIGINALS, id.slice(0, 4), `${id}.jpg`);
+  if (!existsSync(original)) return g(id);
+  const { width = 0, height = 0 } = await sharp(original).metadata();
+  return Math.max(width, height) <= 1600 ? original : g(id);
+}
 
 /** Destination (relative à public/images) → photo de référence (identifiant de gallery). */
 export const COPIES = {
@@ -25,9 +36,8 @@ export const COPIES = {
   "editions/2026/banniere.jpg": "2026-passage-masque",
   // Diaporama d'accueil et diptyque
   "banners/accueil/01.jpg": "2019-defile-masques",
-  "banners/accueil/02.jpg": "2026-passage-masque",
-  "banners/accueil/03.jpg": "2017-danse-femmes",
-  "banners/accueil/04.jpg": "2019-scene-festival",
+  "banners/accueil/02.jpg": "2017-danse-femmes",
+  "banners/accueil/03.jpg": "2017-danseurs-percussions",
   "banners/festival/diptyque-1.jpg": "2017-masque-echasses",
   "banners/festival/diptyque-2.jpg": "2019-accueil-danse",
   // En-têtes de page
@@ -104,7 +114,7 @@ collectVolunteers();
 for (const [target, id] of Object.entries(COPIES)) {
   const dest = join(ROOT, target);
   mkdirSync(dirname(dest), { recursive: true });
-  copyFileSync(g(id), dest);
+  copyFileSync(await sourceOf(id), dest);
 }
 // 3. Image de partage (OpenGraph / Twitter) : 1200 × 630.
 mkdirSync(join(ROOT, "og"), { recursive: true });

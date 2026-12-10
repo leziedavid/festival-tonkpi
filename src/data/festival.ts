@@ -25,10 +25,10 @@ export const festival: FestivalInfo = {
   currentEditionYear: 2026,
   heroImage: photoAt("2019-defile-masques", "banners/accueil/01.jpg"),
   heroImages: [
+    // Les trois photos les plus définies (≈ 1 300 px) : une photo plus petite paraîtrait floue en plein écran.
     photoAt("2019-defile-masques", "banners/accueil/01.jpg"),
-    photoAt("2026-passage-masque", "banners/accueil/02.jpg"),
-    photoAt("2017-danse-femmes", "banners/accueil/03.jpg"),
-    photoAt("2019-scene-festival", "banners/accueil/04.jpg"),
+    photoAt("2017-danse-femmes", "banners/accueil/02.jpg"),
+    photoAt("2017-danseurs-percussions", "banners/accueil/03.jpg"),
   ],
   introImages: [photoAt("2017-masque-echasses", "banners/festival/diptyque-1.jpg"), photoAt("2019-accueil-danse", "banners/festival/diptyque-2.jpg", "40% 50%")],
   contacts: [],

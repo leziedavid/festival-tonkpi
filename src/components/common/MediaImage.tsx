@@ -12,6 +12,8 @@ interface MediaImageProps {
   sizes?: string;
   /** Image au-dessus de la ligne de flottaison (LCP) : chargement prioritaire. */
   priority?: boolean;
+  /** Qualité de compression (75 par défaut, 90 pour les bannières plein écran). */
+  quality?: 75 | 90;
   className?: string;
   imageClassName?: string;
   /** Visuel de remplacement en l'absence d'image. */
@@ -28,6 +30,7 @@ export function MediaImage({
   fill = false,
   sizes = "(min-width: 1024px) 33vw, 100vw",
   priority = false,
+  quality,
   className,
   imageClassName,
   fallback,
@@ -44,6 +47,7 @@ export function MediaImage({
           fill
           sizes={sizes}
           priority={priority}
+          quality={quality}
           className={cn("object-cover", imageClassName)}
           style={image.focalPoint ? { objectPosition: image.focalPoint } : undefined}
         />
