@@ -1,5 +1,5 @@
 import type { Edition, EditionTheme, Source } from "@/types";
-import { photo } from "./photos";
+import { photo } from "./photos.ts";
 
 /**
  * Les éditions du Festival Tonkpi Nihidaley.
