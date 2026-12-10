@@ -77,9 +77,12 @@ interface MotifBandProps {
 }
 
 /**
- * Frise horizontale tricolore (latérite, ocre, forêt) façon bande tissée.
+ * Frise horizontale aux couleurs du drapeau ivoirien (orange, blanc, vert), façon bande tissée.
  * Sert de séparateur de prestige entre deux sections.
  */
+/** Couleurs officielles du drapeau de la Côte d'Ivoire. */
+const FLAG = { orange: "#F77F00", white: "#FFFFFF", green: "#009E60" } as const;
+
 export function MotifBand({ className, height = 14 }: MotifBandProps) {
   const id = useId();
   return (
@@ -93,9 +96,9 @@ export function MotifBand({ className, height = 14 }: MotifBandProps) {
       <defs>
         <pattern id={id} width="48" height={height} patternUnits="userSpaceOnUse">
           <rect width="48" height={height} fill="var(--color-kola-900)" />
-          <path d={`M0 ${height} 12 0 24 ${height}Z`} fill="var(--color-laterite-500)" />
-          <path d={`M24 ${height} 36 0 48 ${height}Z`} fill="var(--color-foret-600)" />
-          <path d={`M12 0 24 ${height} 36 0Z`} fill="var(--color-ocre-400)" />
+          <path d={`M0 ${height} 12 0 24 ${height}Z`} fill={FLAG.orange} />
+          <path d={`M24 ${height} 36 0 48 ${height}Z`} fill={FLAG.green} />
+          <path d={`M12 0 24 ${height} 36 0Z`} fill={FLAG.white} />
         </pattern>
       </defs>
       <rect width="100%" height={height} fill={`url(#${id})`} />

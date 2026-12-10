@@ -327,6 +327,21 @@
 }
 
 /* Dégradé de lisibilité sur photo (texte en bas) */
+/* Bannières photo : la photo reste visible ; seul l'espace du texte est légèrement assombri. */
+@utility scrim-text {
+  background:
+    linear-gradient(to bottom, rgb(18 11 7 / 0.5) 0%, rgb(18 11 7 / 0) 22%),
+    linear-gradient(to top, rgb(18 11 7 / 0.45) 0%, rgb(18 11 7 / 0) 30%),
+    linear-gradient(to right, rgb(18 11 7 / 0.66) 0%, rgb(18 11 7 / 0.32) 50%, rgb(18 11 7 / 0) 78%);
+}
+
+/* Texte posé sur une photo : ombre douce pour la lisibilité, sans voile plein. */
+@utility text-on-photo {
+  text-shadow:
+    0 1px 2px rgb(0 0 0 / 0.55),
+    0 2px 18px rgb(0 0 0 / 0.45);
+}
+
 @utility scrim-bottom {
   background: linear-gradient(
     to top,

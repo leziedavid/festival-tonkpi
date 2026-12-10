@@ -39,11 +39,11 @@ export function PageHeader({
       {image && (
         <>
           <MediaImage image={image} fill priority sizes="100vw" className="-z-20" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-kola-950/70" />
+          <div aria-hidden className="scrim-text absolute inset-0 -z-10" />
         </>
       )}
-      <MotifPattern variant={motif} fade="radial" className="-z-10 opacity-[0.07]" />
-      <Container className="relative pb-20 md:pb-28">
+      {!image && <MotifPattern variant={motif} fade="radial" className="-z-10 opacity-[0.07]" />}
+      <Container className={cn("relative pb-20 md:pb-28", image && "text-on-photo")}>
         {breadcrumbs && <Breadcrumbs items={breadcrumbs} className="mb-8" />}
         {eyebrow && <Eyebrow className="mb-5">{eyebrow}</Eyebrow>}
         <h1 className="max-w-4xl text-display-xl font-medium">{title}</h1>

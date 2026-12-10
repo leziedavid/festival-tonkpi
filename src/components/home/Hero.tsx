@@ -5,7 +5,7 @@ import { Container } from "@/components/common/Container";
 import { Countdown } from "@/components/common/Countdown";
 import { ImageSlideshow } from "@/components/common/ImageSlideshow";
 import { MediaImage } from "@/components/common/MediaImage";
-import { MotifBand, MotifPattern } from "@/components/common/Motif";
+import { MotifBand } from "@/components/common/Motif";
 import { Mountains } from "@/components/common/Mountains";
 import { Reveal } from "@/components/common/Reveal";
 import { Button } from "@/components/ui/button";
@@ -59,10 +59,9 @@ export function Hero({ title, highlight, subtitle, eyebrow, image, images, video
           <MediaImage image={image ?? images?.[0]} fill priority sizes="100vw" fallback={{ motif: "losanges", from: "#33241a", to: "#120b07" }} />
         )}
       </div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-kola-950/70 via-kola-950/35 to-kola-950/90" />
-      <MotifPattern variant="losanges" fade="radial" className="-z-10 opacity-[0.06]" />
+      <div aria-hidden className="scrim-text absolute inset-0 -z-10" />
 
-      <Container size="wide" className="flex flex-1 flex-col justify-center pt-32 pb-40 md:pt-40 md:pb-48">
+      <Container size="wide" className="text-on-photo flex flex-1 flex-col justify-center pt-32 pb-40 md:pt-40 md:pb-48">
         {eyebrow && <Reveal className="mb-6">{eyebrow}</Reveal>}
         <h1 id="hero-title" className="max-w-5xl text-display-2xl font-medium">
           {parts.length === 2 ? (

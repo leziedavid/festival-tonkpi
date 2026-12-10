@@ -28,10 +28,12 @@ export function EditionHero({ edition, breadcrumbs }: EditionHeroProps) {
         {identity.banner && (
           <>
             <MediaImage image={identity.banner} fill priority sizes="100vw" className="-z-20" />
-            <div aria-hidden className="absolute inset-0 -z-10 bg-edition-surface/75" />
+            <div aria-hidden className="scrim-text absolute inset-0 -z-10" />
           </>
         )}
-        <MotifPattern variant={identity.theme.motif} fade="radial" color={identity.theme.accent} className="-z-10 opacity-[0.08]" />
+        {!identity.banner && (
+          <MotifPattern variant={identity.theme.motif} fade="radial" color={identity.theme.accent} className="-z-10 opacity-[0.08]" />
+        )}
         <span
           aria-hidden
           className="pointer-events-none absolute -right-6 bottom-10 -z-10 font-display text-[clamp(8rem,28vw,22rem)] leading-none font-medium text-edition-accent/10 select-none"
