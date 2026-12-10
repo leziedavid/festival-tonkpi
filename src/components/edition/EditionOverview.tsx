@@ -20,7 +20,7 @@ export function EditionOverview({
   edition,
   title = "Présentation",
   eyebrow = `Édition ${edition.year}`,
-  contributeHref = "/contact",
+  contributeHref = "/contact?objet=archives",
   tone = "light",
   hidden,
 }: EditionOverviewProps) {

@@ -63,7 +63,7 @@ export default async function PressPage() {
         documents={documents}
         accreditation={{
           description: "Journalistes, photographes et vidéastes : adressez votre demande d'accréditation au comité d'organisation en précisant votre média et la couverture envisagée.",
-          link: { label: "Demander une accréditation", href: "/contact" },
+          link: { label: "Demander une accréditation", href: "/contact?objet=presse" },
         }}
       />
 

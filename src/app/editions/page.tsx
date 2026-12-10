@@ -44,7 +44,7 @@ export default async function EditionsPage() {
         eyebrow="Archives"
         title="Aidez-nous à écrire la mémoire du festival"
         description="Photos, articles, programmes, vidéos : vos archives permettent de compléter les éditions encore à documenter."
-        primary={{ label: "Transmettre des archives", href: "/contact" }}
+        primary={{ label: "Transmettre des archives", href: "/contact?objet=archives" }}
         secondary={{ label: "Voir la galerie", href: "/galerie" }}
       />
       <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: TITLE, path: PATH }])} />

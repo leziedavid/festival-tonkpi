@@ -112,7 +112,7 @@ export const homeContent: HomeContent = {
       title: "Ils soutiennent le festival",
       whenEmpty: "placeholder",
       emptyMessage: "Associez votre image à un événement culturel majeur de l'Ouest ivoirien.",
-      link: { label: "Devenir partenaire", href: "/contact" },
+      link: { label: "Devenir partenaire", href: "/contact?objet=partenariat" },
     },
     {
       key: "galerie",

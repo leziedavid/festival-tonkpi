@@ -153,6 +153,7 @@ L'ordre, les titres et l'affichage de chaque section se règlent dans **`src/dat
 | `/galerie` | Index des albums par édition (`AlbumIndex`, couleurs de l'édition, « Photos à venir »), une mosaïque par album rempli (`#album-<année>`), vidéos si disponibles, appel aux photos |
 | `/culture-dan` | Sommaire, territoire, puis trois chapitres (`cultureChapters` : un peuple, des arts vivants, une terre) ; une section par rubrique ancrée sur sa clé (`#masques`, `#montagnes`, `#sites`...), sites touristiques, appel au festival |
 | `/le-festival` | Mission et valeurs, initiateur détaillé (`#initiateur` : biographie, vision, jalons), « une édition, un thème » (`EditionThemes`), chiffres, FAQ du festival, appel à participer |
+| `/contact` | Coordonnées, formulaire (objet présélectionné par `?objet=presse`, `archives`, `partenariat`, `exposant`, `benevole`... voir `data/contact.ts`), raccourcis vers Presse, Participer et Programme |
 | `404` | `src/app/not-found.tsx`, page d'erreur aux couleurs du festival |
 
 ## Performance
@@ -189,3 +190,7 @@ Chaque édition aura sa propre identité visuelle (couleurs, bannière, slogan).
 5. ✅ Page d'accueil
 6. Autres pages, une par une
 7. Contenus, images et données historiques
+
+## Formulaire de contact
+
+Sans backend, le formulaire prépare un e-mail dans la messagerie du visiteur. Il reste désactivé tant qu'aucune adresse n'est configurée : renseigner `NEXT_PUBLIC_CONTACT_EMAIL` (voir `.env.example`) ou ajouter un canal `email` dans `festival.contacts` (`src/data/festival.ts`).

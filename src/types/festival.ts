@@ -50,3 +50,9 @@ export interface ParticipationStep {
   title: string;
   description: string;
 }
+
+/** Objet proposé dans le formulaire de contact ; `key` sert dans l'URL (/contact?objet=presse). */
+export interface ContactSubject {
+  key: string;
+  label: string;
+}

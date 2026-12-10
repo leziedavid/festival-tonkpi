@@ -40,14 +40,14 @@ export const participationOptions: ParticipationOption[] = [
     title: "Artisan et exposant",
     icon: "solar:shop-2-linear",
     description: "Présentez vos créations au marché artisanal et dans les espaces d'exposition.",
-    cta: { label: "Proposer ma candidature", href: "/contact" },
+    cta: { label: "Proposer ma candidature", href: "/contact?objet=exposant" },
   },
   {
     id: "partenaire",
     title: "Partenaire et sponsor",
     icon: "solar:hand-shake-linear",
     description: "Associez votre marque à un événement culturel majeur de l'Ouest ivoirien.",
-    cta: { label: "Nous contacter", href: "/contact" },
+    cta: { label: "Nous contacter", href: "/contact?objet=partenariat" },
   },
   {
     id: "investisseur",
@@ -68,7 +68,7 @@ export const participationOptions: ParticipationOption[] = [
     title: "Bénévole",
     icon: "solar:heart-angle-linear",
     description: "Rejoignez les équipes qui font vivre le festival.",
-    cta: { label: "Rejoindre l'équipe", href: "/contact" },
+    cta: { label: "Rejoindre l'équipe", href: "/contact?objet=benevole" },
   },
 ];
 

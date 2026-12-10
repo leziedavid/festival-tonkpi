@@ -3,10 +3,8 @@
 import { Icon } from "@iconify/react";
 import { useId, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
-import type { ContactChannel } from "@/types";
+import type { ContactChannel, ContactSubject } from "@/types";
 import { cn } from "@/lib/utils";
-
-const SUBJECTS = ["Information générale", "Presse et accréditation", "Partenariat et sponsoring", "Exposant ou artisan", "Archives et contributions", "Autre"];
 
 const CHANNEL_ICONS: Record<ContactChannel["kind"], string> = {
   email: "solar:letter-linear",
@@ -17,6 +15,10 @@ const CHANNEL_ICONS: Record<ContactChannel["kind"], string> = {
 
 export interface ContactProps {
   channels: ContactChannel[];
+  /** Objets proposés (voir data/contact.ts). */
+  subjects: ContactSubject[];
+  /** Clé de l'objet présélectionné (ex. « presse »). */
+  defaultSubject?: string;
   /**
    * Adresse de destination. Sans backend, le formulaire prépare un e-mail dans la messagerie
    * du visiteur. Sans adresse, il reste désactivé (aucun envoi simulé).
@@ -39,7 +41,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 /** Coordonnées + formulaire de contact accessible (libellés, erreurs annoncées). */
-export function Contact({ channels, recipientEmail, className }: ContactProps) {
+export function Contact({ channels, subjects, defaultSubject, recipientEmail, className }: ContactProps) {
   const uid = useId();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const disabled = !recipientEmail;
@@ -116,9 +118,13 @@ export function Contact({ channels, recipientEmail, className }: ContactProps) {
         </div>
         <div className="md:col-span-2">
           <label htmlFor={`${uid}-subject`} className="mb-1.5 block text-sm font-semibold">Objet</label>
-          <select {...fieldProps("subject")} className={field} defaultValue={SUBJECTS[0]}>
-            {SUBJECTS.map((subject) => (
-              <option key={subject}>{subject}</option>
+          <select
+            {...fieldProps("subject")}
+            className={field}
+            defaultValue={subjects.find((subject) => subject.key === defaultSubject)?.label ?? subjects[0]?.label}
+          >
+            {subjects.map((subject) => (
+              <option key={subject.key}>{subject.label}</option>
             ))}
           </select>
         </div>

@@ -1,6 +1,7 @@
-import type { FaqItem, FestivalInfo, Initiator, ParticipationOption, ParticipationStep, Statistic, TimelineEntry } from "@/types";
+import type { ContactSubject, FaqItem, FestivalInfo, Initiator, ParticipationOption, ParticipationStep, Statistic, TimelineEntry } from "@/types";
 import { festival, participationOptions, participationSteps } from "@/data/festival";
 import { initiator } from "@/data/initiator";
+import { contactShortcuts, contactSubjects } from "@/data/contact";
 import { faq } from "@/data/faq";
 import { festivalStatistics } from "@/data/statistics";
 import { timeline } from "@/data/timeline";
@@ -31,4 +32,13 @@ export async function getParticipationOptions(): Promise<ParticipationOption[]> 
 
 export async function getParticipationSteps(): Promise<ParticipationStep[]> {
   return participationSteps;
+}
+
+export async function getContactSubjects(): Promise<ContactSubject[]> {
+  return contactSubjects;
+}
+
+/** Raccourcis de la page Contact vers les pages dédiées. */
+export async function getContactShortcuts(): Promise<ParticipationOption[]> {
+  return contactShortcuts;
 }

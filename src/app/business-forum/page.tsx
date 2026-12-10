@@ -36,7 +36,7 @@ export default async function BusinessForumPage() {
       >
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg" variant="gold">
-            <AppLink href="/contact">
+            <AppLink href="/contact?objet=partenariat">
               <Icon icon="solar:hand-shake-linear" aria-hidden />
               Devenir partenaire du forum
             </AppLink>
@@ -63,7 +63,7 @@ export default async function BusinessForumPage() {
         eyebrow="Investisseurs et partenaires"
         title="Rejoignez le prochain Business Forum"
         description="Entreprises, institutions, porteurs de projets : faites connaître votre intérêt au comité d'organisation."
-        primary={{ label: "Contacter le comité", href: "/contact" }}
+        primary={{ label: "Contacter le comité", href: "/contact?objet=partenariat" }}
         secondary={{ label: "Toutes les façons de participer", href: "/participer" }}
       />
 

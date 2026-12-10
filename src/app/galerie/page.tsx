@@ -71,7 +71,7 @@ export default async function GalleryPage() {
         eyebrow="Archives"
         title="Partagez vos photos du festival"
         description="Photographes, participants, médias : vos images enrichissent la mémoire officielle du festival. Les crédits sont toujours mentionnés."
-        primary={{ label: "Envoyer des photos", href: "/contact" }}
+        primary={{ label: "Envoyer des photos", href: "/contact?objet=archives" }}
         secondary={{ label: "Les éditions", href: "/editions" }}
       />
 

@@ -13,6 +13,7 @@ import { buildMetadata } from "@/lib/seo";
 import { editionLabel } from "@/lib/format";
 import {
   getBusinessForums,
+  getContactSubjects,
   getCurrentEdition,
   getEditionDetails,
   getEditionSummaries,
@@ -67,6 +68,7 @@ export default async function ComponentsShowcasePage() {
       getVideos(),
       getEditionDetails("2017"),
     ]);
+  const contactSubjects = await getContactSubjects();
 
   return (
     <>
@@ -133,7 +135,7 @@ export default async function ComponentsShowcasePage() {
 
       <Section aria-labelledby="ds-contact-title">
         <SectionHeading id="ds-contact-title" eyebrow="Contact" title="Écrire au comité" />
-        <Contact channels={festival.contacts} />
+        <Contact channels={festival.contacts} subjects={contactSubjects} />
       </Section>
 
       <CtaBanner

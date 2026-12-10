@@ -24,3 +24,4 @@ export { Statistics, type StatisticsProps } from "./Statistics";
 export { StatusBadge } from "./StatusBadge";
 export { TestimonialCard, Testimonials, type TestimonialsProps } from "./Testimonials";
 export { OrdinalText } from "./OrdinalText";
+export { ContactFromQuery } from "./ContactFromQuery";

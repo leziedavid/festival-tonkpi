@@ -128,7 +128,7 @@ async function EditionContent({ params }: Pick<PageProps<"/editions/[slug]">, "p
           eyebrow="Archives"
           title={`Vous avez vécu l'édition ${edition.year} ?`}
           description="Partagez vos photos, vidéos et souvenirs pour enrichir la mémoire du festival."
-          primary={{ label: "Transmettre des archives", href: "/contact" }}
+          primary={{ label: "Transmettre des archives", href: "/contact?objet=archives" }}
           secondary={{ label: "Toutes les éditions", href: "/editions" }}
         />
       )}

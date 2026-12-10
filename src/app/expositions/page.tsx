@@ -95,7 +95,7 @@ export default async function ExhibitionsPage() {
         title="Exposez au prochain festival"
         description="Présentez vos créations au marché artisanal et dans les espaces d'exposition."
         primary={{ label: "Devenir exposant", href: "/participer#exposant" }}
-        secondary={{ label: "Contacter le comité", href: "/contact" }}
+        secondary={{ label: "Contacter le comité", href: "/contact?objet=exposant" }}
       />
 
       <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: TITLE, path: PATH }])} />
