@@ -13,3 +13,4 @@ export * from "./programme";
 export * from "./statistics";
 export * from "./theme";
 export * from "./timeline";
+export * from "./home";

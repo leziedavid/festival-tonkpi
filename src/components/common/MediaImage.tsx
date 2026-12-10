@@ -55,7 +55,7 @@ export function MediaImage({
             background: `linear-gradient(135deg, ${fallback?.from ?? "var(--color-kola-800)"}, ${fallback?.to ?? "var(--color-kola-950)"})`,
           }}
         >
-          <MotifPattern variant={fallback?.motif ?? "losanges"} fade="radial" className="text-ocre-300 opacity-20" />
+          <MotifPattern variant={fallback?.motif ?? "losanges"} fade="radial" color="#e5bb5c" className="opacity-20" />
           {fallback?.label && (
             <span className="relative font-display text-display-md text-kola-50/90">{fallback.label}</span>
           )}

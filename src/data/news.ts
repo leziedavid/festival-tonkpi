@@ -8,10 +8,10 @@ export const news: Article[] = [
   {
     id: "news-theme-2026",
     slug: "theme-9e-edition-culture-et-communication",
-    title: "« Culture et Communication », thème de la 9ᵉ édition",
+    title: "« Culture et Communication », thème de la 9e édition",
     excerpt: "La neuvième édition du Festival Tonkpi Nihidaley s'intéresse à la manière de transmettre et de faire rayonner la culture Dan.",
     body: [
-      "Le thème de la 9ᵉ édition du Festival Tonkpi Nihidaley est « Culture et Communication ».",
+      "Le thème de la 9e édition du Festival Tonkpi Nihidaley est « Culture et Communication ».",
       "Programme, invités et dates seront publiés sur ce site dès leur annonce officielle.",
     ],
     category: "annonce",
@@ -35,9 +35,9 @@ export const news: Article[] = [
   {
     id: "news-theme-2025",
     slug: "retour-8e-edition-alliances-interethniques",
-    title: "Retour sur la 8ᵉ édition : « Culture et alliances interethniques »",
+    title: "Retour sur la 8e édition : « Culture et alliances interethniques »",
     excerpt: "En 2025, le festival a célébré les alliances qui unissent les peuples et fondent le vivre-ensemble.",
-    body: ["La 8ᵉ édition s'est tenue sur le thème « Culture et alliances interethniques »."],
+    body: ["La 8e édition s'est tenue sur le thème « Culture et alliances interethniques »."],
     category: "edition",
     publishedAt: "2026-12-10",
     editionYear: 2025,

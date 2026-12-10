@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { Partner, SectionTone, Sponsor } from "@/types";
 import { cn } from "@/lib/utils";
 import { EmptyState } from "./EmptyState";
@@ -38,6 +39,8 @@ export interface SponsorGridProps {
   title?: string;
   eyebrow?: string;
   description?: string;
+  /** Action sous la grille (ex. « Devenir partenaire »). */
+  action?: ReactNode;
   tone?: SectionTone;
   /** Message si aucun logo ; `false` masque la section. */
   emptyMessage?: string | false;
@@ -52,6 +55,7 @@ export function SponsorGrid({
   title = "Ils soutiennent le festival",
   eyebrow = "Sponsors et partenaires",
   description,
+  action,
   tone = "white",
   emptyMessage = "La liste officielle des sponsors et partenaires sera publiée prochainement.",
   hidden,
@@ -93,6 +97,7 @@ export function SponsorGrid({
           )}
         </div>
       )}
+      {action && <div className="mt-10 flex justify-center">{action}</div>}
     </Section>
   );
 }

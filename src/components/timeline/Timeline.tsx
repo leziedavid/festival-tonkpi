@@ -6,6 +6,7 @@ import { SectionHeading } from "@/components/common/SectionHeading";
 import { StatusBadge } from "@/components/common/StatusBadge";
 import type { SectionTone, TimelineEntry } from "@/types";
 import { cn } from "@/lib/utils";
+import { OrdinalText } from "@/components/common/OrdinalText";
 
 export interface TimelineProps {
   entries: TimelineEntry[];
@@ -62,7 +63,7 @@ export function Timeline({
                 <h3 className="mt-3 text-display-sm">
                   {entry.href ? (
                     <AppLink href={entry.href} className="after:absolute after:inset-0 hover:text-primary">
-                      {entry.title}
+                      <OrdinalText text={entry.title} />
                     </AppLink>
                   ) : (
                     entry.title

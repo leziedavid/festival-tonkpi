@@ -39,7 +39,7 @@ export function PageHeader({
           <div aria-hidden className="absolute inset-0 -z-10 bg-kola-950/70" />
         </>
       )}
-      <MotifPattern variant={motif} fade="radial" className="-z-10 text-ocre-400 opacity-[0.07]" />
+      <MotifPattern variant={motif} fade="radial" className="-z-10 opacity-[0.07]" />
       <Container className="relative pb-20 md:pb-28">
         {breadcrumbs && <Breadcrumbs items={breadcrumbs} className="mb-8" />}
         {eyebrow && <Eyebrow className="mb-5">{eyebrow}</Eyebrow>}

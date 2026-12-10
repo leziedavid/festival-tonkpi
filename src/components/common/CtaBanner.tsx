@@ -22,7 +22,7 @@ export function CtaBanner({ title, description, eyebrow, primary, secondary, hid
     <section className="py-16 md:py-24" aria-label={title}>
       <Container>
         <Reveal preset="scaleIn" className="tone-laterite relative isolate overflow-hidden rounded-[2rem] bg-background px-6 py-14 text-center text-foreground md:px-16 md:py-20">
-          <MotifPattern variant="losanges" fade="radial" className="-z-10 text-ocre-200 opacity-[0.12]" />
+          <MotifPattern variant="losanges" fade="radial" color="#efd38f" className="-z-10 opacity-[0.12]" />
           {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
           <h2 className="mx-auto max-w-3xl text-display-lg font-medium">{title}</h2>
           {description && <p className="mx-auto mt-5 max-w-2xl text-lead text-muted-foreground">{description}</p>}

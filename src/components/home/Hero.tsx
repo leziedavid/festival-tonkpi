@@ -55,7 +55,7 @@ export function Hero({ title, highlight, subtitle, eyebrow, image, video, countd
         )}
       </div>
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-kola-950/70 via-kola-950/35 to-kola-950/90" />
-      <MotifPattern variant="losanges" fade="radial" className="-z-10 text-ocre-400 opacity-[0.06]" />
+      <MotifPattern variant="losanges" fade="radial" className="-z-10 opacity-[0.06]" />
 
       <Container size="wide" className="flex flex-1 flex-col justify-center pt-32 pb-40 md:pt-40 md:pb-48">
         {eyebrow && <Reveal className="mb-6">{eyebrow}</Reveal>}

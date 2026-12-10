@@ -107,7 +107,8 @@ Vitrine avec les vraies données (y compris les états vides) : **`/design-syste
 | Dossier | Composants |
 | --- | --- |
 | `layout/` | `SiteHeader` (transparent → verre au défilement, menu plein écran accessible), `SiteFooter`, `NavLinks` |
-| `home/` | `Hero` (image ou vidéo, compte à rebours, CTA) |
+| `home/` | `Hero` (image ou vidéo, compte à rebours, CTA), `FestivalIntro`, `RegionIntro`, `CultureHighlights`, `TouristSites` |
+| `initiator/` | `InitiatorSection` (variante `detailed` pour « Le Festival ») |
 | `edition/` | `EditionHero` (identité de l'édition), `EditionCard`, `EditionPager` |
 | `timeline/` | `Timeline` (alternée sur desktop) |
 | `programme/` | `Programme` (onglets par jour), `ProgrammeDay` |
@@ -125,6 +126,21 @@ Conventions des sections :
 - `MediaImage` affiche un dégradé + motif tant qu'aucune photo n'est fournie ;
 - les slogans non officiels portent la mention « Slogan proposé ».
 - Réseaux sociaux : le jeu Solar n'a pas de logos de marques ; icône générique + nom du réseau.
+
+## Page d'accueil
+
+L'ordre, les titres et l'affichage de chaque section se règlent dans **`src/data/home.ts`** (`sections`) :
+`enabled` active ou masque une section, `whenEmpty` choisit entre « à venir » (`placeholder`) et masquage (`hide`),
+`limit` borne le nombre d'éléments. `src/app/page.tsx` associe chaque clé à son composant, sans aucune donnée en dur.
+
+## Performance
+
+Mesures Lighthouse (build de production, page d'accueil) : mobile **89–94** / desktop **100** en performance,
+**100** en accessibilité et SEO. Choix qui comptent :
+- motifs décoratifs en tuile SVG `background-image` (un grand `<svg><pattern>` coûtait plusieurs secondes sur mobile) ;
+- Fraunces limitée à l'axe de graisse (sans SOFT/opsz) ;
+- ordinaux écrits « 9e » dans les données et mis en exposant par `<OrdinalText>` : les caractères « ᵉ ʳ »
+  imposaient le chargement des polices latin-ext.
 
 ## Chronologie officielle des éditions
 
@@ -148,6 +164,6 @@ Chaque édition aura sa propre identité visuelle (couleurs, bannière, slogan).
 2. ✅ Design system (couleurs, typographie, composants de base)
 3. ✅ Fichiers `data` et interfaces TypeScript
 4. ✅ Composants réutilisables
-5. Page d'accueil
+5. ✅ Page d'accueil
 6. Autres pages, une par une
 7. Contenus, images et données historiques

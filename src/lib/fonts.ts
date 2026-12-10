@@ -5,7 +5,7 @@ export const fontDisplay = Fraunces({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
-  axes: ["SOFT", "opsz"],
+  // Axe de graisse uniquement : les axes SOFT/opsz alourdissaient le fichier (LCP mobile).
 });
 
 /** Police de texte : sans-serif moderne et très lisible. */

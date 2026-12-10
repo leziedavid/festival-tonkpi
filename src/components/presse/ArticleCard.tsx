@@ -4,6 +4,7 @@ import { MediaImage } from "@/components/common/MediaImage";
 import { Badge } from "@/components/ui/badge";
 import type { Article } from "@/types";
 import { formatDate } from "@/lib/format";
+import { OrdinalText } from "@/components/common/OrdinalText";
 
 const CATEGORY_LABELS: Record<Article["category"], string> = {
   annonce: "Annonce",
@@ -39,7 +40,7 @@ export function ArticleCard({ article, href, featured = false }: ArticleCardProp
         </div>
         <h3 className={featured ? "mt-4 text-display-md" : "mt-4 text-display-sm"}>
           <AppLink href={href} className="after:absolute after:inset-0 group-hover:text-primary">
-            {article.title}
+            <OrdinalText text={article.title} />
           </AppLink>
         </h3>
         <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{article.excerpt}</p>

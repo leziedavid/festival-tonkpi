@@ -1,0 +1,131 @@
+import type { HomeContent } from "@/types";
+
+/**
+ * Page d'accueil : ordre, activation et textes des sections.
+ * Pour masquer une section : `enabled: false`. Pour la déplacer : changer sa position.
+ * Une liste vide affiche un message (« placeholder ») ou masque la section (« hide »).
+ */
+export const homeContent: HomeContent = {
+  hero: {
+    highlight: "Nihidaley",
+    primaryCta: { label: "Participer", href: "/participer" },
+    secondaryCta: { label: "Découvrir le festival", href: "/le-festival" },
+  },
+  featuredCultureTopics: ["masques", "danse", "musique", "traditions"],
+  cta: {
+    eyebrow: "Rejoignez-nous",
+    title: "Vivez la culture Dan au cœur des montagnes de Man",
+    description: "Visiteur, artisan, partenaire ou investisseur : le Tonkpi vous attend.",
+    primary: { label: "Participer au festival", href: "/participer" },
+    secondary: { label: "Nous contacter", href: "/contact" },
+  },
+  sections: [
+    {
+      key: "festival",
+      enabled: true,
+      eyebrow: "Le festival",
+      title: "Une célébration des arts et de la culture Dan",
+      link: { label: "Découvrir le festival", href: "/le-festival" },
+    },
+    {
+      key: "tonkpi",
+      enabled: true,
+      eyebrow: "Le Tonkpi",
+      title: "Le pays des dix-huit montagnes",
+      link: { label: "Explorer la région", href: "/culture-dan#montagnes" },
+    },
+    {
+      key: "peuple-dan",
+      enabled: true,
+      eyebrow: "Le peuple Dan",
+      title: "Une culture vivante, des masques au rythme des tambours",
+      description: "Héritiers d'une tradition artistique reconnue dans le monde entier, les Dan perpétuent leurs savoirs, leurs danses et leurs cérémonies.",
+      link: { label: "Toute la culture Dan", href: "/culture-dan" },
+    },
+    {
+      key: "region",
+      enabled: true,
+      eyebrow: "Destination Tonkpi",
+      title: "Sommets, cascades et forêts sacrées",
+      description: "Le festival est aussi une invitation à découvrir des paysages uniques en Côte d'Ivoire.",
+      link: { label: "Les sites touristiques", href: "/culture-dan#sites" },
+      limit: 6,
+    },
+    {
+      key: "initiateur",
+      enabled: true,
+      eyebrow: "L'initiateur",
+      title: "Une vision pour le Tonkpi",
+      link: { label: "En savoir plus", href: "/le-festival#initiateur" },
+    },
+    { key: "chiffres", enabled: true, eyebrow: "Chiffres clés", title: "Le festival en chiffres" },
+    {
+      key: "timeline",
+      enabled: true,
+      eyebrow: "Depuis 2017",
+      title: "Neuf éditions, une histoire",
+      description: "Chaque édition a porté un thème, une couleur et une ambition pour le Tonkpi.",
+    },
+    {
+      key: "edition-en-cours",
+      enabled: true,
+      eyebrow: "Édition en cours",
+      link: { label: "Découvrir l'édition", href: "/editions/2026" },
+    },
+    {
+      key: "programme",
+      enabled: true,
+      eyebrow: "Programme",
+      title: "Quatre jours de festivités",
+      link: { label: "Programme complet", href: "/programme" },
+    },
+    {
+      key: "invites",
+      enabled: true,
+      eyebrow: "Ils font le festival",
+      title: "Les invités",
+      whenEmpty: "placeholder",
+      emptyMessage: "Les invités de la 9e édition seront annoncés prochainement.",
+      limit: 8,
+    },
+    {
+      key: "artisans",
+      enabled: true,
+      eyebrow: "Savoir-faire",
+      title: "Les artisans",
+      whenEmpty: "hide",
+      limit: 6,
+    },
+    {
+      key: "expositions",
+      enabled: true,
+      eyebrow: "Arts et espaces",
+      title: "Expositions et villages du festival",
+      link: { label: "Toutes les expositions", href: "/expositions" },
+      limit: 6,
+    },
+    { key: "actualites", enabled: true, eyebrow: "Actualités", title: "Les dernières nouvelles", link: { label: "Toutes les actualités", href: "/presse" }, limit: 3 },
+    {
+      key: "partenaires",
+      enabled: true,
+      eyebrow: "Sponsors et partenaires",
+      title: "Ils soutiennent le festival",
+      whenEmpty: "placeholder",
+      emptyMessage: "Associez votre image à un événement culturel majeur de l'Ouest ivoirien.",
+      link: { label: "Devenir partenaire", href: "/contact" },
+    },
+    {
+      key: "galerie",
+      enabled: true,
+      eyebrow: "En images",
+      title: "La galerie",
+      whenEmpty: "placeholder",
+      emptyMessage: "Les photos des éditions sont en cours de collecte. Vous en possédez ? Contribuez à la mémoire du festival.",
+      link: { label: "Toute la galerie", href: "/galerie" },
+      limit: 9,
+    },
+    { key: "temoignages", enabled: true, eyebrow: "Témoignages", title: "Ils ont vécu le festival", whenEmpty: "hide" },
+    { key: "faq", enabled: true, eyebrow: "FAQ", title: "Questions fréquentes" },
+    { key: "cta", enabled: true },
+  ],
+};

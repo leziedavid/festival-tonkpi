@@ -10,13 +10,14 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 import type { NavItem } from "@/types";
 import { cn } from "@/lib/utils";
 import { NavLinks } from "./NavLinks";
+import { OrdinalText } from "@/components/common/OrdinalText";
 
 interface SiteHeaderProps {
   /** Toutes les entrées du menu (menu plein écran). */
   items: NavItem[];
   /** Bouton d'action principal (ex. « Participer »). */
   cta?: NavItem;
-  /** Ligne d'information sous le menu mobile, ex. « 9ᵉ édition · Culture et Communication ». */
+  /** Ligne d'information sous le menu mobile, ex. « 9e édition · Culture et Communication ». */
   menuNote?: string;
 }
 
@@ -77,7 +78,7 @@ export function SiteHeader({ items, cta, menuNote }: SiteHeaderProps) {
               side="right"
               className="tone-dark w-full border-none bg-background p-0 text-foreground sm:max-w-md [&>button]:top-6 [&>button]:right-6 [&>button]:text-kola-50"
             >
-              <MotifPattern variant="losanges" fade="bottom" className="text-ocre-400 opacity-[0.06]" />
+              <MotifPattern variant="losanges" fade="bottom" className="opacity-[0.06]" />
               <div className="relative flex h-full flex-col overflow-y-auto px-8 pt-6 pb-8">
                 <SheetTitle className="sr-only">Menu</SheetTitle>
                 <SheetDescription className="sr-only">Toutes les rubriques du site du festival</SheetDescription>
@@ -98,7 +99,7 @@ export function SiteHeader({ items, cta, menuNote }: SiteHeaderProps) {
                     </AppLink>
                   </Button>
                 )}
-                {menuNote && <p className="mt-6 text-sm text-muted-foreground">{menuNote}</p>}
+                {menuNote && <p className="mt-6 text-sm text-muted-foreground"><OrdinalText text={menuNote} /></p>}
               </div>
               <MotifBand className="absolute inset-x-0 bottom-0" height={8} />
             </SheetContent>

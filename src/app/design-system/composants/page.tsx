@@ -1,3 +1,4 @@
+import { OrdinalText } from "@/components/common/OrdinalText";
 import { BusinessForum } from "@/components/business";
 import { Container, Contact, Countdown, CtaBanner, FAQ, Section, SectionHeading, SponsorGrid, Statistics, Testimonials } from "@/components/common";
 import { EditionCard, EditionHero, EditionPager } from "@/components/edition";
@@ -70,7 +71,7 @@ export default async function ComponentsShowcasePage() {
   return (
     <>
       <Hero
-        eyebrow={<p className="eyebrow">{editionLabel(current.number)} · {current.year}</p>}
+        eyebrow={<p className="eyebrow"><OrdinalText text={editionLabel(current.number)} /> · {current.year}</p>}
         title={festival.name}
         highlight="Nihidaley"
         subtitle={festival.tagline}
@@ -85,7 +86,7 @@ export default async function ComponentsShowcasePage() {
 
       <Section tone="dark" spacing="sm" aria-label="Compte à rebours, exemple">
         <p className="eyebrow mb-4">Countdown · exemple avec une date fictive</p>
-        <Countdown target="2027-02-01T09:00:00Z" caption="Exemple : ouverture le 1ᵉʳ février 2027 à 9 h" />
+        <Countdown target="2027-02-01T09:00:00Z" caption="Exemple : ouverture le 1er février 2027 à 9 h" />
       </Section>
 
       <Statistics items={stats} />

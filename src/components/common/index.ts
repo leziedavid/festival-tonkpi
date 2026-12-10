@@ -23,3 +23,4 @@ export { SponsorGrid, type SponsorGridProps } from "./SponsorGrid";
 export { Statistics, type StatisticsProps } from "./Statistics";
 export { StatusBadge } from "./StatusBadge";
 export { TestimonialCard, Testimonials, type TestimonialsProps } from "./Testimonials";
+export { OrdinalText } from "./OrdinalText";

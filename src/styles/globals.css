@@ -266,7 +266,6 @@
   h3,
   h4 {
     @apply font-display text-balance;
-    font-variation-settings: "SOFT" 30, "opsz" 96;
   }
   p {
     text-wrap: pretty;
@@ -298,7 +297,7 @@
 
 /* Petit libellé au-dessus des titres */
 @utility eyebrow {
-  @apply text-xs font-semibold tracking-[0.28em] uppercase;
+  @apply font-sans text-xs font-semibold tracking-[0.28em] uppercase;
   color: var(--gold);
 }
 

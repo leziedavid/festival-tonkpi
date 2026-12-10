@@ -2,12 +2,12 @@
 
 const LOCALE = "fr-FR";
 
-/** 1 → « 1ʳᵉ », 9 → « 9ᵉ ». */
+/** 1 → « 1re », 9 → « 9e ». */
 export function ordinal(value: number): string {
-  return value === 1 ? "1ʳᵉ" : `${value}ᵉ`;
+  return value === 1 ? "1re" : `${value}e`;
 }
 
-/** « 1ʳᵉ édition », « 9ᵉ édition ». */
+/** « 1re édition », « 9e édition ». */
 export function editionLabel(number: number): string {
   return `${ordinal(number)} édition`;
 }

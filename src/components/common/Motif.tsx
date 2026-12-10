@@ -5,93 +5,68 @@ import { cn } from "@/lib/utils";
 /*
  * Motifs géométriques originaux, inspirés du vocabulaire décoratif Dan
  * (losanges des tissages, lignes des montagnes de Man, scarifications en points).
- * Dessinés en `currentColor` : la couleur se règle avec `text-*`, l'intensité avec `opacity-*`.
+ *
+ * Performance : le motif est une petite tuile SVG répétée en `background-image` par le
+ * navigateur. (Un grand <svg><pattern> masqué coûtait plusieurs secondes de rendu sur mobile.)
  */
-const TILES: Record<MotifVariant, { size: number; content: React.ReactNode }> = {
+const TILES: Record<MotifVariant, { size: number; svg: (color: string) => string }> = {
   losanges: {
     size: 32,
-    content: (
-      <>
-        <path d="M16 2 30 16 16 30 2 16Z" fill="none" stroke="currentColor" strokeWidth="1.2" />
-        <path d="M16 10 22 16 16 22 10 16Z" fill="currentColor" />
-      </>
-    ),
+    svg: (c) => `<path d="M16 2 30 16 16 30 2 16Z" fill="none" stroke="${c}" stroke-width="1.2"/><path d="M16 10 22 16 16 22 10 16Z" fill="${c}"/>`,
   },
   montagnes: {
     size: 40,
-    content: (
-      <>
-        <path d="M0 30 10 14 20 30 30 14 40 30" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <path d="M0 40 10 24 20 40 30 24 40 40" fill="none" stroke="currentColor" strokeWidth="0.8" />
-      </>
-    ),
+    svg: (c) => `<path d="M0 30 10 14 20 30 30 14 40 30" fill="none" stroke="${c}" stroke-width="1.4"/><path d="M0 40 10 24 20 40 30 24 40 40" fill="none" stroke="${c}" stroke-width=".8"/>`,
   },
   points: {
     size: 20,
-    content: (
-      <>
-        <circle cx="5" cy="5" r="1.6" fill="currentColor" />
-        <circle cx="15" cy="15" r="1.6" fill="currentColor" />
-      </>
-    ),
+    svg: (c) => `<circle cx="5" cy="5" r="1.6" fill="${c}"/><circle cx="15" cy="15" r="1.6" fill="${c}"/>`,
   },
   tissage: {
     size: 24,
-    content: (
-      <>
-        <path d="M0 6h24M0 18h24" stroke="currentColor" strokeWidth="1" />
-        <path d="M6 0v24M18 0v24" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
-        <rect x="9" y="9" width="6" height="6" fill="currentColor" />
-      </>
-    ),
+    svg: (c) => `<path d="M0 6h24M0 18h24" stroke="${c}"/><path d="M6 0v24M18 0v24" stroke="${c}" stroke-dasharray="3 3"/><rect x="9" y="9" width="6" height="6" fill="${c}"/>`,
   },
 };
 
+/** URL `data:` d'une tuile de motif, dans la couleur donnée. */
+export function motifTileUrl(variant: MotifVariant, color: string): string {
+  const tile = TILES[variant];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${tile.size}" height="${tile.size}">${tile.svg(color)}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+const FADES = {
+  none: undefined,
+  radial: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
+  bottom: "linear-gradient(to bottom, black, transparent)",
+} as const;
+
 interface MotifPatternProps {
   variant?: MotifVariant;
+  /** Couleur des traits (hexadécimal ; les variables CSS ne passent pas dans une image). */
+  color?: string;
   /** Facteur d'échelle du motif (1 = taille d'origine). */
   scale?: number;
+  /** Intensité : utiliser `opacity-*`. Position : `-z-10`, etc. */
   className?: string;
-  /** Dégradé de fondu sur les bords : « none », « radial » ou « bottom ». */
-  fade?: "none" | "radial" | "bottom";
+  /** Fondu sur les bords : « none », « radial » ou « bottom ». */
+  fade?: keyof typeof FADES;
 }
 
 /** Fond décoratif répétant un motif ; purement décoratif (aria-hidden). */
-export function MotifPattern({
-  variant = "losanges",
-  scale = 1,
-  className,
-  fade = "none",
-}: MotifPatternProps) {
-  const id = useId();
-  const tile = TILES[variant];
-  const mask =
-    fade === "radial"
-      ? "radial-gradient(ellipse at center, black 30%, transparent 75%)"
-      : fade === "bottom"
-        ? "linear-gradient(to bottom, black, transparent)"
-        : undefined;
-
+export function MotifPattern({ variant = "losanges", color = "#d4a23c", scale = 1, className, fade = "none" }: MotifPatternProps) {
+  const size = TILES[variant].size * scale;
+  const mask = FADES[fade];
   return (
-    <svg
+    <div
       aria-hidden
-      focusable="false"
-      className={cn("pointer-events-none absolute inset-0 h-full w-full", className)}
-      style={mask ? { maskImage: mask, WebkitMaskImage: mask } : undefined}
-    >
-      <defs>
-        <pattern
-          id={id}
-          width={tile.size}
-          height={tile.size}
-          patternUnits="userSpaceOnUse"
-          patternTransform={`scale(${scale})`}
-        >
-          {tile.content}
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill={`url(#${id})`} />
-    </svg>
+      className={cn("pointer-events-none absolute inset-0", className)}
+      style={{
+        backgroundImage: motifTileUrl(variant, color),
+        backgroundSize: `${size}px ${size}px`,
+        ...(mask ? { maskImage: mask, WebkitMaskImage: mask } : {}),
+      }}
+    />
   );
 }
 

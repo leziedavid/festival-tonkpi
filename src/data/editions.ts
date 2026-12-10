@@ -9,7 +9,7 @@ import type { Edition, EditionTheme, Source } from "@/types";
  *  - les slogans marqués `sloganIsOfficial: false` sont des propositions éditoriales du site ;
  *  - les relations (invités, sponsors...) sont des identifiants résolus par `src/services`.
  *
- * Il n'y a pas eu d'édition en 2022 : la 6ᵉ édition s'est tenue en 2023.
+ * Il n'y a pas eu d'édition en 2022 : la 6e édition s'est tenue en 2023.
  */
 
 const LOCATION = "Man, région du Tonkpi";

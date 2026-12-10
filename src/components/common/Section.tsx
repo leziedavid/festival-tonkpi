@@ -56,7 +56,8 @@ export function Section({
         <MotifPattern
           variant={motif}
           fade="radial"
-          className={cn("-z-10", isDark ? "text-ocre-400 opacity-[0.07]" : "text-kola-900 opacity-[0.05]")}
+          color={isDark ? "#d4a23c" : "#1b120c"}
+          className={cn("-z-10", isDark ? "opacity-[0.07]" : "opacity-[0.05]")}
         />
       )}
       {container ? <Container size={container}>{children}</Container> : children}

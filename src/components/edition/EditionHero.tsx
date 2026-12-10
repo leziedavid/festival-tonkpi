@@ -9,6 +9,7 @@ import { StatusBadge } from "@/components/common/StatusBadge";
 import { Badge } from "@/components/ui/badge";
 import { editionLabel, formatDateRange } from "@/lib/format";
 import type { EditionSummary } from "@/types";
+import { OrdinalText } from "@/components/common/OrdinalText";
 
 interface EditionHeroProps {
   edition: EditionSummary & { location?: string };
@@ -30,7 +31,7 @@ export function EditionHero({ edition, breadcrumbs }: EditionHeroProps) {
             <div aria-hidden className="absolute inset-0 -z-10 bg-edition-surface/75" />
           </>
         )}
-        <MotifPattern variant={identity.theme.motif} fade="radial" className="-z-10 text-edition-accent opacity-[0.08]" />
+        <MotifPattern variant={identity.theme.motif} fade="radial" color={identity.theme.accent} className="-z-10 opacity-[0.08]" />
         <span
           aria-hidden
           className="pointer-events-none absolute -right-6 bottom-10 -z-10 font-display text-[clamp(8rem,28vw,22rem)] leading-none font-medium text-edition-accent/10 select-none"
@@ -41,7 +42,7 @@ export function EditionHero({ edition, breadcrumbs }: EditionHeroProps) {
         <Container className="relative pb-24 md:pb-32">
           {breadcrumbs && <Breadcrumbs items={breadcrumbs} className="mb-8" />}
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="edition">{editionLabel(edition.number)}</Badge>
+            <Badge variant="edition"><OrdinalText text={editionLabel(edition.number)} /></Badge>
             <StatusBadge status={edition.themeStatus} label="Thème à documenter" />
           </div>
           <h1 className="mt-6 max-w-4xl text-display-xl font-medium">

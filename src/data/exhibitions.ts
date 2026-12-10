@@ -2,7 +2,7 @@ import type { Artisan, Exhibition, Village } from "@/types";
 
 /**
  * Expositions, artisans et villages thématiques.
- * Les catégories proviennent des activités confirmées de la 1ʳᵉ édition (2017).
+ * Les catégories proviennent des activités confirmées de la 1re édition (2017).
  * Titres d'œuvres, commissaires et exposants restent à documenter.
  */
 export const exhibitions: Exhibition[] = [

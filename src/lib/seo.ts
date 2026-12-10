@@ -130,3 +130,15 @@ export function faqJsonLd(items: { question: string; answer: string }[]): JsonLd
     })),
   };
 }
+
+export function websiteJsonLd(): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    alternateName: siteConfig.shortName,
+    url: siteConfig.url,
+    inLanguage: siteConfig.language,
+    description: siteConfig.description,
+  };
+}
