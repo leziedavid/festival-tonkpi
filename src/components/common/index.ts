@@ -26,3 +26,4 @@ export { TestimonialCard, Testimonials, type TestimonialsProps } from "./Testimo
 export { OrdinalText } from "./OrdinalText";
 export { ContactFromQuery } from "./ContactFromQuery";
 export { ImageSlideshow, type ImageSlideshowProps } from "./ImageSlideshow";
+export { ThemeToggle } from "./ThemeToggle";

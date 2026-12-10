@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Icon } from "@iconify/react";
 import { AppLink } from "@/components/common/AppLink";
 import { Container } from "@/components/common/Container";
@@ -23,7 +24,11 @@ export function EditionPager({ previous, next, basePath = "/editions" }: Edition
         {direction === "prev" ? "Édition précédente" : "Édition suivante"}
         {direction === "next" && <Icon icon="solar:arrow-right-linear" aria-hidden className="transition-transform group-hover:translate-x-1" />}
       </span>
-      <span className="font-display text-display-sm" style={{ color: edition.identity.theme.primary }}>
+      {/* Couleur principale en clair, accent lumineux en sombre (contraste). */}
+      <span
+        className="font-display text-display-sm text-[var(--pager-light)] dark:text-[var(--pager-dark)]"
+        style={{ "--pager-light": edition.identity.theme.primary, "--pager-dark": edition.identity.theme.accent } as CSSProperties}
+      >
         {edition.year}
       </span>
       <span className="line-clamp-1 text-sm">{edition.theme ?? "Thème à documenter"}</span>

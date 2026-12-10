@@ -5,6 +5,7 @@ import { IconRegistry } from "@/lib/icons/registry";
 import { buildMetadata, organizationJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MotionProvider } from "@/components/common/MotionProvider";
+import { themeInitScript } from "@/lib/theme";
 import { SiteFooter, SiteHeader } from "@/components/layout";
 import { editionLabel } from "@/lib/format";
 import { getCurrentEdition, getFestival, getFooterNavigation, getMainNavigation } from "@/services";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#1b120c",
-  colorScheme: "light",
+  colorScheme: "light dark",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -37,7 +38,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const cta = navigation.find((item) => item.highlight);
 
   return (
-    <html lang="fr" className={`${fontSans.variable} ${fontDisplay.variable} h-full antialiased`}>
+    <html lang="fr" className={`${fontSans.variable} ${fontDisplay.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Thème clair/sombre posé avant l'affichage (pas de flash). */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <IconRegistry />
         <a

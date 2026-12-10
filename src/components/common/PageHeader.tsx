@@ -31,7 +31,7 @@ export function PageHeader({
   image,
   motif = "losanges",
   children,
-  mountainsClassName = "text-kola-50",
+  mountainsClassName = "text-page",
   className,
 }: PageHeaderProps) {
   return (

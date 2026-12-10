@@ -78,7 +78,7 @@ export function EditionHero({ edition, breadcrumbs }: EditionHeroProps) {
             )}
           </ul>
         </Container>
-        <Mountains className="absolute inset-x-0 bottom-0 h-16 text-kola-50 md:h-24" />
+        <Mountains className="absolute inset-x-0 bottom-0 h-16 text-page md:h-24" />
       </header>
     </EditionThemeScope>
   );

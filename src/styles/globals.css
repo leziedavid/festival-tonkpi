@@ -150,6 +150,32 @@
   --edition-accent: var(--color-ocre-400);
   --edition-surface: var(--color-kola-900);
   --edition-surface-foreground: var(--color-kola-50);
+
+  /* Fond de page, indépendant des tons de section (raccord des montagnes sous les bannières). */
+  --page: var(--color-kola-50);
+}
+
+/* ---------- Mode sombre (classe .dark sur <html>, posée avant l'affichage) ---------- */
+.dark {
+  color-scheme: dark;
+  --background: var(--color-kola-950);
+  --foreground: var(--color-kola-50);
+  --card: var(--color-kola-900);
+  --card-foreground: var(--color-kola-50);
+  --popover: var(--color-kola-900);
+  --popover-foreground: var(--color-kola-50);
+  --primary: var(--color-ocre-400);
+  --primary-foreground: var(--color-kola-900);
+  --secondary: var(--color-kola-800);
+  --secondary-foreground: var(--color-kola-50);
+  --muted: var(--color-kola-800);
+  --muted-foreground: var(--color-kola-300);
+  --accent: color-mix(in oklab, var(--color-ocre-400) 18%, transparent);
+  --accent-foreground: var(--color-kola-50);
+  --gold: var(--color-ocre-400);
+  --border: color-mix(in oklab, var(--color-kola-50) 14%, transparent);
+  --input: color-mix(in oklab, var(--color-kola-50) 22%, transparent);
+  --page: var(--color-kola-950);
 }
 
 @theme inline {
@@ -182,6 +208,7 @@
   --color-edition-accent: var(--edition-accent);
   --color-edition-surface: var(--edition-surface);
   --color-edition-surface-foreground: var(--edition-surface-foreground);
+  --color-page: var(--page);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -244,6 +271,21 @@
     --background: var(--edition-surface);
     --foreground: var(--edition-surface-foreground);
     --primary: var(--edition-accent);
+  }
+
+  /* Mode sombre : les tons clairs passent en nuances de kola profond. */
+  .dark .tone-light {
+    --background: var(--color-kola-950);
+  }
+  .dark .tone-sand {
+    --background: color-mix(in oklab, var(--color-kola-900) 70%, var(--color-kola-950));
+    --muted: var(--color-kola-800);
+  }
+  .dark .tone-white {
+    --background: var(--color-kola-900);
+  }
+  .dark .tone-dark {
+    --background: color-mix(in oklab, var(--color-kola-800) 55%, var(--color-kola-950));
   }
 }
 

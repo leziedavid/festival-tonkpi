@@ -4,6 +4,7 @@ import { Icon } from "@iconify/react";
 import { useEffect, useState } from "react";
 import { AppLink } from "@/components/common/AppLink";
 import { Logo } from "@/components/common/Logo";
+import { ThemeToggle } from "@/components/common/ThemeToggle";
 import { MotifBand, MotifPattern } from "@/components/common/Motif";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -59,6 +60,7 @@ export function SiteHeader({ items, cta, menuNote }: SiteHeaderProps) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           {cta && (
             <Button asChild variant="gold" size="sm" className="hidden sm:inline-flex">
               <AppLink href={cta.href}>
