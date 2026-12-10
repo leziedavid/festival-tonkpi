@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Feuille de style globale.
+ * Les jetons complets du design system (palette Dan, ombres, motifs)
+ * sont définis à l'étape 2 ; ces valeurs sont un socle provisoire.
+ */
+
+:root {
+  --background: #fbf7f0;
+  --foreground: #1b120c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}

@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Festival Tonkpi Nihidaley : site officiel
 
-## Getting Started
+Vitrine numérique et mémoire officielle du **Festival Tonkpi Nihidaley**,
+le Festival des Arts et de la Culture Dan (région du Tonkpi, Man, Côte d'Ivoire).
 
-First, run the development server:
+Frontend seul : Next.js (App Router), TypeScript, TailwindCSS v4, shadcn/ui (Radix),
+Framer Motion, `next/image`, `next/font`, icônes **Solar** via `@iconify/react` (jamais Lucide).
+
+## Démarrer
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # renseigner NEXT_PUBLIC_SITE_URL
+npm run dev                  # http://localhost:3000
+npm run build                # build de production (échoue sur toute erreur TypeScript)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Architecture
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/                 Routes (App Router) : pages, layout, robots.ts, sitemap.ts
+  components/
+    ui/                Primitives shadcn/ui (Button, Badge, Accordion, Sheet...)
+    common/            Briques transverses (SectionHeading, Container, Reveal...)
+    layout/            Header, Footer, navigation mobile
+    home/              Sections de la page d'accueil
+    edition/           Sections d'une page d'édition
+    programme/         Programme, journées, sessions
+    speaker/           Invités, artistes, intervenants
+    gallery/           Galerie photo et vidéo
+    exhibition/        Expositions, artisans, villages
+    business/          Business Forum
+    presse/            Actualités, articles, médias
+    timeline/          Frise chronologique des éditions
+    culture/           Culture Dan
+    initiator/         Présentation de l'initiateur
+    seo/               JSON-LD, fil d'Ariane
+  config/              Configuration technique (URL, langue)
+  data/                Contenus typés : la seule source de données des composants
+  hooks/               Hooks React réutilisables
+  lib/                 Utilitaires (cn, SEO, polices, icônes)
+  styles/              globals.css et design system
+  types/               Interfaces TypeScript du domaine
+public/
+  images/{banners,editions/<année>,gallery/<année>,culture,initiator,...}
+  videos/  documents/  logos/  icons/
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Règles du projet
 
-## Learn More
+- **Aucune donnée dans les composants.** Les composants reçoivent des props ; les pages lisent
+  `src/data`. Pour brancher une API (NestJS, Spring Boot), on remplace l'implémentation des
+  fichiers `src/data` (ou d'une couche `lib/api` qui garde les mêmes types) sans toucher aux composants.
+- **Types d'abord.** Toute donnée est décrite dans `src/types`.
+- **Icônes Solar uniquement** : `import { Icon } from "@iconify/react"` puis
+  `<Icon icon="solar:..." />`. `npm run icons` (lancé avant `dev` et `build`) génère un
+  sous-ensemble hors ligne des icônes utilisées : aucun appel réseau à l'API Iconify.
+- **Sections activables** : chaque section accepte des props et peut être masquée (voir étape 4).
+- **Accessibilité** : lien d'évitement, contrastes AA, navigation clavier, `aria-*` sur les contrôles.
+- **SEO** : `buildMetadata()` pour chaque page, JSON-LD via `<JsonLd />`, sitemap et robots générés.
 
-To learn more about Next.js, take a look at the following resources:
+## Chronologie officielle des éditions
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Édition | Année | Thème | Statut |
+| --- | --- | --- | --- |
+| 1ʳᵉ | 2017 | Culture et développement : enjeux et perspectives pour la région du Tonkpi | Officiel |
+| 2ᵉ | 2018 | Culture et cohésion sociale | Officiel |
+| 3ᵉ | 2019 | Paix et culture | Officiel |
+| 4ᵉ | 2020 | Non retrouvé (édition perturbée par la COVID-19) | À documenter |
+| 5ᵉ | 2021 | Non retrouvé | À documenter |
+| 6ᵉ | 2023 | Culture et tourisme | Officiel |
+| 7ᵉ | 2024 | Non confirmé | À documenter |
+| 8ᵉ | 2025 | Culture et alliances interethniques | Officiel |
+| 9ᵉ | 2026 | Culture et Communication | Officiel |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Chaque édition aura sa propre identité visuelle (couleurs, bannière, slogan).
 
-## Deploy on Vercel
+## Feuille de route
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. ✅ Initialisation et architecture
+2. Design system (couleurs, typographie, composants de base)
+3. Fichiers `data` et interfaces TypeScript
+4. Composants réutilisables
+5. Page d'accueil
+6. Autres pages, une par une
+7. Contenus, images et données historiques

@@ -1,0 +1,120 @@
+import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
+
+/** Convertit un chemin relatif en URL absolue du site. */
+export function absoluteUrl(path = "/"): string {
+  return `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+interface PageMetadataInput {
+  title?: string;
+  description?: string;
+  /** Chemin de la page, ex. « /editions/2026 » (sert au canonical). */
+  path?: string;
+  /** Image OpenGraph relative à /public. */
+  image?: string;
+  keywords?: string[];
+  noIndex?: boolean;
+}
+
+/**
+ * Construit les métadonnées d'une page (canonical, OpenGraph, Twitter Card).
+ * À utiliser dans `export const metadata` ou `generateMetadata` de chaque route.
+ */
+export function buildMetadata({
+  title,
+  description = siteConfig.description,
+  path = "/",
+  image = siteConfig.ogImage,
+  keywords = [],
+  noIndex = false,
+}: PageMetadataInput = {}): Metadata {
+  const fullTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
+  return {
+    title: title ?? { absolute: `${siteConfig.name} : ${siteConfig.tagline}` },
+    description,
+    keywords: [...siteConfig.keywords, ...keywords],
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: siteConfig.locale,
+      siteName: siteConfig.name,
+      url: path,
+      title: fullTitle,
+      description,
+      images: [{ url: image, width: 1200, height: 630, alt: fullTitle }],
+    },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [image] },
+    robots: noIndex ? { index: false, follow: false } : undefined,
+  };
+}
+
+/* ---------- JSON-LD (schema.org) ---------- */
+
+export type JsonLdObject = Record<string, unknown>;
+
+export function organizationJsonLd(): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    logo: absoluteUrl("/logos/logo.png"),
+    description: siteConfig.description,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: siteConfig.city,
+      addressRegion: siteConfig.region,
+      addressCountry: "CI",
+    },
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+interface EventJsonLdInput {
+  name: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  path: string;
+  image?: string;
+  location?: string;
+}
+
+export function eventJsonLd(event: EventJsonLdInput): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Festival",
+    name: event.name,
+    description: event.description,
+    startDate: event.startDate,
+    endDate: event.endDate,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    url: absoluteUrl(event.path),
+    image: absoluteUrl(event.image ?? siteConfig.ogImage),
+    location: {
+      "@type": "Place",
+      name: event.location ?? siteConfig.city,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: siteConfig.city,
+        addressRegion: siteConfig.region,
+        addressCountry: "CI",
+      },
+    },
+    organizer: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+  };
+}
