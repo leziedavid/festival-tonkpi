@@ -40,7 +40,7 @@ export default function DesignSystemPage() {
           La <span className="text-gradient-gold italic">culture Dan</span>, en langage visuel.
         </h1>
         <p className="mt-6 max-w-2xl text-lead text-muted-foreground">
-          Terre de latérite, or des parures, forêt des montagnes de Man et indigo des étoffes :
+          Terre de latérite, or des parures, forêt des montagnes de Man, orange, blanc et vert du drapeau ivoirien :
           une palette enracinée, une typographie de prestige et des motifs originaux.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">

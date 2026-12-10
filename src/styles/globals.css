@@ -24,6 +24,7 @@
 
 /* ---------- Jetons bruts : palettes et échelles ---------- */
 @theme {
+  /* « indigo » : désormais le vert vif du drapeau ivoirien (#009E60), aucun bleu. */
   /* Palette fidèle au drapeau ivoirien : « laterite » = orange, « kola » = verts profonds et blancs chauds, plus aucun brun. */
   /* Kola : neutres chauds (texte, fonds sombres) */
   --color-kola-50: #fbfaf6;
@@ -75,16 +76,16 @@
   --color-foret-900: #0e2319;
 
   /* Indigo : étoffes teintes */
-  --color-indigo-50: #eef2f8;
-  --color-indigo-100: #d4deec;
-  --color-indigo-200: #a9bcd8;
-  --color-indigo-300: #7895bf;
-  --color-indigo-400: #4f6f9f;
-  --color-indigo-500: #36547f;
-  --color-indigo-600: #2c4569;
-  --color-indigo-700: #243a5e;
-  --color-indigo-800: #1a2a45;
-  --color-indigo-900: #111c2e;
+  --color-indigo-50: #e6f7ef;
+  --color-indigo-100: #c2ecd8;
+  --color-indigo-200: #8fdcb8;
+  --color-indigo-300: #52c690;
+  --color-indigo-400: #1faf6e;
+  --color-indigo-500: #009e60;
+  --color-indigo-600: #007a4a;
+  --color-indigo-700: #00633c;
+  --color-indigo-800: #034a2e;
+  --color-indigo-900: #04331f;
 
   /* Typographie : échelle fluide (mobile → desktop) */
   --text-display-2xl: clamp(3rem, 2rem + 5vw, 6.5rem);

@@ -53,11 +53,11 @@ export const palette: PaletteFamily[] = [
     token: "indigo",
     meaning: "Étoffes teintes : institutionnel, presse, business.",
     shades: [
-      { step: 100, hex: "#d4deec" },
-      { step: 300, hex: "#7895bf" },
-      { step: 500, hex: "#36547f" },
-      { step: 700, hex: "#243a5e" },
-      { step: 900, hex: "#111c2e" },
+      { step: 100, hex: "#c2ecd8" },
+      { step: 300, hex: "#52c690" },
+      { step: 500, hex: "#009e60" },
+      { step: 700, hex: "#00633c" },
+      { step: 900, hex: "#04331f" },
     ],
   },
   {
@@ -108,10 +108,10 @@ export const sampleEditionThemes: { label: string; theme: EditionTheme }[] = [
   {
     label: "Exemple « Indigo »",
     theme: {
-      primary: "#36547f",
+      primary: "#009e60",
       primaryForeground: "#fbfaf6",
       accent: "#d4a23c",
-      surface: "#111c2e",
+      surface: "#04331f",
       surfaceForeground: "#fbfaf6",
       motif: "tissage",
     },
