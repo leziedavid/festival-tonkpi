@@ -76,6 +76,20 @@ export const COPIES = {
   "culture/fetes/2019-scene-festival.jpg": "2019-scene-festival",
   "culture/fetes/2019-concert-nuit.jpg": "2019-concert-nuit",
   "culture/fetes/2019-miss.jpg": "2019-miss",
+  // Page Expositions : couvertures des villages et photos des stands.
+  "villages/village-festival.jpg": "2017-chapiteaux",
+  "villages/marche-artisanal.jpg": "2019-stands",
+  "villages/village-gastronomique.jpg": "2022-plats-dan",
+  "exhibitions/stands/2018-visite-officielle.jpg": "2018-visite-officielle",
+  "exhibitions/stands/2019-stands.jpg": "2019-stands",
+  "exhibitions/stands/2023-cafe-cacao.jpg": "2023-cafe-cacao",
+  "exhibitions/stands/2021-cafe-montagnes.jpg": "2021-cafe-montagnes",
+  "exhibitions/stands/2021-degustation.jpg": "2021-degustation",
+  "exhibitions/stands/2017-natte-tressee.jpg": "2017-natte-tressee",
+  "exhibitions/stands/2017-ignames.jpg": "2017-ignames",
+  "exhibitions/stands/2017-bananes.jpg": "2017-bananes",
+  "exhibitions/stands/2017-corbeille-terroir.jpg": "2017-corbeille-terroir",
+  "exhibitions/stands/2022-plats-dan.jpg": "2022-plats-dan",
 };
 
 /** 1. Photos ajoutées en grand format : optimisées sur place (max 1600 px), original mis de côté. */

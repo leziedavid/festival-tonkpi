@@ -1,4 +1,5 @@
 import type { Artisan, Exhibition, Village } from "@/types";
+import { photoAt } from "./photos.ts";
 
 /**
  * Expositions, artisans et villages thématiques.
@@ -40,6 +41,7 @@ export const villages: Village[] = [
     name: "Village du festival",
     kind: "festival",
     description: "Le cœur battant du festival : scènes, rencontres et animations.",
+    cover: photoAt("2017-chapiteaux", "villages/village-festival.jpg"),
     editionYears: [2017],
     status: "verified",
   },
@@ -48,6 +50,7 @@ export const villages: Village[] = [
     name: "Marché artisanal",
     kind: "artisanal",
     description: "Sculpteurs, tisserands et créateurs y présentent et vendent leurs œuvres.",
+    cover: photoAt("2019-stands", "villages/marche-artisanal.jpg"),
     editionYears: [2017],
     status: "verified",
   },
@@ -56,6 +59,7 @@ export const villages: Village[] = [
     name: "Village gastronomique",
     kind: "gastronomique",
     description: "Les saveurs du terroir du Tonkpi, préparées par les cuisinières et cuisiniers de la région.",
+    cover: photoAt("2022-plats-dan", "villages/village-gastronomique.jpg"),
     editionYears: [2017],
     status: "verified",
   },

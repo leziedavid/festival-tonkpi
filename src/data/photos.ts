@@ -118,6 +118,7 @@ export const photos: EditionPhoto[] = [
     caption: "Visite officielle des stands du festival",
     event: "Visite officielle à Man (décembre 2018)",
     sourceUrl: "https://news.abidjan.net/photos/554633-routes-le-gouvernement-envisage-la-rehabilitation-de-la-voirie-de-man-en-2019-indique-le-premier-ministre-amadou-gon-coulibaly",
+    tags: ["stands"],
   },
   {
     id: "2018-intervention",
@@ -294,6 +295,7 @@ export const photos: EditionPhoto[] = [
     caption: "Visite des stands d'exposition",
     event: "3e édition du festival (2019)",
     sourceUrl: "https://news.abidjan.net/photos/633580-3eme-edition-du-festival-des-arts-et-de-la-culture-dan-denomme-tonkpi-nihidaley",
+    tags: ["stands"],
   },
   {
     id: "2021-bienvenue",
@@ -326,6 +328,7 @@ export const photos: EditionPhoto[] = [
     caption: "Sachets de café des montagnes présentés au forum économique",
     event: "4e édition du festival (2021)",
     sourceUrl: "https://news.abidjan.net/photos/747068-4eme-edition-du-festival-des-arts-et-de-la-culture-dan",
+    tags: ["stands"],
   },
   {
     id: "2021-degustation",
@@ -334,6 +337,7 @@ export const photos: EditionPhoto[] = [
     caption: "Dégustation de café lors du forum économique",
     event: "4e édition du festival (2021)",
     sourceUrl: "https://news.abidjan.net/photos/747068-4eme-edition-du-festival-des-arts-et-de-la-culture-dan",
+    tags: ["stands"],
   },
   {
     id: "2021-delegations",
@@ -430,6 +434,7 @@ export const photos: EditionPhoto[] = [
     caption: "Lauréates sur le stand du Conseil du Café-Cacao",
     event: "6e édition du festival (2023)",
     sourceUrl: "https://www.koaci.com/article/2023/12/21/cote-divoire/culture/cote-divoire-6e-edition-du-festival-tonkpi-nihidaley-le-conseil-cafe-cacao-au-coeur-de-la-promotion-de-lart-et-la-culture-dan_174592.html",
+    tags: ["stands"],
   },
   {
     id: "2023-officiels",
@@ -518,6 +523,60 @@ export const photos: EditionPhoto[] = [
     caption: "Ouverture du colloque sur la culture et la communication",
     event: "Ouverture de la 9e édition (2026)",
     sourceUrl: "https://www.aip.ci/cote-divoire-aip-le-festival-tonkpi-nihidaley-ouvre-sa-9e-edition-par-un-colloque-sur-la-culture-et-la-communication-a-man/",
+  },
+  // Stands, produits du terroir et savoir-faire (page Expositions), hors albums si l'édition en a déjà 10.
+  {
+    id: "2017-ignames",
+    year: 2017,
+    image: { src: "/images/gallery/2017/2017-ignames.jpg", alt: "Corbeille d'ignames portée lors de la présentation des produits du terroir", width: 720, height: 598, credit: "Abidjan.net" },
+    caption: "Corbeille d'ignames portée lors de la présentation des produits du terroir",
+    event: "Cérémonie de lancement du festival (2017)",
+    sourceUrl: "https://news.abidjan.net/photos/452217-ceremonie-de-lancement-du-festival-du-tonpki-nihidaley-2017",
+    tags: ["stands"],
+  },
+  {
+    id: "2017-bananes",
+    year: 2017,
+    image: { src: "/images/gallery/2017/2017-bananes.jpg", alt: "Régime de bananes porté lors de la présentation des produits du terroir", width: 720, height: 537, credit: "Abidjan.net" },
+    caption: "Régime de bananes porté lors de la présentation des produits du terroir",
+    event: "Cérémonie de lancement du festival (2017)",
+    sourceUrl: "https://news.abidjan.net/photos/452217-ceremonie-de-lancement-du-festival-du-tonpki-nihidaley-2017",
+    tags: ["stands"],
+  },
+  {
+    id: "2017-corbeille-terroir",
+    year: 2017,
+    image: { src: "/images/gallery/2017/2017-corbeille-terroir.jpg", alt: "Corbeille d'arachides présentée parmi les produits du terroir", width: 720, height: 665, credit: "Abidjan.net" },
+    caption: "Corbeille d'arachides présentée parmi les produits du terroir",
+    event: "Cérémonie de lancement du festival (2017)",
+    sourceUrl: "https://news.abidjan.net/photos/452217-ceremonie-de-lancement-du-festival-du-tonpki-nihidaley-2017",
+    tags: ["stands"],
+  },
+  {
+    id: "2017-natte-tressee",
+    year: 2017,
+    image: { src: "/images/gallery/2017/2017-natte-tressee.jpg", alt: "Natte tressée déroulée devant les invités de la cérémonie", width: 720, height: 480, credit: "Abidjan.net" },
+    caption: "Natte tressée déroulée devant les invités de la cérémonie",
+    event: "Cérémonie de lancement du festival (2017)",
+    sourceUrl: "https://news.abidjan.net/photos/452217-ceremonie-de-lancement-du-festival-du-tonpki-nihidaley-2017",
+    tags: ["stands"],
+  },
+  {
+    id: "2017-chapiteaux",
+    year: 2017,
+    image: { src: "/images/gallery/2017/2017-chapiteaux.jpg", alt: "Danse sous les chapiteaux du festival", width: 720, height: 437, credit: "Abidjan.net" },
+    caption: "Danse sous les chapiteaux du festival",
+    event: "Cérémonie d'ouverture à Man (2017)",
+    sourceUrl: "https://news.abidjan.net/photos/479370-ceremonie-douverture-du-nihidayikpi-a-man",
+  },
+  {
+    id: "2022-plats-dan",
+    year: 2022,
+    image: { src: "/images/gallery/2022/2022-plats-dan.jpg", alt: "Plats traditionnels Dan servis dans des canaris au concours culinaire", width: 720, height: 480, credit: "Linfodrome" },
+    caption: "Plats traditionnels Dan servis dans des canaris au concours culinaire",
+    event: "5e édition du festival (2022)",
+    sourceUrl: "https://www.linfodrome.com/people/83004-patrimoine-gastronomique-le-peuple-dan-valorise-sa-culture-a-travers-un-concours-culinaire",
+    tags: ["stands"],
   },
 ];
 

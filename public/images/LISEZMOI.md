@@ -12,10 +12,12 @@ image d'une rubrique sans toucher aux autres.
 | `banners/festival/diptyque-1.jpg, -2.jpg` | Diptyque « Le festival » (accueil et page Le Festival) | Remplacer (format portrait) |
 | `banners/pages/<page>.jpg` | Photo d'en-tête de chaque page (editions, programme, contact…) | Remplacer le fichier de la page |
 | `culture/<rubrique>/` | Rubriques de la page Culture Dan (masques, danse, musique, traditions, vetements, fetes, gastronomie) | Déposer la photo, puis l'ajouter à la rubrique dans `src/data/culture.ts` |
+| `villages/<village>.jpg` | Couverture de chaque village thématique (page Expositions) | Remplacer le fichier du village |
+| `exhibitions/stands/` | Galerie « Stands et produits du terroir » (page Expositions) | Ajouter la photo dans `gallery/<année>/` avec l'étiquette `stands` dans `src/data/photos.ts` et une ligne dans `COPIES`, puis relancer le script |
 | `initiator/portrait.jpg` | Portrait de l'initiateur | Remplacer (photo officielle attendue) |
 | `benevoles/<année>/` | Photos des bénévoles (section « Nos bénévoles » de la page Participer) | Déposer dans `gallery/<année>/` avec le nom `<année>-benevole-<n>.jpg`, puis relancer le script |
 | `og/default.jpg` | Image de partage sur les réseaux sociaux (1200 × 630) | Générée par le script |
-| `artisans/`, `villages/`, `exhibitions/`, `speakers/`, `sponsors/`, `partners/`, `news/` | En attente de contenus | — |
+| `artisans/`, `speakers/`, `sponsors/`, `partners/`, `news/` | En attente de contenus | — |
 
 ## Après un ajout ou un remplacement
 

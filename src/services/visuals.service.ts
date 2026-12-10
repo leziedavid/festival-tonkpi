@@ -6,6 +6,14 @@ export async function getPageVisual(key: PageVisualKey): Promise<ImageAsset> {
   return photoAt(pageVisuals[key], `banners/pages/${key}.jpg`);
 }
 
+/** Stands, produits du terroir et savoir-faire (étiquette « stands »), servis depuis exhibitions/stands/. */
+export async function getStandPhotos(): Promise<GalleryItem[]> {
+  return photosTagged("stands").map((entry) => ({
+    ...entry,
+    image: photoAt(entry.id, `exhibitions/stands/${entry.id}.jpg`),
+  }));
+}
+
 /** Photos des bénévoles (étiquette « benevoles »), servies depuis benevoles/<année>/. */
 export async function getVolunteerPhotos(): Promise<GalleryItem[]> {
   return photosTagged("benevoles").map((entry) => ({

@@ -1,11 +1,12 @@
 import { Icon } from "@iconify/react";
 import { AppLink, CtaBanner, PageHeader } from "@/components/common";
 import { ExhibitionGrid, fromArtisan, fromExhibition, fromVillage } from "@/components/exhibition";
+import { GallerySection } from "@/components/gallery";
 import { CultureHighlights } from "@/components/home";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/button";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { getArtisans, getCultureTopics, getExhibitions, getPageVisual, getVillages } from "@/services";
+import { getArtisans, getCultureTopics, getExhibitions, getPageVisual, getStandPhotos, getVillages } from "@/services";
 
 const PATH = "/expositions";
 const TITLE = "Expositions";
@@ -16,11 +17,12 @@ export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, 
 
 /** /expositions : expositions, villages thématiques et artisans du festival. */
 export default async function ExhibitionsPage() {
-  const [exhibitions, villages, artisans, topics] = await Promise.all([
+  const [exhibitions, villages, artisans, topics, stands] = await Promise.all([
     getExhibitions(),
     getVillages(),
     getArtisans(),
     getCultureTopics(["masques", "traditions", "villages"]),
+    getStandPhotos(),
   ]);
 
   const becomeExhibitor = (
@@ -70,6 +72,15 @@ export default async function ExhibitionsPage() {
         description="Scènes, artisanat, gastronomie : des lieux de rencontre ouverts à tous."
         tone="sand"
         emptyMessage="Les espaces de la prochaine édition seront présentés prochainement."
+      />
+
+      <GallerySection
+        id="stands"
+        items={stands}
+        eyebrow="En images"
+        title="Stands et produits du terroir"
+        description="Visites des stands, produits du terroir et savoir-faire présentés au fil des éditions."
+        emptyMessage={false}
       />
 
       <ExhibitionGrid
