@@ -116,7 +116,7 @@ Vitrine avec les vraies données (y compris les états vides) : **`/design-syste
 | `gallery/` | `Gallery` (mosaïque + visionneuse clavier), `GallerySection`, `VideoGallery` (lecteur « façade ») |
 | `presse/` | `ArticleList`, `ArticleCard`, `PressList` |
 | `business/` | `BusinessForum`, `ForumHistory` |
-| `exhibition/` | `ExhibitionGrid` + adaptateurs `fromExhibition`, `fromArtisan`, `fromVillage` |
+| `exhibition/` | `ExhibitionGrid` (icône et années de présence par carte, `emptyAction`) + adaptateurs `fromExhibition`, `fromArtisan`, `fromVillage` |
 | `common/` | `Statistics`, `Countdown`, `FAQ` (+ JSON-LD), `Testimonials`, `SponsorGrid`, `Contact`, `CtaBanner`, `PageHeader`, `Breadcrumbs` (+ JSON-LD), `MediaImage`, `StatusBadge`, `EmptyState`, `AppLink`... |
 
 Conventions des sections :
@@ -143,6 +143,7 @@ L'ordre, les titres et l'affichage de chaque section se règlent dans **`src/dat
 | `/editions/[slug]` | Fiche d'édition aux couleurs de son identité, prérendue pour chaque année. Chaque section (discours, chiffres, programme, invités, artistes, forum, expositions, palmarès, partenaires, galerie, vidéos, presse, témoignages, bilan) disparaît tant que ses données manquent ; les sources sont toujours citées. Le paramètre d'URL est lu sous `<Suspense>` (navigation instantanée). |
 | `/programme` | Programme de l'édition en cours (journées, onglets dès que les sessions sont publiées), grands rendez-vous issus du programme 2017 (`programmeFormats`, source citée), appel à participation |
 | `/business-forum` | Forum économique : secteurs d'opportunité, territoire (`RegionIntro`), historique du forum année par année avec le prochain rendez-vous, appel aux partenaires |
+| `/expositions` | Expositions, villages thématiques (`#villages`), artisans (`#artisans`, état vide avec « Devenir exposant »), patrimoine Dan, appel aux exposants |
 | `404` | `src/app/not-found.tsx`, page d'erreur aux couleurs du festival |
 
 ## Performance
