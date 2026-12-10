@@ -28,7 +28,7 @@ export const initiator: Initiator = {
     {
       period: "2017",
       title: "Lancement du Festival Tonkpi Nihidaley",
-      description: "Première édition sur le thème « Culture et développement : enjeux et perspectives pour la région du Tonkpi ».",
+      description: "Première édition sur le thème « Culture et développement : enjeux et perspectives pour la région du Tonkpi ».",
       status: "verified",
     },
   ],

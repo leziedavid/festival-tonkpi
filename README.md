@@ -100,6 +100,32 @@ Référentiel visuel consultable sur **`/design-system`** (page non indexée).
 
 L'emblème actuel est un dessin provisoire : il sera remplacé par le logo officiel (`public/logos`).
 
+## Composants
+
+Vitrine avec les vraies données (y compris les états vides) : **`/design-system/composants`**.
+
+| Dossier | Composants |
+| --- | --- |
+| `layout/` | `SiteHeader` (transparent → verre au défilement, menu plein écran accessible), `SiteFooter`, `NavLinks` |
+| `home/` | `Hero` (image ou vidéo, compte à rebours, CTA) |
+| `edition/` | `EditionHero` (identité de l'édition), `EditionCard`, `EditionPager` |
+| `timeline/` | `Timeline` (alternée sur desktop) |
+| `programme/` | `Programme` (onglets par jour), `ProgrammeDay` |
+| `speaker/` | `GuestGrid`, `SpeakerCard` |
+| `gallery/` | `Gallery` (mosaïque + visionneuse clavier), `GallerySection`, `VideoGallery` (lecteur « façade ») |
+| `presse/` | `ArticleList`, `ArticleCard`, `PressList` |
+| `business/` | `BusinessForum` |
+| `exhibition/` | `ExhibitionGrid` + adaptateurs `fromExhibition`, `fromArtisan`, `fromVillage` |
+| `common/` | `Statistics`, `Countdown`, `FAQ` (+ JSON-LD), `Testimonials`, `SponsorGrid`, `Contact`, `CtaBanner`, `PageHeader`, `Breadcrumbs` (+ JSON-LD), `MediaImage`, `StatusBadge`, `EmptyState`, `AppLink`... |
+
+Conventions des sections :
+- toutes acceptent `title`, `eyebrow`, `description`, `tone`, `id` et **`hidden`** (section activable) ;
+- liste vide : `emptyMessage` affiche « à venir » ; `emptyMessage={false}` masque la section ;
+- `Statistics` masque les chiffres inconnus ; `Testimonials` disparaît sans témoignage authentique ;
+- `MediaImage` affiche un dégradé + motif tant qu'aucune photo n'est fournie ;
+- les slogans non officiels portent la mention « Slogan proposé ».
+- Réseaux sociaux : le jeu Solar n'a pas de logos de marques ; icône générique + nom du réseau.
+
 ## Chronologie officielle des éditions
 
 | Édition | Année | Thème | Statut |
@@ -121,7 +147,7 @@ Chaque édition aura sa propre identité visuelle (couleurs, bannière, slogan).
 1. ✅ Initialisation et architecture
 2. ✅ Design system (couleurs, typographie, composants de base)
 3. ✅ Fichiers `data` et interfaces TypeScript
-4. Composants réutilisables
+4. ✅ Composants réutilisables
 5. Page d'accueil
 6. Autres pages, une par une
 7. Contenus, images et données historiques

@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   typedRoutes: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Vignettes des vidéos YouTube (lecteur « façade »).
+    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
   },
   turbopack: {
     rules: {

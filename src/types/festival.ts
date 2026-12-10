@@ -15,7 +15,7 @@ export interface FestivalInfo {
   /** Année de création. */
   foundedYear: number;
   location: { city: string; region: string; country: string };
-  /** Signification du nom « Nihidaley », si confirmée. */
+  /** Signification du nom « Nihidaley », si confirmée. */
   nameMeaning?: string;
   nameMeaningStatus: VerificationStatus;
   mission: RichText;

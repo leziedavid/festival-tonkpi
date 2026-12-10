@@ -18,7 +18,7 @@ const badgeVariants = cva(
         edition: "bg-edition-primary text-edition-primary-foreground",
         /** Pastille translucide pour fonds sombres ou photos. */
         glass: "border-white/20 bg-white/10 text-white backdrop-blur-md",
-        /** Information non vérifiée dans les archives : « À documenter ». */
+        /** Information non vérifiée dans les archives : « À documenter ». */
         pending: "border-dashed border-ocre-500 bg-transparent text-gold",
         destructive: "bg-destructive text-white",
         outline: "border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",

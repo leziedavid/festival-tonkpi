@@ -5,7 +5,7 @@ import type { Edition, EditionTheme, Source } from "@/types";
  *
  * Source principale : chronologie établie à partir des archives officielles
  * transmises par le comité (décembre 2026). Règles :
- *  - un thème, une date ou un chiffre non retrouvé reste vide, avec le statut « to-document » ;
+ *  - un thème, une date ou un chiffre non retrouvé reste vide, avec le statut « to-document » ;
  *  - les slogans marqués `sloganIsOfficial: false` sont des propositions éditoriales du site ;
  *  - les relations (invités, sponsors...) sont des identifiants résolus par `src/services`.
  *
@@ -84,7 +84,7 @@ export const editions: Edition[] = [
       "Positionner le Tonkpi comme une destination culturelle majeure en Côte d'Ivoire.",
     ],
     activities: [
-      "Forum économique « Investir dans le Tonkpi »",
+      "Forum économique « Investir dans le Tonkpi »",
       "Colloque scientifique",
       "Village du festival",
       "Expositions",

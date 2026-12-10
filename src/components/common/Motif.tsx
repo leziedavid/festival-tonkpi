@@ -52,7 +52,7 @@ interface MotifPatternProps {
   /** Facteur d'échelle du motif (1 = taille d'origine). */
   scale?: number;
   className?: string;
-  /** Dégradé de fondu sur les bords : « none », « radial » ou « bottom ». */
+  /** Dégradé de fondu sur les bords : « none », « radial » ou « bottom ». */
   fade?: "none" | "radial" | "bottom";
 }
 

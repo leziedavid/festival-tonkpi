@@ -1,6 +1,6 @@
 import type { Transition, Variants } from "framer-motion";
 
-/** Courbe « premium » partagée par toutes les animations du site. */
+/** Courbe « premium » partagée par toutes les animations du site. */
 export const easePremium = [0.22, 1, 0.36, 1] as const;
 
 export const transitionBase: Transition = { duration: 0.8, ease: easePremium };

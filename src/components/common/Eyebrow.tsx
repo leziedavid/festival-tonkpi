@@ -8,7 +8,7 @@ interface EyebrowProps {
   align?: "start" | "center";
 }
 
-/** Libellé court placé au-dessus d'un titre (ex. « Édition 2026 »). */
+/** Libellé court placé au-dessus d'un titre (ex. « Édition 2026 »). */
 export function Eyebrow({ children, className, align = "start" }: EyebrowProps) {
   return (
     <p className={cn("eyebrow flex items-center gap-2.5", align === "center" && "justify-center", className)}>

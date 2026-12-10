@@ -7,6 +7,8 @@ export interface Statistic {
   value: number | null;
   prefix?: string;
   suffix?: string;
+  /** « year » : affiché sans séparateur de milliers (2017). */
+  format?: "number" | "year";
   /** Nom d'icône Solar. */
   icon?: string;
   description?: string;

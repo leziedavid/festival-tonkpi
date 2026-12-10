@@ -180,7 +180,7 @@ export default function DesignSystemPage() {
               motif="points"
               className="rounded-2xl p-7 shadow-soft"
             >
-              <p className="eyebrow">Ton « {tone} »</p>
+              <p className="eyebrow">Ton « {tone} »</p>
               <h3 className="mt-3 text-display-sm">Montagnes de Man</h3>
               <p className="mt-2 text-sm text-muted-foreground">La Dent de Man et ses cascades.</p>
               <Button size="sm" className="mt-5">

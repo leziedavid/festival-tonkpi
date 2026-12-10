@@ -20,7 +20,7 @@ export interface SectionHeadingProps {
   as?: "h1" | "h2" | "h3";
   /** Identifiant du titre, à relier via `aria-labelledby` sur la section. */
   id?: string;
-  /** Contenu placé à droite (desktop) : bouton « Voir tout », etc. */
+  /** Contenu placé à droite (desktop) : bouton « Voir tout », etc. */
   action?: ReactNode;
   /** Animation d'apparition ; à désactiver pour le titre principal (LCP). */
   reveal?: boolean;

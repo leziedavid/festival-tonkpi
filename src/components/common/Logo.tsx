@@ -33,7 +33,7 @@ export function Emblem({ className, title }: EmblemProps) {
 
 interface LogoProps {
   className?: string;
-  /** Affiche la signature « Festival des Arts et de la Culture Dan ». */
+  /** Affiche la signature « Festival des Arts et de la Culture Dan ». */
   withTagline?: boolean;
   /** `light` : texte crème pour fonds sombres. */
   tone?: "dark" | "light";

@@ -2,7 +2,7 @@ import type { BusinessForum, InvestmentSector } from "@/types";
 
 /**
  * Business Forum.
- * Le forum « Investir dans le Tonkpi » est confirmé pour 2017.
+ * Le forum « Investir dans le Tonkpi » est confirmé pour 2017.
  * Les secteurs sont une proposition éditoriale fondée sur les objectifs du festival
  * (tourisme, culture, investissement) : à valider par le comité.
  */
@@ -43,7 +43,7 @@ export const businessForums: BusinessForum[] = [
     editionYear: 2017,
     title: "Investir dans le Tonkpi",
     description: [
-      "Organisé lors de la première édition, le forum économique « Investir dans le Tonkpi » a réuni acteurs publics et privés autour des opportunités de la région.",
+      "Organisé lors de la première édition, le forum économique « Investir dans le Tonkpi » a réuni acteurs publics et privés autour des opportunités de la région.",
     ],
     sectorIds: [],
     meetings: [],

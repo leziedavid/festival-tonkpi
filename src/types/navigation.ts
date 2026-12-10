@@ -2,11 +2,13 @@
 export interface NavItem {
   label: string;
   href: string;
-  /** Nom d'icône Solar, ex. « solar:calendar-linear ». */
+  /** Nom d'icône Solar, ex. « solar:calendar-linear ». */
   icon?: string;
   description?: string;
-  /** Mise en avant visuelle (ex. bouton « Participer »). */
+  /** Mise en avant visuelle (ex. bouton « Participer »). */
   highlight?: boolean;
+  /** Affiché directement dans la barre de navigation sur grand écran. */
+  primary?: boolean;
   children?: NavItem[];
 }
 

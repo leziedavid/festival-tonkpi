@@ -2,7 +2,7 @@
  * Types partagés par tout le domaine.
  *
  * Principe : une donnée non vérifiée n'est jamais présentée comme un fait.
- * Elle porte `status: "to-document"` et les composants affichent « À documenter ».
+ * Elle porte `status: "to-document"` et les composants affichent « À documenter ».
  */
 
 /** Fiabilité d'une information. */
@@ -32,11 +32,11 @@ export interface ImageAsset {
   width?: number;
   height?: number;
   credit?: string;
-  /** Point focal pour le recadrage CSS (object-position), ex. « 50% 30% ». */
+  /** Point focal pour le recadrage CSS (object-position), ex. « 50% 30% ». */
   focalPoint?: string;
 }
 
-/** Période (dates ISO 8601, ex. « 2026-02-12 »). */
+/** Période (dates ISO 8601, ex. « 2026-02-12 »). */
 export interface DateRange {
   start: string;
   end: string;

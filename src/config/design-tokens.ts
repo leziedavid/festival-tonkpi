@@ -95,7 +95,7 @@ export const motifs: { variant: MotifVariant; label: string }[] = [
 /** Exemples d'identités d'édition, pour prévisualisation uniquement. */
 export const sampleEditionThemes: { label: string; theme: EditionTheme }[] = [
   {
-    label: "Exemple « Forêt »",
+    label: "Exemple « Forêt »",
     theme: {
       primary: "#2d6a4c",
       primaryForeground: "#fbf7f0",
@@ -106,7 +106,7 @@ export const sampleEditionThemes: { label: string; theme: EditionTheme }[] = [
     },
   },
   {
-    label: "Exemple « Indigo »",
+    label: "Exemple « Indigo »",
     theme: {
       primary: "#36547f",
       primaryForeground: "#fbf7f0",
@@ -117,7 +117,7 @@ export const sampleEditionThemes: { label: string; theme: EditionTheme }[] = [
     },
   },
   {
-    label: "Exemple « Latérite »",
+    label: "Exemple « Latérite »",
     theme: {
       primary: "#a53b22",
       primaryForeground: "#fbf7f0",

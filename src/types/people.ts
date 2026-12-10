@@ -15,7 +15,7 @@ export interface Speaker {
   id: EntityId;
   name: string;
   role: PersonRole;
-  /** Fonction affichée, ex. « Ministre », « Chef de canton ». */
+  /** Fonction affichée, ex. « Ministre », « Chef de canton ». */
   title?: string;
   organization?: string;
   bio?: RichText;

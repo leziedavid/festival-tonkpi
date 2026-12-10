@@ -5,6 +5,9 @@ import { IconRegistry } from "@/lib/icons/registry";
 import { buildMetadata, organizationJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MotionProvider } from "@/components/common/MotionProvider";
+import { SiteFooter, SiteHeader } from "@/components/layout";
+import { editionLabel } from "@/lib/format";
+import { getCurrentEdition, getFestival, getFooterNavigation, getMainNavigation } from "@/services";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -24,7 +27,15 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const [navigation, footerGroups, festival, currentEdition] = await Promise.all([
+    getMainNavigation(),
+    getFooterNavigation(),
+    getFestival(),
+    getCurrentEdition(),
+  ]);
+  const cta = navigation.find((item) => item.highlight);
+
   return (
     <html lang="fr" className={`${fontSans.variable} ${fontDisplay.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
@@ -35,11 +46,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Aller au contenu
         </a>
-        {/* L'en-tête et le pied de page arrivent à l'étape 4 (components/layout). */}
         <MotionProvider>
+          <SiteHeader
+            items={navigation}
+            cta={cta}
+            menuNote={`${editionLabel(currentEdition.number)} · ${currentEdition.theme ?? currentEdition.year}`}
+          />
           <main id="contenu" className="flex flex-1 flex-col">
             {children}
           </main>
+          <SiteFooter
+            groups={footerGroups}
+            description={festival.mission[0]}
+            contacts={festival.contacts}
+            socials={festival.socials}
+            yearsLabel={`${festival.foundedYear} – ${festival.currentEditionYear}`}
+          />
         </MotionProvider>
         <JsonLd data={organizationJsonLd()} />
       </body>

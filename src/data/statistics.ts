@@ -3,7 +3,7 @@ import { editions } from "./editions";
 
 /**
  * Chiffres clés du festival.
- * `value: null` : chiffre non encore communiqué ; le composant affiche « À documenter ».
+ * `value: null` : chiffre non encore communiqué ; le composant affiche « À documenter ».
  */
 export const festivalStatistics: Statistic[] = [
   {
@@ -19,6 +19,7 @@ export const festivalStatistics: Statistic[] = [
     label: "Année de création",
     value: Math.min(...editions.map((edition) => edition.year)),
     icon: "solar:flag-linear",
+    format: "year",
     status: "verified",
   },
   {

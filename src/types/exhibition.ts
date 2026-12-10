@@ -30,7 +30,7 @@ export interface Artisan {
 
 export type VillageKind = "festival" | "artisanal" | "gastronomique" | "culturel" | "enfants" | "autre";
 
-/** Espace thématique du site du festival (« Village du festival », etc.). */
+/** Espace thématique du site du festival (« Village du festival », etc.). */
 export interface Village {
   id: EntityId;
   name: string;

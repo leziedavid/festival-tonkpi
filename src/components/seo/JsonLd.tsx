@@ -9,7 +9,7 @@ export function JsonLd({ data }: JsonLdProps) {
   return (
     <script
       type="application/ld+json"
-      // Échappe « < » pour empêcher toute fermeture prématurée de la balise script.
+      // Échappe « < » pour empêcher toute fermeture prématurée de la balise script.
       dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );

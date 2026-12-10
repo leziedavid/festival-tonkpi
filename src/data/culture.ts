@@ -1,9 +1,9 @@
 import type { CultureTopic, Region, TouristSite } from "@/types";
 
 /**
- * Contenus de la page « Culture Dan ».
+ * Contenus de la page « Culture Dan ».
  *
- * Textes de synthèse rédigés pour le site (statut « draft ») : ils restent volontairement
+ * Textes de synthèse rédigés pour le site (statut « draft ») : ils restent volontairement
  * généraux et doivent être relus par le comité culturel et les autorités coutumières
  * avant publication. Les images seront ajoutées à l'étape 7 (public/images/culture).
  */
@@ -15,7 +15,7 @@ export const region: Region = {
   departments: ["Man", "Biankouma", "Danané", "Sipilou", "Zouan-Hounien"],
   intro: [
     "À l'ouest de la Côte d'Ivoire, aux confins de la Guinée et du Liberia, la région du Tonkpi est le pays des dix-huit montagnes. Son relief, ses forêts et ses cascades en font l'un des paysages les plus spectaculaires du pays.",
-    "Man, son chef-lieu, est surnommée la « ville aux dix-huit montagnes ». La région est le cœur du pays Dan, dont les traditions, les masques et l'artisanat sont connus bien au-delà des frontières ivoiriennes.",
+    "Man, son chef-lieu, est surnommée la « ville aux dix-huit montagnes ». La région est le cœur du pays Dan, dont les traditions, les masques et l'artisanat sont connus bien au-delà des frontières ivoiriennes.",
   ],
   status: "draft",
 };

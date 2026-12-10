@@ -2,22 +2,22 @@
 
 const LOCALE = "fr-FR";
 
-/** 1 → « 1ʳᵉ », 9 → « 9ᵉ ». */
+/** 1 → « 1ʳᵉ », 9 → « 9ᵉ ». */
 export function ordinal(value: number): string {
   return value === 1 ? "1ʳᵉ" : `${value}ᵉ`;
 }
 
-/** « 1ʳᵉ édition », « 9ᵉ édition ». */
+/** « 1ʳᵉ édition », « 9ᵉ édition ». */
 export function editionLabel(number: number): string {
   return `${ordinal(number)} édition`;
 }
 
-/** « 12 février 2026 ». */
+/** « 12 février 2026 ». */
 export function formatDate(iso: string, options: Intl.DateTimeFormatOptions = { dateStyle: "long" }): string {
   return new Intl.DateTimeFormat(LOCALE, { timeZone: "Africa/Abidjan", ...options }).format(new Date(iso));
 }
 
-/** « du 12 au 15 février 2026 » (ou dates complètes si les mois diffèrent). */
+/** « du 12 au 15 février 2026 » (ou dates complètes si les mois diffèrent). */
 export function formatDateRange(start: string, end: string): string {
   const s = new Date(start);
   const e = new Date(end);
@@ -27,7 +27,7 @@ export function formatDateRange(start: string, end: string): string {
     : `du ${formatDate(start)} au ${formatDate(end)}`;
 }
 
-/** 12500 → « 12 500 ». */
+/** 12500 → « 12 500 ». */
 export function formatNumber(value: number): string {
   return new Intl.NumberFormat(LOCALE).format(value);
 }

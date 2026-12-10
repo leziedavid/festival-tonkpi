@@ -1,6 +1,6 @@
 import type { FaqItem } from "@/types";
 
-/** Questions fréquentes. Les réponses « draft » sont à valider par le comité. */
+/** Questions fréquentes. Les réponses « draft » sont à valider par le comité. */
 export const faq: FaqItem[] = [
   {
     id: "lieu",
@@ -19,7 +19,7 @@ export const faq: FaqItem[] = [
   {
     id: "origine",
     question: "Depuis quand le festival existe-t-il ?",
-    answer: "La première édition s'est tenue en 2017, sur le thème « Culture et développement : enjeux et perspectives pour la région du Tonkpi ». Le festival a été initié par Albert Toikeusse Mabri.",
+    answer: "La première édition s'est tenue en 2017, sur le thème « Culture et développement : enjeux et perspectives pour la région du Tonkpi ». Le festival a été initié par Albert Toikeusse Mabri.",
     category: "festival",
     status: "verified",
   },

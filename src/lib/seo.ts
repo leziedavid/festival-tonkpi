@@ -9,7 +9,7 @@ export function absoluteUrl(path = "/"): string {
 interface PageMetadataInput {
   title?: string;
   description?: string;
-  /** Chemin de la page, ex. « /editions/2026 » (sert au canonical). */
+  /** Chemin de la page, ex. « /editions/2026 » (sert au canonical). */
   path?: string;
   /** Image OpenGraph relative à /public. */
   image?: string;
@@ -116,5 +116,17 @@ export function eventJsonLd(event: EventJsonLdInput): JsonLdObject {
       },
     },
     organizer: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+  };
+}
+
+export function faqJsonLd(items: { question: string; answer: string }[]): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
   };
 }

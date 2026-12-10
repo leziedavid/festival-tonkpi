@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 /**
  * Charge Framer Motion en mode allégé (LazyMotion + `m`) et respecte
- * le réglage système « réduire les animations ».
+ * le réglage système « réduire les animations ».
  */
 export function MotionProvider({ children }: { children: ReactNode }) {
   return (

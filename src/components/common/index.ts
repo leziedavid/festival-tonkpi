@@ -1,10 +1,25 @@
-/** Briques transverses du design system. */
+/** Briques transverses du design system et sections génériques. */
+export { AnimatedCounter } from "./AnimatedCounter";
+export { AppLink } from "./AppLink";
+export { Breadcrumbs, type BreadcrumbItem } from "./Breadcrumbs";
+export { Contact, type ContactProps } from "./Contact";
 export { Container } from "./Container";
+export { Countdown } from "./Countdown";
+export { CtaBanner, type CtaBannerProps } from "./CtaBanner";
 export { EditionThemeScope } from "./EditionThemeScope";
+export { EmptyState } from "./EmptyState";
 export { Emblem, Logo } from "./Logo";
 export { Eyebrow } from "./Eyebrow";
+export { FAQ, type FAQProps } from "./FAQ";
+export { MediaImage } from "./MediaImage";
 export { MotifBand, MotifDiamond, MotifDivider, MotifPattern } from "./Motif";
 export { MotionProvider } from "./MotionProvider";
+export { Mountains } from "./Mountains";
+export { PageHeader } from "./PageHeader";
 export { Reveal, RevealGroup, RevealItem } from "./Reveal";
 export { Section, type SectionProps } from "./Section";
 export { SectionHeading, type SectionHeadingProps } from "./SectionHeading";
+export { SponsorGrid, type SponsorGridProps } from "./SponsorGrid";
+export { Statistics, type StatisticsProps } from "./Statistics";
+export { StatusBadge } from "./StatusBadge";
+export { TestimonialCard, Testimonials, type TestimonialsProps } from "./Testimonials";
