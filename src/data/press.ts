@@ -1,8 +1,8 @@
 import type { PressArticle, PressDocument } from "@/types";
 
 /**
- * Revue de presse. Titres exacts et liens directs à retrouver (étape 7) :
- * seuls les médias sources sont confirmés à ce jour.
+ * Revue de presse : titres exacts et liens directs vérifiés (décembre 2026).
+ * Les entrées « to-document » attendent encore leur lien.
  */
 export const pressArticles: PressArticle[] = [
   {
@@ -25,6 +25,115 @@ export const pressArticles: PressArticle[] = [
     outlet: "Journal du Faso",
     editionYear: 2019,
     status: "to-document",
+  },
+  {
+    id: "press-2019-fratmat",
+    title: "Man : La 3e édition du Festival Tonkpi Nihidaley lancée",
+    outlet: "Fraternité Matin",
+    url: "https://www.fratmat.info/article/200339/regions/man/man-la-3e-edition-du-festival-tonkpi-nihidaley-lancee",
+    publishedAt: "2019-12-11",
+    editionYear: 2019,
+    excerpt: "Lancement de la 3e édition à Man, avec le peuple Attié en invité national et le Maroc en invité international.",
+    status: "verified",
+  },
+  {
+    id: "press-2019-abidjan-net-bilan",
+    title: "Festival Tonkpi Nihidaley : 300 000 festivaliers à la découverte du riche patrimoine culturel Dan",
+    outlet: "Abidjan.net",
+    url: "https://news.abidjan.net/articles/667255/festival-tonkpi-nihidaley-300-000-festivaliers-a-la-decouverte-du-riche-patrimoine-culturel-dan",
+    publishedAt: "2019-12-17",
+    editionYear: 2019,
+    excerpt: "Bilan de la 3e édition, tenue du 8 au 14 décembre 2019 à Man.",
+    status: "verified",
+  },
+  {
+    id: "press-2021-sentinelles",
+    title: "Festival Tonkpi Nihidaley : les festivités s'ouvrent le 7 décembre 2021",
+    outlet: "Les Sentinelles d'Abidjan",
+    url: "https://www.lessentinelles.info/festival-tonkpi-nihidaley-les-festivites-souvrent-le-7-decembre-2021/",
+    publishedAt: "2021-11-29",
+    editionYear: 2021,
+    excerpt: "Présentation de la 4e édition lors d'une conférence de presse au bureau de l'UNESCO à Abidjan.",
+    status: "verified",
+  },
+  {
+    id: "press-2021-abidjan-net",
+    title: "Culture : le Conseil du Café-Cacao au cœur du Tonkpi Nihidaley festival",
+    outlet: "Abidjan.net",
+    url: "https://news.abidjan.net/articles/701939/culture-le-conseil-du-cafe-cacao-au-coeur-du-tonkpi-nihidaley-festival",
+    publishedAt: "2021-12-15",
+    editionYear: 2021,
+    excerpt: "Le forum économique de la 4e édition consacré à la valorisation du café des montagnes.",
+    status: "verified",
+  },
+  {
+    id: "press-2022-man-info",
+    title: "Festival Nihidaley / Colloque : Culture et Religion au centre de la 5e édition",
+    outlet: "Man-info",
+    url: "https://man-info.net/2022/12/11/festival-nihidaley-colloque-culture-et-religion-au-centre-de-la-5eme-edition/",
+    publishedAt: "2022-12-11",
+    editionYear: 2022,
+    excerpt: "Le colloque de la 5e édition et ses trois panels de communications.",
+    status: "verified",
+  },
+  {
+    id: "press-2023-man-info",
+    title: "Man / Tourisme et Culture : la 6e édition du festival Tonkpi Nihidaley ouverte",
+    outlet: "Man-info",
+    url: "https://man-info.net/2023/12/14/man-tourisme-et-culture-la-6eme-edition-du-festival-tonkpi-nihidaley-ouverte-ce-mercredi-12-decembre/",
+    publishedAt: "2023-12-14",
+    editionYear: 2023,
+    excerpt: "Ouverture de la 6e édition au Centre Béthanie de Man par un colloque sur le tourisme durable.",
+    status: "verified",
+  },
+  {
+    id: "press-2024-ivoir24",
+    title: "Région du Tonkpi : lancement du Festival Tonkpi Nihidaley 2024, une célébration de la culture et de l'intégration à Man",
+    outlet: "Ivoir 24",
+    url: "https://ivoir24.net/2024/11/13/region-du-tonkpi-lancement-du-festival-tonpki-nihidaley-2024-une-celebration-de-la-culture-et-de-lintegration-a-man/",
+    publishedAt: "2024-11-13",
+    editionYear: 2024,
+    excerpt: "Annonce de la 7e édition et de ses invités : les Agni du Sud-Comoé, des Dan de Guinée et du Liberia.",
+    status: "verified",
+  },
+  {
+    id: "press-2024-lepays225",
+    title: "Man (Côte d'Ivoire) - Festival Nihidaley : le ministre Adjoumani rassure",
+    outlet: "LePays225",
+    url: "https://lepays225.net/man-cote-divoire-festival-nihidaley-le-ministre-adjoumani-rassure/",
+    editionYear: 2024,
+    excerpt: "Retour sur l'édition 2024, tenue du 18 au 22 décembre, et la participation du CNRA au colloque.",
+    status: "verified",
+  },
+  {
+    id: "press-2025-aip",
+    title: "8e édition du Tonkpi Nihidaley : le Gontougo magnifie son identité culturelle et renforce les liens interethniques à Man",
+    outlet: "Agence Ivoirienne de Presse",
+    url: "https://www.aip.ci/cote-divoire-aip-8e-edition-du-tonkpi-nihidaley-le-gontougo-magnifie-son-identite-culturelle-et-renforce-les-liens-interethniques-a-man/",
+    publishedAt: "2025-12-11",
+    editionYear: 2025,
+    excerpt: "Les peuples du Gontougo, invités d'honneur de la 8e édition.",
+    status: "verified",
+  },
+  {
+    id: "press-2026-fratmat",
+    title: "Tonkpi Nihidaley 2026 : la 9e édition placée sous le signe de la culture et de la communication",
+    outlet: "Fraternité Matin",
+    url: "https://www.fratmat.info/article/2643499/culture/tonkpi-nihidaley-2026-la-9e-edition-placee-sous-le-signe-de-la-culture-et-de-la-communication",
+    publishedAt: "2026-07-26",
+    editionYear: 2026,
+    excerpt: "Lancement des préparatifs à Abidjan : la 9e édition est prévue du 9 au 12 décembre 2026 à Man.",
+    status: "verified",
+  },
+  {
+    id: "press-2026-aip",
+    title: "Le festival Tonkpi Nihidaley ouvre sa 9e édition par un colloque sur la culture et la communication à Man",
+    outlet: "Agence Ivoirienne de Presse",
+    url: "https://www.aip.ci/cote-divoire-aip-le-festival-tonkpi-nihidaley-ouvre-sa-9e-edition-par-un-colloque-sur-la-culture-et-la-communication-a-man/",
+    publishedAt: "2026-12-10",
+    editionYear: 2026,
+    excerpt: "Ouverture de la 9e édition, le 9 décembre, par un colloque au Centre Béthanie.",
+    status: "verified",
   },
 ];
 

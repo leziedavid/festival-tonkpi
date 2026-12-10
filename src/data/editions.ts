@@ -3,13 +3,14 @@ import type { Edition, EditionTheme, Source } from "@/types";
 /**
  * Les éditions du Festival Tonkpi Nihidaley.
  *
- * Source principale : chronologie établie à partir des archives officielles
- * transmises par le comité (décembre 2026). Règles :
+ * Sources : chronologie transmise par le comité (décembre 2026), recoupée avec la presse
+ * ivoirienne (liens dans `sources`). Règles :
  *  - un thème, une date ou un chiffre non retrouvé reste vide, avec le statut « to-document » ;
  *  - les slogans marqués `sloganIsOfficial: false` sont des propositions éditoriales du site ;
  *  - les relations (invités, sponsors...) sont des identifiants résolus par `src/services`.
  *
- * Il n'y a pas eu d'édition en 2022 : la 6e édition s'est tenue en 2023.
+ * Il n'y a pas eu d'édition en 2020 : la presse désigne 2021 comme 4e édition et 2022
+ * comme 5e (voir `timelineGaps` dans timeline.ts).
  */
 
 const LOCATION = "Man, région du Tonkpi";
@@ -19,6 +20,17 @@ const SOURCES = {
   abidjanNetMedia: { label: "media-files.abidjan.net" },
   journalDuFaso: { label: "journaldufaso.com" },
   archives: { label: "Archives officielles du festival (chronologie transmise par le comité)" },
+  fratmat2019: { label: "Fraternité Matin : « Man : La 3e édition du Festival Tonkpi Nihidaley lancée »", url: "https://www.fratmat.info/article/200339/regions/man/man-la-3e-edition-du-festival-tonkpi-nihidaley-lancee", date: "2019-12-11" },
+  abidjanNet2019: { label: "Abidjan.net : « Festival Tonkpi Nihidaley : 300 000 festivaliers à la découverte du riche patrimoine culturel Dan »", url: "https://news.abidjan.net/articles/667255/festival-tonkpi-nihidaley-300-000-festivaliers-a-la-decouverte-du-riche-patrimoine-culturel-dan", date: "2019-12-17" },
+  sentinelles2021: { label: "Les Sentinelles d'Abidjan : « Festival Tonkpi Nihidaley : les festivités s'ouvrent le 7 décembre 2021 »", url: "https://www.lessentinelles.info/festival-tonkpi-nihidaley-les-festivites-souvrent-le-7-decembre-2021/", date: "2021-11-29" },
+  abidjanNet2021: { label: "Abidjan.net : « Culture : le Conseil du Café-Cacao au cœur du Tonkpi Nihidaley festival »", url: "https://news.abidjan.net/articles/701939/culture-le-conseil-du-cafe-cacao-au-coeur-du-tonkpi-nihidaley-festival", date: "2021-12-15" },
+  manInfo2022: { label: "Man-info : « Festival Nihidaley / Colloque : Culture et Religion au centre de la 5e édition »", url: "https://man-info.net/2022/12/11/festival-nihidaley-colloque-culture-et-religion-au-centre-de-la-5eme-edition/", date: "2022-12-11" },
+  manInfo2023: { label: "Man-info : « La 6e édition du festival Tonkpi Nihidaley ouverte »", url: "https://man-info.net/2023/12/14/man-tourisme-et-culture-la-6eme-edition-du-festival-tonkpi-nihidaley-ouverte-ce-mercredi-12-decembre/", date: "2023-12-14" },
+  ivoir24_2024: { label: "Ivoir 24 : « Lancement du Festival Tonkpi Nihidaley 2024, une célébration de la culture et de l'intégration à Man »", url: "https://ivoir24.net/2024/11/13/region-du-tonkpi-lancement-du-festival-tonpki-nihidaley-2024-une-celebration-de-la-culture-et-de-lintegration-a-man/", date: "2024-11-13" },
+  lePays2024: { label: "LePays225 : « Man - Festival Nihidaley : le ministre Adjoumani rassure »", url: "https://lepays225.net/man-cote-divoire-festival-nihidaley-le-ministre-adjoumani-rassure/" },
+  aip2025: { label: "AIP : « 8e édition du Tonkpi Nihidaley : le Gontougo magnifie son identité culturelle »", url: "https://www.aip.ci/cote-divoire-aip-8e-edition-du-tonkpi-nihidaley-le-gontougo-magnifie-son-identite-culturelle-et-renforce-les-liens-interethniques-a-man/", date: "2025-12-11" },
+  fratmat2026: { label: "Fraternité Matin : « Tonkpi Nihidaley 2026 : la 9e édition placée sous le signe de la culture et de la communication »", url: "https://www.fratmat.info/article/2643499/culture/tonkpi-nihidaley-2026-la-9e-edition-placee-sous-le-signe-de-la-culture-et-de-la-communication", date: "2026-07-26" },
+  aip2026: { label: "AIP : « Le festival Tonkpi Nihidaley ouvre sa 9e édition par un colloque sur la culture et la communication à Man »", url: "https://www.aip.ci/cote-divoire-aip-le-festival-tonkpi-nihidaley-ouvre-sa-9e-edition-par-un-colloque-sur-la-culture-et-la-communication-a-man/", date: "2026-12-10" },
 } satisfies Record<string, Source>;
 
 /** Identités visuelles : contrastes validés par `npm run check:data` (WCAG AA). */
@@ -26,8 +38,8 @@ const THEMES = {
   2017: { primary: "#a53b22", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#3b140c", surfaceForeground: "#fbf7f0", motif: "losanges" },
   2018: { primary: "#2d6a4c", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#0e2319", surfaceForeground: "#fbf7f0", motif: "tissage" },
   2019: { primary: "#36547f", primaryForeground: "#fbf7f0", accent: "#efd38f", surface: "#111c2e", surfaceForeground: "#fbf7f0", motif: "points" },
-  2020: { primary: "#5c4a3c", primaryForeground: "#fbf7f0", accent: "#d9cbb6", surface: "#1b120c", surfaceForeground: "#fbf7f0", motif: "points" },
   2021: { primary: "#6d2e46", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#2a0f1b", surfaceForeground: "#fbf7f0", motif: "losanges" },
+  2022: { primary: "#5c4a3c", primaryForeground: "#fbf7f0", accent: "#d9cbb6", surface: "#1b120c", surfaceForeground: "#fbf7f0", motif: "points" },
   2023: { primary: "#2c6e63", primaryForeground: "#fbf7f0", accent: "#efd38f", surface: "#0b2a25", surfaceForeground: "#fbf7f0", motif: "montagnes" },
   2024: { primary: "#4f5d2f", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#1c2210", surfaceForeground: "#fbf7f0", motif: "tissage" },
   2025: { primary: "#8c301b", primaryForeground: "#fbf7f0", accent: "#efd38f", surface: "#1a2a45", surfaceForeground: "#fbf7f0", motif: "tissage" },
@@ -160,7 +172,8 @@ export const editions: Edition[] = [
     },
     summary:
       "Dans un contexte marqué par les échéances électorales, la troisième édition met la culture au service de la paix et du dialogue entre les communautés.",
-    datesStatus: "to-document",
+    dates: { start: "2019-12-08", end: "2019-12-14" },
+    datesStatus: "draft",
     location: LOCATION,
     context: "Contexte pré-électoral.",
     vision: "Mettre la culture au service de la paix, dans un contexte marqué par les échéances électorales.",
@@ -172,43 +185,56 @@ export const editions: Edition[] = [
       "Promouvoir le patrimoine Dan comme facteur d'unité nationale.",
     ],
     activities: [],
-    articleIds: ["press-2019-journal-du-faso"],
+    articleIds: ["press-2019-journal-du-faso", "press-2019-fratmat", "press-2019-abidjan-net-bilan"],
     galleryAlbumId: "album-2019",
-    sources: [SOURCES.journalDuFaso, SOURCES.archives],
+    sources: [SOURCES.journalDuFaso, SOURCES.archives, SOURCES.fratmat2019, SOURCES.abidjanNet2019],
     status: "verified",
   },
   {
     ...NO_RELATIONS,
-    id: "edition-2020",
+    id: "edition-2021",
     number: 4,
-    year: 2020,
-    slug: "2020",
-    themeStatus: "to-document",
-    identity: { theme: THEMES[2020], sloganIsOfficial: false },
-    summary: `Une édition perturbée par la pandémie de COVID-19. ${TO_DOCUMENT_SUMMARY}`,
-    datesStatus: "to-document",
+    year: 2021,
+    slug: "2021",
+    theme: "Culture et hospitalité",
+    themeStatus: "draft",
+    identity: { theme: THEMES[2021], sloganIsOfficial: false },
+    summary:
+      "La quatrième édition, la première après une année sans festival, accueille le peuple Agni et l'Afrique du Sud comme invités spéciaux, avec un forum économique consacré au café des montagnes.",
+    dates: { start: "2021-12-08", end: "2021-12-12" },
+    datesStatus: "draft",
     location: LOCATION,
-    context: "Édition perturbée par la pandémie de COVID-19.",
     objectives: [],
-    activities: [],
-    sources: [SOURCES.archives],
-    status: "to-document",
+    activities: [
+      "Forum économique « La valorisation du café des montagnes »",
+      "Colloque",
+      "Danses traditionnelles",
+      "Exposition",
+      "Concours gastronomique",
+      "Village gastronomique",
+      "Concert",
+    ],
+    articleIds: ["press-2021-abidjan-net", "press-2021-sentinelles"],
+    sources: [SOURCES.abidjanNet2021, SOURCES.sentinelles2021],
+    status: "draft",
   },
   {
     ...NO_RELATIONS,
-    id: "edition-2021",
+    id: "edition-2022",
     number: 5,
-    year: 2021,
-    slug: "2021",
+    year: 2022,
+    slug: "2022",
     themeStatus: "to-document",
-    identity: { theme: THEMES[2021], sloganIsOfficial: false },
-    summary: TO_DOCUMENT_SUMMARY,
+    identity: { theme: THEMES[2022], sloganIsOfficial: false },
+    summary:
+      "La cinquième édition s'ouvre le 7 décembre 2022 à Man. Son colloque est consacré au thème « Culture et religion ».",
     datesStatus: "to-document",
     location: LOCATION,
     objectives: [],
-    activities: [],
-    sources: [SOURCES.archives],
-    status: "to-document",
+    activities: ["Colloque « Culture et religion »"],
+    articleIds: ["press-2022-man-info"],
+    sources: [SOURCES.manInfo2022],
+    status: "draft",
   },
   {
     ...NO_RELATIONS,
@@ -230,7 +256,8 @@ export const editions: Edition[] = [
     objectives: [],
     activities: [],
     galleryAlbumId: "album-2023",
-    sources: [SOURCES.archives],
+    articleIds: ["press-2023-man-info"],
+    sources: [SOURCES.archives, SOURCES.manInfo2023],
     status: "draft",
   },
   {
@@ -239,15 +266,19 @@ export const editions: Edition[] = [
     number: 7,
     year: 2024,
     slug: "2024",
-    themeStatus: "to-document",
+    theme: "Culture et intégration",
+    themeStatus: "draft",
     identity: { theme: THEMES[2024], sloganIsOfficial: false },
-    summary: TO_DOCUMENT_SUMMARY,
-    datesStatus: "to-document",
+    summary:
+      "La septième édition, consacrée à la culture et à l'intégration, accueille les Agni du Sud-Comoé et réunit des Dan venus de Guinée et du Liberia.",
+    dates: { start: "2024-12-18", end: "2024-12-22" },
+    datesStatus: "draft",
     location: LOCATION,
     objectives: [],
-    activities: [],
-    sources: [SOURCES.archives],
-    status: "to-document",
+    activities: ["Colloque", "Forum économique"],
+    articleIds: ["press-2024-lepays225", "press-2024-ivoir24"],
+    sources: [SOURCES.lePays2024, SOURCES.ivoir24_2024],
+    status: "draft",
   },
   {
     ...NO_RELATIONS,
@@ -269,7 +300,8 @@ export const editions: Edition[] = [
     objectives: [],
     activities: [],
     galleryAlbumId: "album-2025",
-    sources: [SOURCES.archives],
+    articleIds: ["press-2025-aip"],
+    sources: [SOURCES.archives, SOURCES.aip2025],
     status: "draft",
   },
   {
@@ -287,12 +319,14 @@ export const editions: Edition[] = [
     },
     summary:
       "La neuvième édition interroge le lien entre culture et communication : transmettre, raconter et faire rayonner le patrimoine Dan bien au-delà du Tonkpi.",
-    datesStatus: "to-document",
+    dates: { start: "2026-12-09", end: "2026-12-12" },
+    datesStatus: "verified",
     location: LOCATION,
     objectives: [],
     activities: [],
     galleryAlbumId: "album-2026",
-    sources: [SOURCES.archives],
+    articleIds: ["press-2026-aip", "press-2026-fratmat"],
+    sources: [SOURCES.archives, SOURCES.fratmat2026, SOURCES.aip2026],
     status: "draft",
   },
 ];

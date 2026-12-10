@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 !.env.example
+
+# Photos de presse candidates : droits non obtenus, jamais publiées
+/archives-photos/

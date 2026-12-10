@@ -165,19 +165,24 @@ Mesures Lighthouse (build de production, page d'accueil) : mobile **89–94** / 
 - ordinaux écrits « 9e » dans les données et mis en exposant par `<OrdinalText>` : les caractères « ᵉ ʳ »
   imposaient le chargement des polices latin-ext.
 
-## Chronologie officielle des éditions
+## Chronologie des éditions
 
-| Édition | Année | Thème | Statut |
-| --- | --- | --- | --- |
-| 1ʳᵉ | 2017 | Culture et développement : enjeux et perspectives pour la région du Tonkpi | Officiel |
-| 2ᵉ | 2018 | Culture et cohésion sociale | Officiel |
-| 3ᵉ | 2019 | Paix et culture | Officiel |
-| 4ᵉ | 2020 | Non retrouvé (édition perturbée par la COVID-19) | À documenter |
-| 5ᵉ | 2021 | Non retrouvé | À documenter |
-| 6ᵉ | 2023 | Culture et tourisme | Officiel |
-| 7ᵉ | 2024 | Non confirmé | À documenter |
-| 8ᵉ | 2025 | Culture et alliances interethniques | Officiel |
-| 9ᵉ | 2026 | Culture et Communication | Officiel |
+Chronologie du comité recoupée avec la presse (décembre 2026). La presse désigne 2021 comme
+4e édition et 2022 comme 5e : il n'y a pas eu d'édition en 2020 (cause non documentée).
+Les liens de chaque source sont dans `src/data/editions.ts` et `src/data/press.ts`.
+
+| Édition | Année | Thème | Dates | Statut |
+| --- | --- | --- | --- | --- |
+| 1re | 2017 | Culture et développement : enjeux et perspectives pour la région du Tonkpi | À documenter | Officiel |
+| 2e | 2018 | Culture et cohésion sociale | À documenter | Officiel |
+| 3e | 2019 | Paix et culture (presse : « La culture et la paix ») | 8–14 déc. 2019 | Officiel |
+| — | 2020 | Pas d'édition | — | Presse |
+| 4e | 2021 | Culture et hospitalité (variante : « Cohésion et hospitalité ») | 8–12 déc. 2021 | À confirmer |
+| 5e | 2022 | Non retrouvé (colloque : « Culture et religion ») | Ouverture le 7 déc. 2022 | À confirmer |
+| 6e | 2023 | Culture et tourisme (presse : « Tourisme et culture ») | Ouverture le 13 déc. 2023 | Officiel |
+| 7e | 2024 | Culture et intégration | 18–22 déc. 2024 (annoncé 11–15) | À confirmer |
+| 8e | 2025 | Culture et alliances interethniques | Décembre 2025 | Officiel |
+| 9e | 2026 | Culture et Communication | 9–12 déc. 2026 | Officiel |
 
 Chaque édition aura sa propre identité visuelle (couleurs, bannière, slogan).
 
