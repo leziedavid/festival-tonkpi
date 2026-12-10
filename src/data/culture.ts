@@ -1,5 +1,22 @@
-import type { CultureChapter, CultureTopic, Region, TouristSite } from "@/types";
+import type { CultureChapter, CultureTopic, ImageAsset, Region, TouristSite } from "@/types";
 import { photoAt } from "./photos.ts";
+
+/**
+ * Photos des sites touristiques : Wikimedia Commons, licences libres (crédit obligatoire).
+ * Fichiers dans public/images/destination/ ; pages sources listées dans public/images/destination/SOURCES.md.
+ */
+const destination = (file: string, alt: string, width: number, height: number, credit: string, focalPoint?: string): ImageAsset => ({
+  src: `/images/destination/${file}.jpg`, alt, width, height, credit, focalPoint,
+});
+const DESTINATION = {
+  dentDeMan: destination("dent-de-man", "La Dent de Man dominant la forêt", 1600, 1067, "Milequem Diarassouba · Wikimedia Commons · CC BY-SA 4.0"),
+  vueDepuisLaDent: destination("vue-depuis-la-dent-de-man", "La ville de Man et ses montagnes vues depuis la Dent de Man", 1600, 1205, "NricDon · Wikimedia Commons · CC BY-SA 4.0"),
+  montTonkpi: destination("mont-tonkpi", "Les pentes boisées du mont Tonkpi", 900, 1600, "Bayal · Wikimedia Commons · CC BY-SA 4.0", "50% 30%"),
+  cascade: destination("cascade-man", "Les chutes d'eau de la cascade de Man, en pleine forêt", 1600, 1200, "Yasield · Wikimedia Commons · CC0"),
+  pontsDeLianes: destination("ponts-de-lianes", "Le pont de lianes de Lieupleu, près de Danané", 1600, 1067, "Drorita · Wikimedia Commons · CC BY-SA 4.0"),
+  montNimba: destination("mont-nimba", "Les forêts d'altitude du mont Nimba", 1600, 1067, "Yakoo1986 · Wikimedia Commons · CC BY-SA 4.0"),
+  singes: destination("foret-des-singes", "Un singe dans la végétation, à Man", 1600, 720, "Zonhgrace59 · Wikimedia Commons · CC BY 4.0", "55% 50%"),
+} satisfies Record<string, ImageAsset>;
 
 /**
  * Contenus de la page « Culture Dan ».
@@ -162,7 +179,7 @@ export const cultureTopics: CultureTopic[] = [
       "La Dent de Man, le mont Tonkpi et les nombreux sommets qui entourent la ville composent un paysage unique en Côte d'Ivoire, propice à la randonnée.",
       "Au nord-ouest, le mont Nimba, aux confins de la Guinée, abrite une réserve naturelle inscrite au patrimoine mondial de l'UNESCO.",
     ],
-    images: [],
+    images: [DESTINATION.dentDeMan, DESTINATION.vueDepuisLaDent, DESTINATION.montNimba],
     sources: [],
     status: "draft",
   },
@@ -175,7 +192,7 @@ export const cultureTopics: CultureTopic[] = [
       "Les forêts du Tonkpi sont des réservoirs de biodiversité et des lieux chargés de sens. Certaines sont sacrées et protégées par la tradition.",
       "Préserver ce patrimoine naturel fait partie des objectifs du festival depuis sa création.",
     ],
-    images: [],
+    images: [DESTINATION.singes, DESTINATION.cascade],
     sources: [],
     status: "draft",
   },
@@ -187,7 +204,7 @@ export const cultureTopics: CultureTopic[] = [
     body: [
       "Le Tonkpi offre une grande diversité de sites : sommets, cascades, ponts de lianes et villages traditionnels. Le festival propose des randonnées et des visites pour les découvrir.",
     ],
-    images: [],
+    images: [DESTINATION.pontsDeLianes, DESTINATION.cascade, DESTINATION.dentDeMan],
     sources: [],
     status: "draft",
   },
@@ -201,6 +218,7 @@ export const touristSites: TouristSite[] = [
     locality: "Man",
     kind: "montagne",
     description: "Sommet emblématique à la silhouette de molaire, symbole de la ville et but de randonnée.",
+    image: DESTINATION.dentDeMan,
     status: "draft",
   },
   {
@@ -209,6 +227,7 @@ export const touristSites: TouristSite[] = [
     locality: "Man",
     kind: "montagne",
     description: "Le sommet qui a donné son nom à la région, offrant un panorama sur les montagnes environnantes.",
+    image: DESTINATION.montTonkpi,
     status: "draft",
   },
   {
@@ -217,6 +236,7 @@ export const touristSites: TouristSite[] = [
     locality: "Man",
     kind: "cascade",
     description: "Une chute d'eau en pleine forêt, accessible depuis la ville.",
+    image: DESTINATION.cascade,
     status: "draft",
   },
   {
@@ -225,6 +245,7 @@ export const touristSites: TouristSite[] = [
     locality: "Région de Danané",
     kind: "pont",
     description: "Des ponts suspendus tressés en lianes, prouesses d'ingénierie traditionnelle entourées de légendes.",
+    image: DESTINATION.pontsDeLianes,
     status: "draft",
   },
   {
@@ -233,6 +254,7 @@ export const touristSites: TouristSite[] = [
     locality: "Sipilou, frontière guinéenne",
     kind: "montagne",
     description: "Réserve naturelle intégrale inscrite au patrimoine mondial de l'UNESCO, partagée avec la Guinée.",
+    image: DESTINATION.montNimba,
     status: "draft",
   },
   {
@@ -241,6 +263,7 @@ export const touristSites: TouristSite[] = [
     locality: "Man",
     kind: "foret",
     description: "Une forêt où les singes sont protégés par la tradition, au contact des habitants.",
+    image: DESTINATION.singes,
     status: "draft",
   },
 ];

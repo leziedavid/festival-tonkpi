@@ -35,16 +35,20 @@ const SOURCES = {
 } satisfies Record<string, Source>;
 
 /** Identités visuelles : contrastes validés par `npm run check:data` (WCAG AA). */
+/**
+ * Palettes d'édition : toujours un mélange des couleurs du drapeau ivoirien (orange, blanc, vert),
+ * orange et vert alternant comme couleur principale ; le blanc est porté par les textes et le liseré tricolore.
+ */
 const THEMES = {
-  2017: { primary: "#a53b22", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#3b140c", surfaceForeground: "#fbf7f0", motif: "losanges" },
-  2018: { primary: "#2d6a4c", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#0e2319", surfaceForeground: "#fbf7f0", motif: "tissage" },
-  2019: { primary: "#36547f", primaryForeground: "#fbf7f0", accent: "#efd38f", surface: "#111c2e", surfaceForeground: "#fbf7f0", motif: "points" },
-  2021: { primary: "#6d2e46", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#2a0f1b", surfaceForeground: "#fbf7f0", motif: "losanges" },
-  2022: { primary: "#5c4a3c", primaryForeground: "#fbf7f0", accent: "#d9cbb6", surface: "#1b120c", surfaceForeground: "#fbf7f0", motif: "points" },
-  2023: { primary: "#2c6e63", primaryForeground: "#fbf7f0", accent: "#efd38f", surface: "#0b2a25", surfaceForeground: "#fbf7f0", motif: "montagnes" },
-  2024: { primary: "#4f5d2f", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#1c2210", surfaceForeground: "#fbf7f0", motif: "tissage" },
-  2025: { primary: "#8c301b", primaryForeground: "#fbf7f0", accent: "#efd38f", surface: "#1a2a45", surfaceForeground: "#fbf7f0", motif: "tissage" },
-  2026: { primary: "#8a5a12", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#120b07", surfaceForeground: "#fbf7f0", motif: "losanges" },
+  2017: { primary: "#b35200", primaryForeground: "#fbf7f0", accent: "#2bc481", surface: "#06281a", surfaceForeground: "#fbf7f0", motif: "losanges" },
+  2018: { primary: "#00774a", primaryForeground: "#fbf7f0", accent: "#ff8f1f", surface: "#2b1503", surfaceForeground: "#fbf7f0", motif: "tissage" },
+  2019: { primary: "#ad4f00", primaryForeground: "#fbf7f0", accent: "#35cf8a", surface: "#0a2e20", surfaceForeground: "#fbf7f0", motif: "points" },
+  2021: { primary: "#006f46", primaryForeground: "#fbf7f0", accent: "#ff9a33", surface: "#241104", surfaceForeground: "#fbf7f0", motif: "losanges" },
+  2022: { primary: "#a64c00", primaryForeground: "#fbf7f0", accent: "#4ad996", surface: "#082319", surfaceForeground: "#fbf7f0", motif: "points" },
+  2023: { primary: "#00804f", primaryForeground: "#fbf7f0", accent: "#ffa347", surface: "#1f1005", surfaceForeground: "#fbf7f0", motif: "montagnes" },
+  2024: { primary: "#b85400", primaryForeground: "#fbf7f0", accent: "#22bb78", surface: "#04301f", surfaceForeground: "#fbf7f0", motif: "tissage" },
+  2025: { primary: "#007548", primaryForeground: "#fbf7f0", accent: "#f98b1a", surface: "#2e1604", surfaceForeground: "#fbf7f0", motif: "tissage" },
+  2026: { primary: "#ad5000", primaryForeground: "#fbf7f0", accent: "#3dd68c", surface: "#052a1c", surfaceForeground: "#fbf7f0", motif: "losanges" },
 } satisfies Record<number, EditionTheme>;
 
 /** Champs relationnels vides : complétés au fil de la documentation (étape 7). */

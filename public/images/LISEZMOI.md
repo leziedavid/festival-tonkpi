@@ -14,6 +14,8 @@ image d'une rubrique sans toucher aux autres.
 | `culture/<rubrique>/` | Rubriques de la page Culture Dan (masques, danse, musique, traditions, vetements, fetes, gastronomie) | Déposer la photo, puis l'ajouter à la rubrique dans `src/data/culture.ts` |
 | `villages/<village>.jpg` | Couverture de chaque village thématique (page Expositions) | Remplacer le fichier du village |
 | `exhibitions/stands/` | Galerie « Stands et produits du terroir » (page Expositions) | Ajouter la photo dans `gallery/<année>/` avec l'étiquette `stands` dans `src/data/photos.ts` et une ligne dans `COPIES`, puis relancer le script |
+| `presse/<année>/` | Photos de la revue de presse, trois par édition (page Presse) | Changer `photoIds` dans `src/data/press.ts`, puis relancer le script |
+| `destination/` | Sites touristiques « Destination Tonkpi » (Wikimedia Commons, licences libres) | Remplacer le fichier, mettre à jour `destination/SOURCES.md` et le crédit dans `src/data/culture.ts` |
 | `initiator/portrait.jpg` | Portrait de l'initiateur | Remplacer (photo officielle attendue) |
 | `benevoles/<année>/` | Photos des bénévoles (section « Nos bénévoles » de la page Participer) | Déposer dans `gallery/<année>/` avec le nom `<année>-benevole-<n>.jpg`, puis relancer le script |
 | `og/default.jpg` | Image de partage sur les réseaux sociaux (1200 × 630) | Générée par le script |

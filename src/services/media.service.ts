@@ -1,6 +1,8 @@
-import type { Article, GalleryAlbum, PressArticle, PressDocument, Video } from "@/types";
+import type { Article, GalleryAlbum, PressArticle, PressDocument, PressEditionReviewView, Video } from "@/types";
 import { news } from "@/data/news";
-import { pressArticles, pressDocuments } from "@/data/press";
+import { pressArticles, pressDocuments, pressEditionReviews } from "@/data/press";
+import { editions } from "@/data/editions";
+import { photoAt } from "@/data/photos";
 import { galleryAlbums, videos } from "@/data/gallery";
 
 /** Actualités, de la plus récente à la plus ancienne. */
@@ -25,6 +27,23 @@ export async function getArticleBySlug(slug: string): Promise<Article | undefine
 
 export async function getPressArticles(): Promise<PressArticle[]> {
   return pressArticles;
+}
+
+/** Revue de presse par édition, de la plus récente à la plus ancienne. */
+export async function getPressEditionReviews(): Promise<PressEditionReviewView[]> {
+  return [...pressEditionReviews]
+    .sort((a, b) => b.editionYear - a.editionYear)
+    .flatMap((review) => {
+      const edition = editions.find((entry) => entry.year === review.editionYear);
+      if (!edition) return [];
+      return [{
+        ...review,
+        editionNumber: edition.number,
+        editionTheme: edition.themeStatus === "to-document" ? undefined : edition.theme,
+        photos: review.photoIds.map((id) => photoAt(id, `presse/${review.editionYear}/${id}.jpg`)),
+        articles: review.articleIds.flatMap((id) => pressArticles.find((article) => article.id === id) ?? []),
+      }];
+    });
 }
 
 export async function getPressDocuments(): Promise<PressDocument[]> {

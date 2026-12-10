@@ -1,4 +1,4 @@
-import type { PressArticle, PressDocument } from "@/types";
+import type { PressArticle, PressDocument, PressEditionReview } from "@/types";
 
 /**
  * Revue de presse : titres exacts et liens directs vérifiés (décembre 2026).
@@ -7,17 +7,33 @@ import type { PressArticle, PressDocument } from "@/types";
 export const pressArticles: PressArticle[] = [
   {
     id: "press-2017-abidjan-net",
-    title: "Article sur la 1re édition du Festival Tonkpi Nihidaley",
+    title: "Cérémonie de lancement du Festival du Tonpki « Nihidaley 2017 » (reportage photo)",
     outlet: "Abidjan.net",
+    url: "https://news.abidjan.net/photos/452217-ceremonie-de-lancement-du-festival-du-tonpki-nihidaley-2017",
+    publishedAt: "2017-07-26",
     editionYear: 2017,
-    status: "to-document",
+    excerpt: "Reportage photo de la cérémonie de lancement de la 1re édition, à Abidjan.",
+    status: "verified",
+  },
+  {
+    id: "press-2017-abidjan-net-man",
+    title: "Cérémonie d'ouverture du Nihidayikpi à Man (reportage photo)",
+    outlet: "Abidjan.net",
+    url: "https://news.abidjan.net/photos/479370-ceremonie-douverture-du-nihidayikpi-a-man",
+    publishedAt: "2017-12-10",
+    editionYear: 2017,
+    excerpt: "Masques, danses et délégations lors de la cérémonie du Nihidayikpi à Man.",
+    status: "verified",
   },
   {
     id: "press-2018-abidjan-net",
-    title: "Article sur la 2e édition du Festival Tonkpi Nihidaley",
-    outlet: "Abidjan.net",
+    title: "Des expositions et des jeux matrimoniaux au festival Nihidaley du Tonkpi",
+    outlet: "Abidjan.net (AIP)",
+    url: "https://news.abidjan.net/articles/649085/index",
+    publishedAt: "2018-12-06",
     editionYear: 2018,
-    status: "to-document",
+    excerpt: "Une cinquantaine d'exposants et des jeux traditionnels à la 2e édition, ouverte à Man le 1er décembre 2018.",
+    status: "verified",
   },
   {
     id: "press-2019-journal-du-faso",
@@ -57,6 +73,16 @@ export const pressArticles: PressArticle[] = [
     status: "verified",
   },
   {
+    id: "press-2021-abidjan-net-lancement",
+    title: "4ème édition du Festival Tonkpi Nihidaley à Man : l'Afrique du Sud et le peuple Agni de Côte d'Ivoire, invités spéciaux",
+    outlet: "Abidjan.net",
+    url: "https://news.abidjan.net/articles/700930/4eme-edition-du-festival-tonkpi-nihidaley-a-man-lafrique-du-sud-et-le-peuple-agni-de-cote-divoire-invites-speciaux",
+    publishedAt: "2021-11-25",
+    editionYear: 2021,
+    excerpt: "Lancement de la 4e édition au siège de l'UNESCO à Abidjan, le 24 novembre 2021.",
+    status: "verified",
+  },
+  {
     id: "press-2021-abidjan-net",
     title: "Culture : le Conseil du Café-Cacao au cœur du Tonkpi Nihidaley festival",
     outlet: "Abidjan.net",
@@ -77,6 +103,24 @@ export const pressArticles: PressArticle[] = [
     status: "verified",
   },
   {
+    id: "press-2022-linfodrome-culinaire",
+    title: "Patrimoine gastronomique : le peuple Dan valorise sa culture à travers un concours culinaire",
+    outlet: "Linfodrome",
+    url: "https://www.linfodrome.com/people/83004-patrimoine-gastronomique-le-peuple-dan-valorise-sa-culture-a-travers-un-concours-culinaire",
+    editionYear: 2022,
+    excerpt: "Les mets de la région des 18 Montagnes mis en valeur lors du festival.",
+    status: "verified",
+  },
+  {
+    id: "press-2022-linfodrome-sanga",
+    title: "Nihidaley 5e édition : la beauté de la femme Dan et le meilleur créateur de mode du Tonpki mis en valeur",
+    outlet: "Linfodrome",
+    url: "https://www.linfodrome.com/people/83124-nihidaley-5e-edition-la-beaute-de-la-femme-dan-et-le-meilleur-createur-de-mode-du-tonpki-mis-en-valeur",
+    editionYear: 2022,
+    excerpt: "Le concours de beauté Sanga et le concours du meilleur créateur de mode en pagne Dan.",
+    status: "verified",
+  },
+  {
     id: "press-2023-man-info",
     title: "Man / Tourisme et Culture : la 6e édition du festival Tonkpi Nihidaley ouverte",
     outlet: "Man-info",
@@ -84,6 +128,25 @@ export const pressArticles: PressArticle[] = [
     publishedAt: "2023-12-14",
     editionYear: 2023,
     excerpt: "Ouverture de la 6e édition au Centre Béthanie de Man par un colloque sur le tourisme durable.",
+    status: "verified",
+  },
+  {
+    id: "press-2023-koaci",
+    title: "6e édition du festival Tonkpi Nihidaley, le Conseil Café-Cacao au cœur de la promotion de l'art et la culture Dan",
+    outlet: "Koaci",
+    url: "https://www.koaci.com/article/2023/12/21/cote-divoire/culture/cote-divoire-6e-edition-du-festival-tonkpi-nihidaley-le-conseil-cafe-cacao-au-coeur-de-la-promotion-de-lart-et-la-culture-dan_174592.html",
+    publishedAt: "2023-12-21",
+    editionYear: 2023,
+    excerpt: "Bilan de la 6e édition, du 13 au 17 décembre 2023 : plus de 10 000 visiteurs et festivaliers.",
+    status: "verified",
+  },
+  {
+    id: "press-2023-faapa",
+    title: "Festival Nihidaley 2023 : les compétitrices de Mahapleu remportent le concours culinaire",
+    outlet: "FAAPA",
+    url: "https://nwl.faapa.info/actualites/festival-nihidaley-2023-les-competitrices-de-mahapleu-remportent-le-concours-culinaire/",
+    editionYear: 2023,
+    excerpt: "Le concours culinaire de la 6e édition remporté par l'équipe de Mahapleu.",
     status: "verified",
   },
   {
@@ -103,6 +166,34 @@ export const pressArticles: PressArticle[] = [
     url: "https://lepays225.net/man-cote-divoire-festival-nihidaley-le-ministre-adjoumani-rassure/",
     editionYear: 2024,
     excerpt: "Retour sur l'édition 2024, tenue du 18 au 22 décembre, et la participation du CNRA au colloque.",
+    status: "verified",
+  },
+  {
+    id: "press-2024-man-info",
+    title: "Lancement de la 7e édition du festival Tonkpi Nihidaley : le ministre Mamadou Touré fait d'importantes annonces aux jeunes",
+    outlet: "Man-info",
+    url: "https://man-info.net/2024/12/19/lancement-de-la-7e-edition-du-festival-tonkpi-nihidaley-le-ministre-mamadou-toure-fait-dimportantes-annonces-aux-jeunes/",
+    publishedAt: "2024-12-19",
+    editionYear: 2024,
+    excerpt: "Ouverture de la 7e édition à Man le 18 décembre 2024 et annonce d'un fonds pour les projets des jeunes.",
+    status: "verified",
+  },
+  {
+    id: "press-2025-lejourpile",
+    title: "Le Tonkpi Nihidaley 2025 : un manifeste culturel pour l'unité et le développement",
+    outlet: "Le Jour Plus",
+    url: "https://lejourpile.com/le-tonkpi-nihidaley-2025-un-manifeste-culturel-pour-lunite-et-le-developpement/",
+    editionYear: 2025,
+    excerpt: "Lancement officiel de la 8e édition à Abidjan, le 28 juin 2025.",
+    status: "verified",
+  },
+  {
+    id: "press-2025-lavenir",
+    title: "Festival Tonkpi Nihidaley : la 8e édition pose ses valises à Gbatongouin",
+    outlet: "L'Avenir",
+    url: "https://www.lavenir.ci/culture/10992-festival-tonkpi-nihidaley-la-8e-edition-pose-ses-valises-a-gbatongouin",
+    editionYear: 2025,
+    excerpt: "Gbatongouin accueille le lancement départemental de la 8e édition.",
     status: "verified",
   },
   {
@@ -134,6 +225,112 @@ export const pressArticles: PressArticle[] = [
     editionYear: 2026,
     excerpt: "Ouverture de la 9e édition, le 9 décembre, par un colloque au Centre Béthanie.",
     status: "verified",
+  },
+];
+
+/**
+ * Ce que la presse retient de chaque édition. Textes rédigés par le site, uniquement à partir
+ * des articles cités (articleIds) ; chaque repère chiffré est attribué à sa source.
+ */
+export const pressEditionReviews: PressEditionReview[] = [
+  {
+    editionYear: 2017,
+    title: "Les débuts d'un rendez-vous culturel",
+    summary: [
+      "Le festival est présenté au public lors d'une cérémonie de lancement à Abidjan, en juillet 2017, puis prend vie à Man en décembre avec la cérémonie du Nihidayikpi.",
+      "Masques, danses et tenues en pagne Dan tissé marquent les images de cette première édition, consacrée à la culture comme levier de développement du Tonkpi.",
+    ],
+    keyFacts: ["Juillet 2017 : lancement à Abidjan", "Décembre 2017 : cérémonie du Nihidayikpi à Man"],
+    photoIds: ["2017-masque-echasses", "2017-danse-femmes", "2017-offrandes"],
+    articleIds: ["press-2017-abidjan-net", "press-2017-abidjan-net-man"],
+  },
+  {
+    editionYear: 2018,
+    title: "Expositions, jeux traditionnels et grande affluence",
+    summary: [
+      "Ouverte à Man le 1er décembre 2018, la deuxième édition réunit une cinquantaine d'exposants sous un chapiteau climatisé : potentiel artistique, agricole, touristique et économique du Tonkpi, café et cacao du terroir.",
+      "Le public découvre aussi les jeux matrimoniaux et la lutte traditionnelle, présentés comme un héritage des jeux de force des anciens. Selon les organisateurs, cette édition a accueilli plus de 150 000 visiteurs.",
+    ],
+    keyFacts: ["Ouverture le 1er décembre 2018", "Une cinquantaine d'exposants", "Plus de 150 000 visiteurs (selon les organisateurs)"],
+    photoIds: ["2018-visite-officielle", "2018-benevole-0538", "2018-conference"],
+    articleIds: ["press-2018-abidjan-net", "press-2019-fratmat"],
+  },
+  {
+    editionYear: 2019,
+    title: "La culture au service de la paix",
+    summary: [
+      "Du 8 au 14 décembre 2019, Man accueille la troisième édition sur le thème de la culture et de la paix. Le village Nihidaley ouvre le 8 décembre avec son village gastronomique, son concours culinaire et 50 stands d'exposition.",
+      "Forum économique, colloque, concours Sunga, défilé de mode, arts vivants et sports patrimoniaux rythment la semaine. Le peuple Attié est l'invité national, le Maroc l'invité international. Le bilan publié fait état de 300 000 festivaliers.",
+    ],
+    keyFacts: ["8 – 14 décembre 2019", "Invités : peuple Attié, Maroc", "300 000 festivaliers (bilan Abidjan.net)"],
+    photoIds: ["2019-defile-masques", "2019-stands", "2019-miss"],
+    articleIds: ["press-2019-fratmat", "press-2019-abidjan-net-bilan", "press-2019-journal-du-faso"],
+  },
+  {
+    editionYear: 2021,
+    title: "Le retour du festival, sous le signe de l'hospitalité",
+    summary: [
+      "Lancée le 24 novembre 2021 au siège de l'UNESCO à Abidjan, la quatrième édition se tient du 8 au 12 décembre à Man sur le thème « Culture et hospitalité », avec le peuple Agni et l'Afrique du Sud comme invités spéciaux.",
+      "Au programme : colloque, stands d'exposition, panels et concours (gastronomie, mode en pagne traditionnel, beauté Sunga). Le forum économique est consacré à la valorisation du café des montagnes, et des producteurs de Man sont formés à sa transformation.",
+    ],
+    keyFacts: ["8 – 12 décembre 2021", "Invités : peuple Agni, Afrique du Sud", "Forum : le café des montagnes"],
+    photoIds: ["2021-musiciens", "2021-forum", "2021-degustation"],
+    articleIds: ["press-2021-abidjan-net-lancement", "press-2021-sentinelles", "press-2021-abidjan-net"],
+  },
+  {
+    editionYear: 2022,
+    title: "Culture et religion au cœur des débats",
+    summary: [
+      "La cinquième édition démarre le mercredi 7 décembre 2022 à l'espace Nihidaley, dans le quartier Grand Gbapleu à Man. Son colloque interroge l'apport des religions révélées à la culture Dan : 14 communications pour le seul deuxième panel.",
+      "Le festival met aussi en valeur la gastronomie de la région des 18 Montagnes avec un concours culinaire, la beauté de la femme Dan avec le concours Sanga, et la création de mode à partir du pagne Dan.",
+    ],
+    keyFacts: ["Ouverture le 7 décembre 2022", "Colloque « Culture et religion »", "Concours culinaire, Sanga et mode"],
+    photoIds: ["2022-plats-dan", "2022-concours-beaute", "2022-colloque"],
+    articleIds: ["press-2022-man-info", "press-2022-linfodrome-culinaire", "press-2022-linfodrome-sanga"],
+  },
+  {
+    editionYear: 2023,
+    title: "Le Tonkpi, destination culture et tourisme",
+    summary: [
+      "La sixième édition, du 13 au 17 décembre 2023, s'ouvre au Centre Béthanie de Man par une conférence inaugurale : quel tourisme pour un développement durable du Tonkpi ?",
+      "Défilé de mode, animations pour les enfants et les femmes, jeux et sports patrimoniaux, concours Sunga et concours culinaire, remporté par l'équipe de Mahapleu : selon Koaci, plus de 10 000 visiteurs et festivaliers ont pris part aux activités.",
+    ],
+    keyFacts: ["13 – 17 décembre 2023", "Plus de 10 000 visiteurs (Koaci)", "Concours culinaire : Mahapleu"],
+    photoIds: ["2023-cafe-cacao", "2023-officiels", "2023-remise-dons"],
+    articleIds: ["press-2023-man-info", "press-2023-koaci", "press-2023-faapa"],
+  },
+  {
+    editionYear: 2024,
+    title: "Culture et intégration des peuples",
+    summary: [
+      "Lancée à Abidjan le 27 juillet 2024, la septième édition se tient du 18 au 22 décembre à Man. Elle accueille des Dan venus de Guinée et du Liberia ainsi que des Igbô du Nigeria, autour du thème « Culture et intégration ».",
+      "À l'ouverture, le ministre de la Jeunesse annonce un fonds annuel de 100 millions de FCFA pour les projets des jeunes issus du festival. Masques échassiers, grand masque Guégonkpi et stand d'innovations agricoles du CNRA marquent l'édition.",
+    ],
+    keyFacts: ["18 – 22 décembre 2024", "Invités : Dan de Guinée et du Liberia, Igbô du Nigeria", "Fonds jeunesse : 100 millions FCFA par an"],
+    photoIds: ["2024-lancement", "2024-allocution", "2024-dons"],
+    articleIds: ["press-2024-ivoir24", "press-2024-man-info", "press-2024-lepays225"],
+  },
+  {
+    editionYear: 2025,
+    title: "Les alliances interethniques à l'honneur",
+    summary: [
+      "La huitième édition est lancée officiellement à Abidjan le 28 juin 2025, sur le thème « Culture et alliances interethniques », puis à Gbatongouin pour son lancement départemental.",
+      "Forum économique, concours culinaire, compétition de beauté Sunga et exposition artisanale composent le programme. Les peuples du Gontougo en sont les invités d'honneur à Man.",
+    ],
+    keyFacts: ["Lancement : 28 juin 2025 à Abidjan", "Lancement départemental à Gbatongouin", "Invités d'honneur : peuples du Gontougo"],
+    photoIds: ["2025-lancement", "2025-allocution"],
+    articleIds: ["press-2025-lejourpile", "press-2025-lavenir", "press-2025-aip"],
+  },
+  {
+    editionYear: 2026,
+    title: "Culture et communication à l'ère numérique",
+    summary: [
+      "Lancée le 25 juillet 2026 à Cocody, la neuvième édition se tient du 9 au 12 décembre 2026 à Man. Elle réfléchit à l'usage des médias traditionnels et des outils numériques pour faire connaître la culture Dan, notamment auprès des jeunes.",
+      "Le festival s'ouvre le 9 décembre par un colloque au Centre Béthanie, avant quatre jours de danses, d'expositions artisanales, de concours culturels et d'espaces gastronomiques.",
+    ],
+    keyFacts: ["9 – 12 décembre 2026", "Lancement : 25 juillet 2026 à Cocody", "Colloque d'ouverture au Centre Béthanie"],
+    photoIds: ["2026-colloque", "2026-masques-danse", "2026-passage-masque"],
+    articleIds: ["press-2026-fratmat", "press-2026-aip"],
   },
 ];
 

@@ -2,7 +2,7 @@ import { Icon } from "@iconify/react";
 import { AppLink } from "@/components/common/AppLink";
 import { Container } from "@/components/common/Container";
 import { EditionThemeScope } from "@/components/common/EditionThemeScope";
-import { MotifPattern } from "@/components/common/Motif";
+import { FlagStripe, MotifPattern } from "@/components/common/Motif";
 import { Reveal } from "@/components/common/Reveal";
 import { StatusBadge } from "@/components/common/StatusBadge";
 import { Badge } from "@/components/ui/badge";
@@ -36,6 +36,7 @@ export function CurrentEdition({ edition, eyebrow = "Édition en cours", primary
                 {edition.year}
               </p>
               <div>
+                <FlagStripe className="mb-4" />
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="eyebrow">{eyebrow}</p>
                   <Badge variant="edition"><OrdinalText text={editionLabel(edition.number)} /></Badge>

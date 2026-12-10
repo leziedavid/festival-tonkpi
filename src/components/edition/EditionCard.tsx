@@ -2,6 +2,7 @@ import { Icon } from "@iconify/react";
 import { AppLink } from "@/components/common/AppLink";
 import { EditionThemeScope } from "@/components/common/EditionThemeScope";
 import { MediaImage } from "@/components/common/MediaImage";
+import { FlagStripe } from "@/components/common/Motif";
 import { StatusBadge } from "@/components/common/StatusBadge";
 import type { EditionSummary } from "@/types";
 import { editionLabel } from "@/lib/format";
@@ -26,6 +27,7 @@ export function EditionCard({ edition, basePath = "/editions" }: EditionCardProp
           fallback={{ motif: theme.motif, from: theme.primary, to: theme.surface, label: String(edition.year) }}
         />
         <div className="flex flex-1 flex-col p-6">
+          <FlagStripe className="mb-4 w-14" />
           <p className="eyebrow"><OrdinalText text={editionLabel(edition.number)} /></p>
           <h3 className="mt-2 font-display text-2xl">
             <AppLink href={`${basePath}/${edition.slug}`} className="after:absolute after:inset-0">

@@ -3,7 +3,7 @@ import { Breadcrumbs, type BreadcrumbItem } from "@/components/common/Breadcrumb
 import { Container } from "@/components/common/Container";
 import { EditionThemeScope } from "@/components/common/EditionThemeScope";
 import { MediaImage } from "@/components/common/MediaImage";
-import { MotifPattern } from "@/components/common/Motif";
+import { FlagStripe, MotifPattern } from "@/components/common/Motif";
 import { Mountains } from "@/components/common/Mountains";
 import { StatusBadge } from "@/components/common/StatusBadge";
 import { Badge } from "@/components/ui/badge";
@@ -43,6 +43,7 @@ export function EditionHero({ edition, breadcrumbs }: EditionHeroProps) {
 
         <Container className="relative pb-24 md:pb-32">
           {breadcrumbs && <Breadcrumbs items={breadcrumbs} className="mb-8" />}
+          <FlagStripe className="mb-5" />
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="edition"><OrdinalText text={editionLabel(edition.number)} /></Badge>
             <StatusBadge status={edition.themeStatus} label="Thème à documenter" />

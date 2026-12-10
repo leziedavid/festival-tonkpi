@@ -1,8 +1,8 @@
 import { AppLink, PageHeader, Section, SectionHeading } from "@/components/common";
-import { ArticleList, PressKit, PressList } from "@/components/presse";
+import { ArticleList, PressEditionReviews, PressKit } from "@/components/presse";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { getNews, getPageVisual, getPressArticles, getPressDocuments } from "@/services";
+import { getNews, getPageVisual, getPressDocuments, getPressEditionReviews } from "@/services";
 
 const PATH = "/presse";
 const TITLE = "Infos & Presse";
@@ -20,8 +20,7 @@ const SUBNAV = [
 
 /** /presse : actualités, revue de presse, espace médias et accréditation. */
 export default async function PressPage() {
-  const [news, pressArticles, documents] = await Promise.all([getNews(), getPressArticles(), getPressDocuments()]);
-  const review = [...pressArticles].sort((a, b) => (b.editionYear ?? 0) - (a.editionYear ?? 0));
+  const [news, reviews, documents] = await Promise.all([getNews(), getPressEditionReviews(), getPressDocuments()]);
 
   return (
     <>
@@ -48,15 +47,15 @@ export default async function PressPage() {
 
       <ArticleList articles={news} eyebrow="Actualités" title="Les dernières nouvelles" />
 
-      {review.length > 0 && (
-        <Section tone="sand" id="revue-de-presse" aria-labelledby="revue-de-presse-title" container="prose">
+      {reviews.length > 0 && (
+        <Section tone="sand" id="revue-de-presse" aria-labelledby="revue-de-presse-title">
           <SectionHeading
             id="revue-de-presse-title"
             eyebrow="Revue de presse"
             title="Ils parlent du festival"
-            description="Les articles consacrés au festival dans les médias, édition par édition."
+            description="Ce que les médias ont retenu de chaque édition, avec les articles d'origine."
           />
-          <PressList articles={review} />
+          <PressEditionReviews reviews={reviews} />
         </Section>
       )}
 

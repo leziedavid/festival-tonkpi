@@ -30,6 +30,27 @@ export interface PressArticle {
   status: VerificationStatus;
 }
 
+/** Ce que la presse retient d'une édition : résumé rédigé à partir des articles cités. */
+export interface PressEditionReview {
+  editionYear: number;
+  title: string;
+  /** Paragraphes rédigés par le site à partir des articles listés dans `articleIds`. */
+  summary: RichText;
+  /** Repères courts (dates, invités, chiffres), tous tirés des articles cités. */
+  keyFacts: string[];
+  /** Identifiants de photos (src/data/photos.ts), copiées dans presse/<année>/. */
+  photoIds: string[];
+  articleIds: EntityId[];
+}
+
+/** Revue d'une édition prête à afficher : photos et articles résolus. */
+export interface PressEditionReviewView extends PressEditionReview {
+  editionNumber: number;
+  editionTheme?: string;
+  photos: ImageAsset[];
+  articles: PressArticle[];
+}
+
 /** Document téléchargeable : dossier de presse, programme PDF... */
 export interface PressDocument {
   id: EntityId;

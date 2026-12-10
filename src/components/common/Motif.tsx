@@ -127,3 +127,14 @@ export function MotifDivider({ className }: { className?: string }) {
     </div>
   );
 }
+
+/** Liseré tricolore du drapeau ivoirien (orange, blanc, vert). */
+export function FlagStripe({ className }: { className?: string }) {
+  return (
+    <span aria-hidden className={cn("flex h-1.5 w-20 overflow-hidden rounded-full", className)}>
+      <span className="flex-1" style={{ backgroundColor: FLAG.orange }} />
+      <span className="flex-1" style={{ backgroundColor: FLAG.white }} />
+      <span className="flex-1" style={{ backgroundColor: FLAG.green }} />
+    </span>
+  );
+}

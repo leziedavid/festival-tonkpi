@@ -12,7 +12,7 @@ export { Emblem, Logo } from "./Logo";
 export { Eyebrow } from "./Eyebrow";
 export { FAQ, type FAQProps } from "./FAQ";
 export { MediaImage } from "./MediaImage";
-export { MotifBand, MotifDiamond, MotifDivider, MotifPattern } from "./Motif";
+export { FlagStripe, MotifBand, MotifDiamond, MotifDivider, MotifPattern } from "./Motif";
 export { MotionProvider } from "./MotionProvider";
 export { Mountains } from "./Mountains";
 export { PageHeader } from "./PageHeader";
