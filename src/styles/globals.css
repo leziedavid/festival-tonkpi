@@ -259,22 +259,32 @@
   .tone-forest {
     --background: var(--color-foret-700);
   }
+  /* Vert pur du drapeau (#009E60) : texte blanc, boutons blancs. */
   .tone-indigo {
-    --background: var(--color-indigo-700);
+    --background: var(--color-indigo-500);
+    --foreground: #ffffff;
+    --card: color-mix(in oklab, #ffffff 10%, transparent);
+    --card-foreground: #ffffff;
+    --muted-foreground: color-mix(in oklab, #ffffff 92%, transparent);
+    --gold: #ffffff;
+    --border: color-mix(in oklab, #ffffff 30%, transparent);
+    --primary: #ffffff;
+    --primary-foreground: var(--color-indigo-700);
   }
-  /* Orange vif du drapeau : texte vert profond (contraste ≈ 6), boutons verts. */
+  /* Orange pur du drapeau (#F77F00) : texte blanc, boutons blancs. */
   .tone-laterite {
     --background: var(--color-laterite-400);
-    --foreground: var(--color-kola-900);
-    --card-foreground: var(--color-kola-900);
-    --muted-foreground: var(--color-kola-800);
-    --secondary-foreground: var(--color-kola-900);
-    --accent-foreground: var(--color-kola-900);
-    --gold: var(--color-kola-900);
-    --border: color-mix(in oklab, var(--color-kola-900) 22%, transparent);
-    --input: color-mix(in oklab, var(--color-kola-900) 30%, transparent);
-    --primary: var(--color-kola-900);
-    --primary-foreground: var(--color-kola-50);
+    --foreground: #ffffff;
+    --card: color-mix(in oklab, #ffffff 12%, transparent);
+    --card-foreground: #ffffff;
+    --muted-foreground: #ffffff;
+    --secondary-foreground: #ffffff;
+    --accent-foreground: #ffffff;
+    --gold: #ffffff;
+    --border: color-mix(in oklab, #ffffff 40%, transparent);
+    --input: color-mix(in oklab, #ffffff 45%, transparent);
+    --primary: #ffffff;
+    --primary-foreground: var(--color-laterite-700);
   }
   .tone-edition {
     --background: var(--edition-surface);

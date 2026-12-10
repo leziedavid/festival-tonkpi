@@ -56,7 +56,7 @@ export function Section({
         <MotifPattern
           variant={motif}
           fade="radial"
-          color={isDark ? "#d4a23c" : "#072619"}
+          color={tone === "indigo" || tone === "laterite" ? "#ffffff" : isDark ? "#d4a23c" : "#072619"}
           className={cn("-z-10", isDark ? "opacity-[0.07]" : "opacity-[0.05]")}
         />
       )}
