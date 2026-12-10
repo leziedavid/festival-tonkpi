@@ -15,6 +15,8 @@ interface PageHeaderProps {
   breadcrumbs?: BreadcrumbItem[];
   image?: ImageAsset;
   motif?: MotifVariant;
+  /** Couleur des montagnes du bas : celle du fond de la section suivante (classe `text-*`). */
+  mountainsClassName?: string;
   /** Contenu supplémentaire sous le chapeau (boutons, méta). */
   children?: ReactNode;
   className?: string;
@@ -29,6 +31,7 @@ export function PageHeader({
   image,
   motif = "losanges",
   children,
+  mountainsClassName = "text-kola-50",
   className,
 }: PageHeaderProps) {
   return (
@@ -47,7 +50,7 @@ export function PageHeader({
         {description && <p className="mt-6 max-w-2xl text-lead text-muted-foreground">{description}</p>}
         {children && <div className="mt-8">{children}</div>}
       </Container>
-      <Mountains className="absolute inset-x-0 bottom-0 h-16 text-kola-50 md:h-24" />
+      <Mountains className={cn("absolute inset-x-0 bottom-0 h-16 md:h-24", mountainsClassName)} />
     </header>
   );
 }
