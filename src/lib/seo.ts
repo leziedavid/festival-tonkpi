@@ -15,6 +15,8 @@ interface PageMetadataInput {
   image?: string;
   keywords?: string[];
   noIndex?: boolean;
+  /** Page d'article : OpenGraph de type « article » avec sa date de publication. */
+  article?: { publishedTime: string };
 }
 
 /**
@@ -28,6 +30,7 @@ export function buildMetadata({
   image = siteConfig.ogImage,
   keywords = [],
   noIndex = false,
+  article,
 }: PageMetadataInput = {}): Metadata {
   const fullTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
   return {
@@ -36,7 +39,7 @@ export function buildMetadata({
     keywords: [...siteConfig.keywords, ...keywords],
     alternates: { canonical: path },
     openGraph: {
-      type: "website",
+      ...(article ? { type: "article" as const, publishedTime: article.publishedTime } : { type: "website" as const }),
       locale: siteConfig.locale,
       siteName: siteConfig.name,
       url: path,
@@ -140,5 +143,29 @@ export function websiteJsonLd(): JsonLdObject {
     url: siteConfig.url,
     inLanguage: siteConfig.language,
     description: siteConfig.description,
+  };
+}
+
+interface ArticleJsonLdInput {
+  title: string;
+  description: string;
+  path: string;
+  publishedAt: string;
+  image?: string;
+  author?: string;
+}
+
+/** Actualité publiée par le festival (schema.org NewsArticle). */
+export function articleJsonLd(article: ArticleJsonLdInput): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: article.title,
+    description: article.description,
+    datePublished: article.publishedAt,
+    mainEntityOfPage: absoluteUrl(article.path),
+    image: absoluteUrl(article.image ?? siteConfig.ogImage),
+    author: { "@type": "Organization", name: article.author ?? siteConfig.name },
+    publisher: { "@type": "Organization", name: siteConfig.name, logo: { "@type": "ImageObject", url: absoluteUrl("/logos/logo.png") } },
   };
 }

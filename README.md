@@ -114,7 +114,7 @@ Vitrine avec les vraies données (y compris les états vides) : **`/design-syste
 | `programme/` | `Programme` (onglets par jour ; cartes « à venir » tant qu'aucune session n'est publiée), `ProgrammeDay`, `ProgrammeFormats` |
 | `speaker/` | `GuestGrid`, `SpeakerCard` |
 | `gallery/` | `Gallery` (mosaïque + visionneuse clavier), `GallerySection`, `VideoGallery` (lecteur « façade ») |
-| `presse/` | `ArticleList`, `ArticleCard`, `PressList` |
+| `presse/` | `ArticleList`, `ArticleCard`, `ArticleBody`, `ArticleSkeleton`, `PressList`, `PressKit` |
 | `participation/` | `ParticipationOptions` (cartes ancrées), `ParticipationSteps` |
 | `business/` | `BusinessForum`, `ForumHistory` |
 | `exhibition/` | `ExhibitionGrid` (icône et années de présence par carte, `emptyAction`) + adaptateurs `fromExhibition`, `fromArtisan`, `fromVillage` |
@@ -146,6 +146,8 @@ L'ordre, les titres et l'affichage de chaque section se règlent dans **`src/dat
 | `/business-forum` | Forum économique : secteurs d'opportunité, territoire (`RegionIntro`), historique du forum année par année avec le prochain rendez-vous, appel aux partenaires |
 | `/expositions` | Expositions, villages thématiques (`#villages`), artisans (`#artisans`, état vide avec « Devenir exposant »), patrimoine Dan, appel aux exposants |
 | `/participer` | Profils de participation avec ancres (`#visiteur`, `#exposant`...), démarche en 3 étapes, FAQ pratique (+ JSON-LD), appel au contact |
+| `/presse` | Actualités, revue de presse (liens à retrouver signalés), espace médias (`PressKit`, documents à venir) et accréditation (`#accreditation`) |
+| `/presse/actualites/[slug]` | Actualité prérendue : en-tête, corps en colonne de lecture, lien vers l'édition liée, « À lire aussi », JSON-LD NewsArticle, OpenGraph `article`, présente dans le sitemap |
 | `404` | `src/app/not-found.tsx`, page d'erreur aux couleurs du festival |
 
 ## Performance

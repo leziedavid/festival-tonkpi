@@ -9,6 +9,16 @@ export async function getNews(limit?: number): Promise<Article[]> {
   return limit ? sorted.slice(0, limit) : sorted;
 }
 
+/** Slugs pour generateStaticParams. */
+export async function getArticleSlugs(): Promise<string[]> {
+  return news.map((article) => article.slug);
+}
+
+/** Autres actualités, pour « À lire aussi ». */
+export async function getRelatedNews(slug: string, limit = 3): Promise<Article[]> {
+  return (await getNews()).filter((article) => article.slug !== slug).slice(0, limit);
+}
+
 export async function getArticleBySlug(slug: string): Promise<Article | undefined> {
   return news.find((article) => article.slug === slug);
 }
