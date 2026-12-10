@@ -44,3 +44,9 @@ export interface ParticipationOption {
   description: string;
   cta?: { label: string; href: string };
 }
+
+/** Étape de la démarche de participation. */
+export interface ParticipationStep {
+  title: string;
+  description: string;
+}

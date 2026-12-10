@@ -1,4 +1,4 @@
-import type { FestivalInfo, ParticipationOption } from "@/types";
+import type { FestivalInfo, ParticipationOption, ParticipationStep } from "@/types";
 
 /**
  * Fiche d'identité du festival.
@@ -33,14 +33,14 @@ export const participationOptions: ParticipationOption[] = [
     title: "Visiteur",
     icon: "solar:ticket-linear",
     description: "Vivez les spectacles, les masques, les concerts et le village du festival.",
-    cta: { label: "Préparer ma venue", href: "/participer#visiteur" },
+    cta: { label: "Voir le programme", href: "/programme" },
   },
   {
     id: "exposant",
     title: "Artisan et exposant",
     icon: "solar:shop-2-linear",
     description: "Présentez vos créations au marché artisanal et dans les espaces d'exposition.",
-    cta: { label: "Devenir exposant", href: "/participer#exposant" },
+    cta: { label: "Proposer ma candidature", href: "/contact" },
   },
   {
     id: "partenaire",
@@ -70,4 +70,11 @@ export const participationOptions: ParticipationOption[] = [
     description: "Rejoignez les équipes qui font vivre le festival.",
     cta: { label: "Rejoindre l'équipe", href: "/contact" },
   },
+];
+
+/** Démarche de participation, affichée sur la page Participer. */
+export const participationSteps: ParticipationStep[] = [
+  { title: "Choisissez votre profil", description: "Visiteur, exposant, partenaire, investisseur, média ou bénévole." },
+  { title: "Écrivez au comité", description: "Présentez votre projet ou votre demande depuis la page Contact." },
+  { title: "Le comité vous répond", description: "L'équipe d'organisation revient vers vous avec les modalités de participation." },
 ];

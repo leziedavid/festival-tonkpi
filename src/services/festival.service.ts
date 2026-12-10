@@ -1,5 +1,5 @@
-import type { FaqItem, FestivalInfo, Initiator, ParticipationOption, Statistic, TimelineEntry } from "@/types";
-import { festival, participationOptions } from "@/data/festival";
+import type { FaqItem, FestivalInfo, Initiator, ParticipationOption, ParticipationStep, Statistic, TimelineEntry } from "@/types";
+import { festival, participationOptions, participationSteps } from "@/data/festival";
 import { initiator } from "@/data/initiator";
 import { faq } from "@/data/faq";
 import { festivalStatistics } from "@/data/statistics";
@@ -27,4 +27,8 @@ export async function getTimeline(): Promise<TimelineEntry[]> {
 
 export async function getParticipationOptions(): Promise<ParticipationOption[]> {
   return participationOptions;
+}
+
+export async function getParticipationSteps(): Promise<ParticipationStep[]> {
+  return participationSteps;
 }

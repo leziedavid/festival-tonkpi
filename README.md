@@ -115,6 +115,7 @@ Vitrine avec les vraies données (y compris les états vides) : **`/design-syste
 | `speaker/` | `GuestGrid`, `SpeakerCard` |
 | `gallery/` | `Gallery` (mosaïque + visionneuse clavier), `GallerySection`, `VideoGallery` (lecteur « façade ») |
 | `presse/` | `ArticleList`, `ArticleCard`, `PressList` |
+| `participation/` | `ParticipationOptions` (cartes ancrées), `ParticipationSteps` |
 | `business/` | `BusinessForum`, `ForumHistory` |
 | `exhibition/` | `ExhibitionGrid` (icône et années de présence par carte, `emptyAction`) + adaptateurs `fromExhibition`, `fromArtisan`, `fromVillage` |
 | `common/` | `Statistics`, `Countdown`, `FAQ` (+ JSON-LD), `Testimonials`, `SponsorGrid`, `Contact`, `CtaBanner`, `PageHeader`, `Breadcrumbs` (+ JSON-LD), `MediaImage`, `StatusBadge`, `EmptyState`, `AppLink`... |
@@ -144,6 +145,7 @@ L'ordre, les titres et l'affichage de chaque section se règlent dans **`src/dat
 | `/programme` | Programme de l'édition en cours (journées, onglets dès que les sessions sont publiées), grands rendez-vous issus du programme 2017 (`programmeFormats`, source citée), appel à participation |
 | `/business-forum` | Forum économique : secteurs d'opportunité, territoire (`RegionIntro`), historique du forum année par année avec le prochain rendez-vous, appel aux partenaires |
 | `/expositions` | Expositions, villages thématiques (`#villages`), artisans (`#artisans`, état vide avec « Devenir exposant »), patrimoine Dan, appel aux exposants |
+| `/participer` | Profils de participation avec ancres (`#visiteur`, `#exposant`...), démarche en 3 étapes, FAQ pratique (+ JSON-LD), appel au contact |
 | `404` | `src/app/not-found.tsx`, page d'erreur aux couleurs du festival |
 
 ## Performance
