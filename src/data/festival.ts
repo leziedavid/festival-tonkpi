@@ -1,5 +1,5 @@
 import type { FestivalInfo, ParticipationOption, ParticipationStep } from "@/types";
-import { photo } from "./photos";
+import { photoAt } from "./photos.ts";
 
 /**
  * Fiche d'identité du festival.
@@ -23,9 +23,14 @@ export const festival: FestivalInfo = {
     { title: "Rayonner", description: "Positionner le Tonkpi comme une destination culturelle majeure.", icon: "solar:star-shine-linear" },
   ],
   currentEditionYear: 2026,
-  heroImage: photo("2019-defile-masques"),
-  heroImages: [photo("2019-defile-masques"), photo("2026-passage-masque"), photo("2017-danse-femmes"), photo("2019-scene-festival")],
-  introImages: [photo("2017-masque-echasses"), photo("2019-accueil-danse", "40% 50%")],
+  heroImage: photoAt("2019-defile-masques", "banners/accueil/01.jpg"),
+  heroImages: [
+    photoAt("2019-defile-masques", "banners/accueil/01.jpg"),
+    photoAt("2026-passage-masque", "banners/accueil/02.jpg"),
+    photoAt("2017-danse-femmes", "banners/accueil/03.jpg"),
+    photoAt("2019-scene-festival", "banners/accueil/04.jpg"),
+  ],
+  introImages: [photoAt("2017-masque-echasses", "banners/festival/diptyque-1.jpg"), photoAt("2019-accueil-danse", "banners/festival/diptyque-2.jpg", "40% 50%")],
   contacts: [],
   socials: [],
 };

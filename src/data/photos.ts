@@ -10,8 +10,8 @@ export interface EditionPhoto extends GalleryItem {
   year: number;
   /** Événement photographié (légende). */
   event: string;
-  /** Article où la photo a été publiée. */
-  sourceUrl: string;
+  /** Article où la photo a été publiée (absent pour les photos fournies par le comité). */
+  sourceUrl?: string;
 }
 
 export const photos: EditionPhoto[] = [
@@ -26,7 +26,7 @@ export const photos: EditionPhoto[] = [
   {
     id: "2017-danse-femmes",
     year: 2017,
-    image: { src: "/images/gallery/2017/2017-danse-femmes.jpg", alt: "Danseuses en pagne Dan rayé lors de la cérémonie d'ouverture", width: 720, height: 435, credit: "Abidjan.net" },
+    image: { src: "/images/gallery/2017/2017-danse-femmes.jpg", alt: "Danseuses en pagne Dan rayé lors de la cérémonie d'ouverture", width: 1271, height: 768, credit: "Abidjan.net" },
     caption: "Danseuses en pagne Dan rayé lors de la cérémonie d'ouverture",
     event: "Cérémonie d'ouverture à Man (2017)",
     sourceUrl: "https://news.abidjan.net/photos/479370-ceremonie-douverture-du-nihidayikpi-a-man",
@@ -34,7 +34,7 @@ export const photos: EditionPhoto[] = [
   {
     id: "2017-danseurs-percussions",
     year: 2017,
-    image: { src: "/images/gallery/2017/2017-danseurs-percussions.jpg", alt: "Danseurs et percussionnistes sous les tentes du festival", width: 720, height: 424, credit: "Abidjan.net" },
+    image: { src: "/images/gallery/2017/2017-danseurs-percussions.jpg", alt: "Danseurs et percussionnistes sous les tentes du festival", width: 1304, height: 768, credit: "Abidjan.net" },
     caption: "Danseurs et percussionnistes sous les tentes du festival",
     event: "Cérémonie d'ouverture à Man (2017)",
     sourceUrl: "https://news.abidjan.net/photos/479370-ceremonie-douverture-du-nihidayikpi-a-man",
@@ -50,7 +50,7 @@ export const photos: EditionPhoto[] = [
   {
     id: "2017-chefs-coutumiers",
     year: 2017,
-    image: { src: "/images/gallery/2017/2017-chefs-coutumiers.jpg", alt: "Chefs coutumiers en tenues traditionnelles", width: 720, height: 943, credit: "Abidjan.net" },
+    image: { src: "/images/gallery/2017/2017-chefs-coutumiers.jpg", alt: "Chefs coutumiers en tenues traditionnelles", width: 864, height: 1131, credit: "Abidjan.net" },
     caption: "Chefs coutumiers en tenues traditionnelles",
     event: "Cérémonie d'ouverture à Man (2017)",
     sourceUrl: "https://news.abidjan.net/photos/479370-ceremonie-douverture-du-nihidayikpi-a-man",
@@ -144,9 +144,81 @@ export const photos: EditionPhoto[] = [
     sourceUrl: "https://news.abidjan.net/photos/549265-lancement-a-abidjan-de-la-2e-edition-du-festival-des-arts-et-de-la-culture-dan",
   },
   {
+    id: "2018-benevole-0538",
+    year: 2018,
+    image: { src: "/images/gallery/2018/2018-benevole-0538.jpg", alt: "L'équipe des bénévoles en tee-shirt du festival, avec un notable en pagne Dan", width: 1040, height: 520, credit: "Bénévoles du festival" },
+    caption: "L'équipe des bénévoles en tee-shirt du festival, avec un notable en pagne Dan",
+    event: "Les bénévoles de la 2e édition (2018)",
+    tags: ["benevoles"],
+  },
+  {
+    id: "2018-benevole-0608",
+    year: 2018,
+    image: { src: "/images/gallery/2018/2018-benevole-0608.jpg", alt: "Bénévoles posant avec un masque Dan", width: 1024, height: 768, credit: "Bénévoles du festival" },
+    caption: "Bénévoles posant avec un masque Dan",
+    event: "Les bénévoles de la 2e édition (2018)",
+    tags: ["benevoles"],
+  },
+  {
+    id: "2018-benevole-0555",
+    year: 2018,
+    image: { src: "/images/gallery/2018/2018-benevole-0555.jpg", alt: "Un bénévole parmi les groupes en costumes traditionnels", width: 1600, height: 1200, credit: "Bénévoles du festival" },
+    caption: "Un bénévole parmi les groupes en costumes traditionnels",
+    event: "Les bénévoles de la 2e édition (2018)",
+    tags: ["benevoles"],
+  },
+  {
+    id: "2018-benevole-0558",
+    year: 2018,
+    image: { src: "/images/gallery/2018/2018-benevole-0558.jpg", alt: "Groupe de bénévoles et de visiteurs devant une cascade", width: 1080, height: 720, credit: "Bénévoles du festival" },
+    caption: "Groupe de bénévoles et de visiteurs devant une cascade",
+    event: "Les bénévoles de la 2e édition (2018)",
+    tags: ["benevoles"],
+  },
+  {
+    id: "2018-benevole-0549",
+    year: 2018,
+    image: { src: "/images/gallery/2018/2018-benevole-0549.jpg", alt: "Bénévoles en visite au pied d'une cascade", width: 1200, height: 1600, credit: "Bénévoles du festival" },
+    caption: "Bénévoles en visite au pied d'une cascade",
+    event: "Les bénévoles de la 2e édition (2018)",
+    tags: ["benevoles"],
+  },
+  {
+    id: "2018-benevole-0532",
+    year: 2018,
+    image: { src: "/images/gallery/2018/2018-benevole-0532.jpg", alt: "Bénévoles du festival réunis pour un selfie", width: 1200, height: 1600, credit: "Bénévoles du festival" },
+    caption: "Bénévoles du festival réunis pour un selfie",
+    event: "Les bénévoles de la 2e édition (2018)",
+    tags: ["benevoles"],
+  },
+  {
+    id: "2018-benevole-0610",
+    year: 2018,
+    image: { src: "/images/gallery/2018/2018-benevole-0610.jpg", alt: "Deux bénévoles badgés du festival", width: 809, height: 1080, credit: "Bénévoles du festival" },
+    caption: "Deux bénévoles badgés du festival",
+    event: "Les bénévoles de la 2e édition (2018)",
+    tags: ["benevoles"],
+  },
+  {
+    id: "2018-benevole-0613",
+    year: 2018,
+    image: { src: "/images/gallery/2018/2018-benevole-0613.jpg", alt: "Bénévoles dans les allées du festival", width: 1200, height: 1600, credit: "Bénévoles du festival" },
+    caption: "Bénévoles dans les allées du festival",
+    event: "Les bénévoles de la 2e édition (2018)",
+    tags: ["benevoles"],
+  },
+  {
+    id: "2018-benevole-0632",
+    year: 2018,
+    image: { src: "/images/gallery/2018/2018-benevole-0632.jpg", alt: "Bénévoles en randonnée pendant le festival", width: 1600, height: 1200, credit: "Bénévoles du festival" },
+    caption: "Bénévoles en randonnée pendant le festival",
+    event: "Les bénévoles de la 2e édition (2018)",
+    tags: ["benevoles"],
+  },
+  {
     id: "2019-defile-masques",
     year: 2019,
-    image: { src: "/images/gallery/2019/2019-defile-masques.jpg", alt: "Défilé de masques Dan en costumes de fibres et de plumes", width: 720, height: 480, credit: "Abidjan.net" },
+    image: { src: "/images/gallery/2019/2019-defile-masques.jpg", alt: "Défilé de masques Dan en costumes de fibres et de plumes", width: 1248, height: 832, credit: "Abidjan.net" },
     caption: "Défilé de masques Dan en costumes de fibres et de plumes",
     event: "3e édition du festival (2019)",
     sourceUrl: "https://news.abidjan.net/photos/633580-3eme-edition-du-festival-des-arts-et-de-la-culture-dan-denomme-tonkpi-nihidaley",
@@ -434,7 +506,7 @@ export const photos: EditionPhoto[] = [
   {
     id: "2026-mabri",
     year: 2026,
-    image: { src: "/images/gallery/2026/2026-mabri.jpg", alt: "Le ministre Abdallah Albert Toikeusse Mabri au lancement des préparatifs de l'édition 2026", width: 800, height: 475, credit: "Fraternité Matin" },
+    image: { src: "/images/gallery/2026/2026-mabri.jpg", alt: "Le ministre Abdallah Albert Toikeusse Mabri au lancement des préparatifs de l'édition 2026", width: 1293, height: 768, credit: "Fraternité Matin" },
     caption: "Le ministre Abdallah Albert Toikeusse Mabri au lancement des préparatifs de l'édition 2026",
     event: "Lancement de l'édition 2026",
     sourceUrl: "https://www.fratmat.info/article/2643499/culture/tonkpi-nihidaley-2026-la-9e-edition-placee-sous-le-signe-de-la-culture-et-de-la-communication",
@@ -458,6 +530,19 @@ export function photo(id: string, focalPoint?: string): ImageAsset {
   return focalPoint ? { ...entry.image, focalPoint } : entry.image;
 }
 
+/**
+ * Même photo, servie depuis sa copie rangée dans un dossier de rubrique
+ * (ex. « culture/masques/... »). Les copies sont créées par `node scripts/organize-images.mjs`.
+ */
+export function photoAt(id: string, path: string, focalPoint?: string): ImageAsset {
+  return { ...photo(id, focalPoint), src: `/images/${path}` };
+}
+
+/** Photos portant une étiquette (ex. « benevoles »), toutes éditions confondues. */
+export function photosTagged(tag: string): EditionPhoto[] {
+  return photos.filter((entry) => entry.tags?.includes(tag));
+}
+
 /** Photos d'une édition, dans l'ordre de sélection. */
 export function photosOf(year: number): EditionPhoto[] {
   return photos.filter((entry) => entry.year === year);
@@ -478,14 +563,12 @@ export type PageVisualKey =
 
 /** Photo d'arrière-plan de l'en-tête de chaque page (assombrie par PageHeader). */
 export const pageVisuals: Record<PageVisualKey, string> = {
+  // identifiant de la photo ; le fichier servi est banners/pages/<page>.jpg
   editions: "2019-scene-festival",
-  programme: "2019-concert-nuit",
-  "business-forum": "2021-forum",
+  programme: "2019-concert-nuit", "business-forum": "2021-forum",
   expositions: "2019-stands",
-  participer: "2019-foule",
+  participer: "2018-benevole-0538",
   presse: "2018-lancement-presse",
-  galerie: "2017-coiffes-plumes",
-  "culture-dan": "2026-passage-masque",
-  "le-festival": "2021-bienvenue",
+  galerie: "2017-coiffes-plumes","culture-dan": "2026-passage-masque","le-festival": "2021-bienvenue",
   contact: "2017-tenues-dan",
 };

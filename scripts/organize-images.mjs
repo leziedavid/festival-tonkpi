@@ -1,0 +1,112 @@
+/**
+ * Range les images du site par dossier (public/images), à partir des photos de référence
+ * de public/images/gallery/<année>. Relancer après avoir ajouté ou remplacé une photo :
+ *   node scripts/organize-images.mjs
+ * Les copies sont des doublons voulus : chaque dossier contient tout ce que sa rubrique affiche.
+ */
+import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, statSync } from "node:fs";
+import { dirname, join } from "node:path";
+import sharp from "sharp";
+
+const ROOT = join(import.meta.dirname, "..", "public", "images");
+const g = (id) => join(ROOT, "gallery", id.slice(0, 4), `${id}.jpg`);
+
+/** Destination (relative à public/images) → photo de référence (identifiant de gallery). */
+export const COPIES = {
+  // Bannières d'édition : editions/<année>/banniere.jpg
+  "editions/2017/banniere.jpg": "2017-danseurs-percussions",
+  "editions/2018/banniere.jpg": "2018-benevole-0538",
+  "editions/2019/banniere.jpg": "2019-defile-masques",
+  "editions/2021/banniere.jpg": "2021-musiciens",
+  "editions/2022/banniere.jpg": "2022-concours-beaute",
+  "editions/2023/banniere.jpg": "2023-officiels",
+  "editions/2024/banniere.jpg": "2024-lancement",
+  "editions/2025/banniere.jpg": "2025-lancement",
+  "editions/2026/banniere.jpg": "2026-passage-masque",
+  // Diaporama d'accueil et diptyque
+  "banners/accueil/01.jpg": "2019-defile-masques",
+  "banners/accueil/02.jpg": "2026-passage-masque",
+  "banners/accueil/03.jpg": "2017-danse-femmes",
+  "banners/accueil/04.jpg": "2019-scene-festival",
+  "banners/festival/diptyque-1.jpg": "2017-masque-echasses",
+  "banners/festival/diptyque-2.jpg": "2019-accueil-danse",
+  // En-têtes de page
+  "banners/pages/editions.jpg": "2019-scene-festival",
+  "banners/pages/programme.jpg": "2019-concert-nuit",
+  "banners/pages/business-forum.jpg": "2021-forum",
+  "banners/pages/expositions.jpg": "2019-stands",
+  "banners/pages/participer.jpg": "2018-benevole-0538",
+  "banners/pages/presse.jpg": "2018-lancement-presse",
+  "banners/pages/galerie.jpg": "2017-coiffes-plumes",
+  "banners/pages/culture-dan.jpg": "2026-passage-masque",
+  "banners/pages/le-festival.jpg": "2021-bienvenue",
+  "banners/pages/contact.jpg": "2017-tenues-dan",
+  // Initiateur
+  "initiator/portrait.jpg": "2026-mabri",
+  // Culture Dan : culture/<rubrique>/<photo>.jpg
+  "culture/traditions/2017-chefs-coutumiers.jpg": "2017-chefs-coutumiers",
+  "culture/traditions/2019-notables.jpg": "2019-notables",
+  "culture/masques/2019-defile-masques.jpg": "2019-defile-masques",
+  "culture/masques/2026-passage-masque.jpg": "2026-passage-masque",
+  "culture/masques/2017-masque-echasses.jpg": "2017-masque-echasses",
+  "culture/masques/2017-masque-ceremonie.jpg": "2017-masque-ceremonie",
+  "culture/masques/2026-masques-danse.jpg": "2026-masques-danse",
+  "culture/danse/2017-danse-femmes.jpg": "2017-danse-femmes",
+  "culture/danse/2026-danse-lancement.jpg": "2026-danse-lancement",
+  "culture/danse/2019-accueil-danse.jpg": "2019-accueil-danse",
+  "culture/danse/2017-danse-nocturne.jpg": "2017-danse-nocturne",
+  "culture/musique/2021-musiciens.jpg": "2021-musiciens",
+  "culture/musique/2017-danseurs-percussions.jpg": "2017-danseurs-percussions",
+  "culture/gastronomie/2017-offrandes.jpg": "2017-offrandes",
+  "culture/gastronomie/2021-cafe-montagnes.jpg": "2021-cafe-montagnes",
+  "culture/gastronomie/2021-degustation.jpg": "2021-degustation",
+  "culture/vetements/2017-tenues-dan.jpg": "2017-tenues-dan",
+  "culture/vetements/2019-ambiance.jpg": "2019-ambiance",
+  "culture/vetements/2017-coiffes-plumes.jpg": "2017-coiffes-plumes",
+  "culture/fetes/2019-scene-festival.jpg": "2019-scene-festival",
+  "culture/fetes/2019-concert-nuit.jpg": "2019-concert-nuit",
+  "culture/fetes/2019-miss.jpg": "2019-miss",
+};
+
+/** 1. Photos ajoutées en grand format : optimisées sur place (max 1600 px), original mis de côté. */
+async function optimizeLargeOriginals() {
+  for (const year of readdirSync(join(ROOT, "gallery"))) {
+    const dir = join(ROOT, "gallery", year);
+    if (!statSync(dir).isDirectory()) continue;
+    for (const file of readdirSync(dir).filter((f) => /\.jpe?g$/i.test(f))) {
+      const path = join(dir, file);
+      const { width = 0, height = 0 } = await sharp(path).metadata();
+      if (Math.max(width, height) <= 1600 && statSync(path).size < 600_000) continue;
+      const keep = join(ROOT, "..", "..", "archives-photos", "originaux", year, file);
+      mkdirSync(dirname(keep), { recursive: true });
+      if (!existsSync(keep)) renameSync(path, keep);
+      await sharp(keep).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 80, progressive: true, mozjpeg: true }).toFile(path);
+      console.log("optimisée :", `gallery/${year}/${file}`);
+    }
+  }
+}
+
+/** 2. Bénévoles : benevoles/<année>/ reçoit toutes les photos « <année>-benevole-* ». */
+function collectVolunteers() {
+  for (const year of readdirSync(join(ROOT, "gallery"))) {
+    const dir = join(ROOT, "gallery", year);
+    if (!statSync(dir).isDirectory()) continue;
+    for (const file of readdirSync(dir).filter((f) => f.includes("-benevole-"))) {
+      const target = join(ROOT, "benevoles", year, file.replace(`${year}-`, ""));
+      mkdirSync(dirname(target), { recursive: true });
+      copyFileSync(join(dir, file), target);
+    }
+  }
+}
+
+await optimizeLargeOriginals();
+collectVolunteers();
+for (const [target, id] of Object.entries(COPIES)) {
+  const dest = join(ROOT, target);
+  mkdirSync(dirname(dest), { recursive: true });
+  copyFileSync(g(id), dest);
+}
+// 3. Image de partage (OpenGraph / Twitter) : 1200 × 630.
+mkdirSync(join(ROOT, "og"), { recursive: true });
+await sharp(g("2019-defile-masques")).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 82, mozjpeg: true }).toFile(join(ROOT, "og", "default.jpg"));
+console.log(`${Object.keys(COPIES).length} copies rangées, bénévoles et image de partage à jour.`);

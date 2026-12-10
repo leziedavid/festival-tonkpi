@@ -1,9 +1,10 @@
 import { Icon } from "@iconify/react";
 import { AppLink, CtaBanner, FAQ, PageHeader } from "@/components/common";
+import { GallerySection } from "@/components/gallery";
 import { ParticipationOptions, ParticipationSteps } from "@/components/participation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { getCurrentEdition, getFaq, getPageVisual, getParticipationOptions, getParticipationSteps } from "@/services";
+import { getCurrentEdition, getFaq, getPageVisual, getParticipationOptions, getParticipationSteps, getVolunteerPhotos } from "@/services";
 
 const PATH = "/participer";
 const TITLE = "Participer";
@@ -14,11 +15,12 @@ export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, 
 
 /** /participer : profils de participation, démarche et questions pratiques. */
 export default async function ParticipatePage() {
-  const [options, steps, faq, edition] = await Promise.all([
+  const [options, steps, faq, edition, volunteers] = await Promise.all([
     getParticipationOptions(),
     getParticipationSteps(),
     getFaq(),
     getCurrentEdition(),
+    getVolunteerPhotos(),
   ]);
   const practicalFaq = faq.filter((item) => item.category !== "festival");
 
@@ -51,6 +53,16 @@ export default async function ParticipatePage() {
 
       <ParticipationOptions options={options} />
       <ParticipationSteps steps={steps} />
+      <GallerySection
+        id="nos-benevoles"
+        items={volunteers}
+        eyebrow="Ils l'ont fait"
+        title="Nos bénévoles"
+        description="Les bénévoles de la 2e édition (2018), au cœur du festival."
+        action={<AppLink href="/contact?objet=benevole" className="font-semibold text-primary hover:underline">Devenir bénévole</AppLink>}
+        emptyMessage={false}
+        tone="white"
+      />
       <FAQ items={practicalFaq} title="Questions pratiques" eyebrow="FAQ" tone="sand" structuredData />
 
       <CtaBanner

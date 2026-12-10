@@ -199,3 +199,11 @@ Chaque édition aura sa propre identité visuelle (couleurs, bannière, slogan).
 ## Formulaire de contact
 
 Sans backend, le formulaire prépare un e-mail dans la messagerie du visiteur. Il reste désactivé tant qu'aucune adresse n'est configurée : renseigner `NEXT_PUBLIC_CONTACT_EMAIL` (voir `.env.example`) ou ajouter un canal `email` dans `festival.contacts` (`src/data/festival.ts`).
+
+## Images
+
+Rangées par dossier dans `public/images` (voir `public/images/LISEZMOI.md`). Photos de référence :
+`public/images/gallery/<année>/`, décrites dans `src/data/photos.ts` ; copies par rubrique créées par
+`node scripts/organize-images.mjs` (bannières d'édition, diaporama d'accueil, en-têtes de page, culture,
+initiateur, bénévoles, image de partage). Dans les données, `photoAt(id, dossier)` sert la copie rangée
+avec la description et le crédit de la photo de référence.
