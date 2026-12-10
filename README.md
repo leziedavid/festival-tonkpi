@@ -109,7 +109,7 @@ Vitrine avec les vraies données (y compris les états vides) : **`/design-syste
 | `layout/` | `SiteHeader` (transparent → verre au défilement, menu plein écran accessible), `SiteFooter`, `NavLinks` |
 | `home/` | `Hero` (image ou vidéo, compte à rebours, CTA), `FestivalIntro`, `RegionIntro`, `CultureHighlights`, `TouristSites` |
 | `initiator/` | `InitiatorSection` (variante `detailed` pour « Le Festival ») |
-| `edition/` | `EditionHero` (identité de l'édition), `EditionCard`, `EditionPager` |
+| `edition/` | `EditionHero` (identité de l'édition) + `EditionHeroSkeleton`, `EditionCard`, `EditionGrid`, `EditionPager`, `EditionOverview`, `EditionSpeech`, `EditionAwards`, `EditionReview` (bilan + sources) |
 | `timeline/` | `Timeline` (alternée sur desktop) |
 | `programme/` | `Programme` (onglets par jour), `ProgrammeDay` |
 | `speaker/` | `GuestGrid`, `SpeakerCard` |
@@ -132,6 +132,15 @@ Conventions des sections :
 L'ordre, les titres et l'affichage de chaque section se règlent dans **`src/data/home.ts`** (`sections`) :
 `enabled` active ou masque une section, `whenEmpty` choisit entre « à venir » (`placeholder`) et masquage (`hide`),
 `limit` borne le nombre d'éléments. `src/app/page.tsx` associe chaque clé à son composant, sans aucune donnée en dur.
+
+## Pages
+
+| Route | Contenu |
+| --- | --- |
+| `/` | Accueil pilotée par `src/data/home.ts` |
+| `/editions` | En-tête, chiffres, chronologie officielle, grille des éditions, appel aux archives |
+| `/editions/[slug]` | Fiche d'édition aux couleurs de son identité, prérendue pour chaque année. Chaque section (discours, chiffres, programme, invités, artistes, forum, expositions, palmarès, partenaires, galerie, vidéos, presse, témoignages, bilan) disparaît tant que ses données manquent ; les sources sont toujours citées. Le paramètre d'URL est lu sous `<Suspense>` (navigation instantanée). |
+| `404` | `src/app/not-found.tsx`, page d'erreur aux couleurs du festival |
 
 ## Performance
 

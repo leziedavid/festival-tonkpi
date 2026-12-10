@@ -9,6 +9,7 @@ import { pressArticles } from "@/data/press";
 import { galleryAlbums, videos } from "@/data/gallery";
 import { testimonials } from "@/data/testimonials";
 import { businessForums } from "@/data/business";
+import { getProgramme } from "./programme.service";
 import { pickByIds } from "./utils";
 
 function toSummary(edition: Edition): EditionSummary {
@@ -51,6 +52,8 @@ export async function getEditionDetails(slug: string): Promise<EditionDetails | 
 
   return {
     ...edition,
+    // Le programme de l'édition en cours vit dans data/programme.ts.
+    programme: edition.programme.length > 0 ? edition.programme : await getProgramme(edition.year),
     guests: pickByIds(speakers, edition.guestIds),
     artists: pickByIds(speakers, edition.artistIds),
     artisans: pickByIds(artisans, edition.artisanIds),

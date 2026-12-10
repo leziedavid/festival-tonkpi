@@ -15,11 +15,12 @@ export function OrdinalText({ text }: { text: string }) {
     parts.push(
       <Fragment key={index}>
         {match[1]}
-        <sup className="ml-px text-[0.62em] leading-none">{match[2]}</sup>
+        <sup className="text-[0.62em] leading-none">{match[2]}</sup>
       </Fragment>,
     );
     last = index + match[0].length;
   }
   parts.push(text.slice(last));
-  return <>{parts}</>;
+  // Un seul élément : évite que le `gap` d'un parent flex sépare le nombre de son suffixe.
+  return <span>{parts}</span>;
 }

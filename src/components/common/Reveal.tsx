@@ -11,7 +11,7 @@ interface RevealProps {
   preset?: MotionPreset;
   /** Délai en secondes. */
   delay?: number;
-  as?: "div" | "li" | "article" | "span";
+  as?: "div" | "li" | "article" | "span" | "figure";
 }
 
 /** Fait apparaître son contenu lorsqu'il entre dans l'écran (une seule fois). */
