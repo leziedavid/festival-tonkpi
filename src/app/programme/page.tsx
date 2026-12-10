@@ -70,13 +70,13 @@ export default async function ProgrammePage() {
       <ProgrammeFormats
         formats={formats}
         source={source}
-        description="Un aperçu de la diversité du festival, à travers les activités inscrites au programme de sa première édition."
+        description="Les activités inscrites au programme de la première édition, en 2017."
       />
 
       <CtaBanner
         eyebrow="Participer"
         title="Exposer, se produire, intervenir"
-        description="Artistes, artisans, conférenciers, partenaires : proposez votre participation au programme."
+        description="Vous êtes artiste, artisan ou conférencier ? Proposez votre participation au programme."
         primary={{ label: "Participer au festival", href: "/participer" }}
         secondary={{ label: "Revivre les éditions", href: "/editions" }}
       />

@@ -161,24 +161,25 @@
 /* ---------- Mode sombre (classe .dark sur <html>, posée avant l'affichage) ---------- */
 .dark {
   color-scheme: dark;
-  --background: var(--color-kola-950);
-  --foreground: var(--color-kola-50);
-  --card: var(--color-kola-900);
-  --card-foreground: var(--color-kola-50);
-  --popover: var(--color-kola-900);
+  /* Mêmes gris neutres qu'in-seach : fond #232323, cartes #2A2A2A, zones atténuées #2F2F2F. */
+  --background: #232323;
+  --foreground: #f2f2f2;
+  --card: #2a2a2a;
+  --card-foreground: #f2f2f2;
+  --popover: #2a2a2a;
   --popover-foreground: var(--color-kola-50);
   --primary: var(--color-ocre-400);
   --primary-foreground: var(--color-kola-900);
-  --secondary: var(--color-kola-800);
-  --secondary-foreground: var(--color-kola-50);
-  --muted: var(--color-kola-800);
-  --muted-foreground: var(--color-kola-300);
+  --secondary: #2f2f2f;
+  --secondary-foreground: #f2f2f2;
+  --muted: #2f2f2f;
+  --muted-foreground: #a3a3a3;
   --accent: color-mix(in oklab, var(--color-ocre-400) 18%, transparent);
   --accent-foreground: var(--color-kola-50);
   --gold: var(--color-ocre-400);
-  --border: color-mix(in oklab, var(--color-kola-50) 14%, transparent);
-  --input: color-mix(in oklab, var(--color-kola-50) 22%, transparent);
-  --page: var(--color-kola-950);
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.15);
+  --page: #232323;
 }
 
 @theme inline {
@@ -291,18 +292,21 @@
   }
 
   /* Mode sombre : les tons clairs passent en nuances de kola profond. */
-  .dark .tone-light {
-    --background: var(--color-kola-950);
+  /* Mode sombre : les tons clairs reprennent les gris d'in-seach ; les tons de couleur (vert, orange) restent. */
+  .dark .tone-light,
+  .dark .tone-white {
+    --background: #232323;
+    --card: #2a2a2a;
+    --muted-foreground: #a3a3a3;
   }
   .dark .tone-sand {
-    --background: color-mix(in oklab, var(--color-kola-900) 70%, var(--color-kola-950));
-    --muted: var(--color-kola-800);
-  }
-  .dark .tone-white {
-    --background: var(--color-kola-900);
+    --background: #2a2a2a;
+    --card: #2f2f2f;
+    --muted: #333333;
+    --muted-foreground: #a3a3a3;
   }
   .dark .tone-dark {
-    --background: color-mix(in oklab, var(--color-kola-800) 55%, var(--color-kola-950));
+    --background: #1a1a1a;
   }
 }
 
@@ -356,7 +360,7 @@
 
 /* Petit libellé au-dessus des titres */
 @utility eyebrow {
-  @apply font-sans text-xs font-semibold tracking-[0.28em] uppercase;
+  @apply font-sans text-[0.8125rem] font-semibold tracking-[0.08em] uppercase;
   color: var(--gold);
 }
 

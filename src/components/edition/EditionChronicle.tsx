@@ -91,7 +91,7 @@ export function EditionChronicle({
         id="recit-title"
         eyebrow={`Édition ${year}`}
         title="Revivre l'édition"
-        description="De la présentation au bilan, l'histoire de cette édition rubrique par rubrique."
+        description="Le thème, les invités, le programme jour après jour et ce qu'il en reste."
       />
 
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">

@@ -40,7 +40,7 @@ export default async function ExhibitionsPage() {
         image={await getPageVisual("expositions")}
         eyebrow="Arts et espaces"
         title="Expositions, villages et savoir-faire"
-        description="Photographie, sculpture, peinture, artisanat et saveurs du terroir : le festival ouvre ses espaces aux créateurs du Tonkpi et fait découvrir la richesse des arts Dan."
+        description="Photographes, sculpteurs, peintres, artisans et cuisinières du Tonkpi exposent chaque année sous les chapiteaux du festival."
         breadcrumbs={[{ name: TITLE, path: PATH }]}
         motif="losanges"
       >
@@ -60,7 +60,7 @@ export default async function ExhibitionsPage() {
         items={exhibitions.map(fromExhibition)}
         eyebrow="Expositions"
         title="Les arts visuels à l'honneur"
-        description="Des œuvres qui racontent le Tonkpi, ses paysages, ses habitants et ses traditions."
+        description="Photographie, sculpture et peinture."
         emptyMessage="Les expositions de la prochaine édition seront annoncées prochainement."
       />
 
@@ -69,7 +69,7 @@ export default async function ExhibitionsPage() {
         items={villages.map(fromVillage)}
         eyebrow="Villages thématiques"
         title="Les espaces du festival"
-        description="Scènes, artisanat, gastronomie : des lieux de rencontre ouverts à tous."
+        description="Le village du festival, le marché artisanal et le village gastronomique."
         tone="sand"
         emptyMessage="Les espaces de la prochaine édition seront présentés prochainement."
       />
@@ -79,7 +79,7 @@ export default async function ExhibitionsPage() {
         items={stands}
         eyebrow="En images"
         title="Stands et produits du terroir"
-        description="Visites des stands, produits du terroir et savoir-faire présentés au fil des éditions."
+        description="Ce qu'on trouvait sur les stands, d'une édition à l'autre."
         emptyMessage={false}
       />
 
@@ -88,7 +88,7 @@ export default async function ExhibitionsPage() {
         items={artisans.map(fromArtisan)}
         eyebrow="Artisans"
         title="Les mains du pays Dan"
-        description="Sculpteurs, tisserands, potiers, forgerons : les artisans exposants du festival."
+        description="Les artisans qui exposent au festival."
         tone="white"
         emptyMessage="Les artisans exposants seront présentés prochainement."
         emptyAction={becomeExhibitor}
@@ -98,7 +98,7 @@ export default async function ExhibitionsPage() {
         topics={topics}
         eyebrow="Patrimoine"
         title="Aux sources de l'art Dan"
-        description="Masques, traditions et villages : comprendre l'héritage que célèbrent les expositions."
+        description="Ce qu'il faut savoir sur les masques et les villages avant de visiter les expositions."
         link={{ label: "Toute la culture Dan", href: "/culture-dan" }}
       />
 

@@ -30,7 +30,7 @@ export default async function BusinessForumPage() {
         image={await getPageVisual("business-forum")}
         eyebrow={TITLE}
         title="La culture, moteur de l'investissement"
-        description="Depuis la première édition, le festival associe la célébration du patrimoine Dan à un forum économique : un lieu de rencontre entre institutions, entreprises et porteurs de projets pour faire du Tonkpi une destination d'avenir."
+        description="Depuis 2017, chaque édition a son forum économique. Institutions, entreprises et porteurs de projets y discutent de ce que le Tonkpi peut devenir."
         breadcrumbs={[{ name: TITLE, path: PATH }]}
         motif="tissage"
         mountainsClassName="text-indigo-700"
@@ -53,7 +53,7 @@ export default async function BusinessForumPage() {
         forum={latest}
         sectors={sectors}
         eyebrow={latest ? `Forum ${latest.editionYear}` : TITLE}
-        description="Des secteurs porteurs, à la croisée de la culture, du tourisme et de l'économie locale."
+        description="Les secteurs sur lesquels la région mise."
       />
 
       <RegionIntro region={region} eyebrow="Le territoire" title="Un territoire d'opportunités" link={{ label: "Découvrir la culture Dan", href: "/culture-dan" }} />
@@ -63,7 +63,7 @@ export default async function BusinessForumPage() {
       <CtaBanner
         eyebrow="Investisseurs et partenaires"
         title="Rejoignez le prochain Business Forum"
-        description="Entreprises, institutions, porteurs de projets : faites connaître votre intérêt au comité d'organisation."
+        description="Une entreprise, une institution ou un projet à présenter ? Écrivez au comité d'organisation."
         primary={{ label: "Contacter le comité", href: "/contact?objet=partenariat" }}
         secondary={{ label: "Toutes les façons de participer", href: "/participer" }}
       />

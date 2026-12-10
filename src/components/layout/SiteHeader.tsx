@@ -47,7 +47,7 @@ export function SiteHeader({ items, cta, menuNote }: SiteHeaderProps) {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,padding] duration-500 ease-premium",
-        scrolled ? "bg-kola-950/85 py-2.5 shadow-lift backdrop-blur-xl" : "bg-transparent py-4 md:py-6",
+        scrolled ? "bg-kola-950/85 py-2.5 shadow-lift backdrop-blur-xl dark:bg-[#1a1a1a]/90" : "bg-transparent py-4 md:py-6",
       )}
     >
       <div className="mx-auto flex max-w-wide items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">

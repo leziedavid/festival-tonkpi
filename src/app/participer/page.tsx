@@ -30,7 +30,7 @@ export default async function ParticipatePage() {
         image={await getPageVisual("participer")}
         eyebrow={`Édition ${edition.year}`}
         title="Faites vivre le festival avec nous"
-        description="Que vous veniez découvrir les masques et les danses, présenter vos créations, soutenir l'événement ou le raconter, il y a une place pour vous au Festival Tonkpi Nihidaley."
+        description="Visiteur, exposant, partenaire, journaliste ou bénévole : voici comment prendre part au festival."
         breadcrumbs={[{ name: TITLE, path: PATH }]}
         motif="points"
       >

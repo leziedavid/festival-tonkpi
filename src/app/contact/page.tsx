@@ -25,7 +25,7 @@ export default async function ContactPage() {
         image={await getPageVisual("contact")}
         eyebrow="Comité d'organisation"
         title="Contactez-nous"
-        description="Une question, un projet de partenariat, une demande d'accréditation ou des archives à partager : écrivez au comité du Festival Tonkpi Nihidaley."
+        description="Pour une question, un partenariat, une accréditation ou des archives, écrivez au comité d'organisation."
         breadcrumbs={[{ name: TITLE, path: PATH }]}
         motif="points"
       />

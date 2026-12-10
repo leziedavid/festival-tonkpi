@@ -141,7 +141,7 @@ export default async function ComponentsShowcasePage() {
       <CtaBanner
         eyebrow="Rejoignez-nous"
         title="Vivez la culture Dan au cœur des montagnes de Man"
-        description="Visiteur, artisan, partenaire ou investisseur : le Tonkpi vous attend."
+        description="Rendez-vous à Man, du 9 au 12 décembre 2026."
         primary={{ label: "Participer", href: "/participer" }}
         secondary={{ label: "Nous contacter", href: "/contact" }}
       />

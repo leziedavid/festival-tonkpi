@@ -67,7 +67,7 @@ export function Hero({ title, highlight, subtitle, eyebrow, image, images, video
           {parts.length === 2 ? (
             <>
               {parts[0]}
-              <span className="text-gradient-gold italic">{highlight}</span>
+              <span className="text-laterite-300 italic">{highlight}</span>
               {parts[1]}
             </>
           ) : (

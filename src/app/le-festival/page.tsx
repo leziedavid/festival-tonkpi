@@ -48,7 +48,7 @@ export default async function FestivalPage() {
 
       <EditionThemes
         editions={[...editions].reverse()}
-        description="Chaque édition explore un thème qui relie le patrimoine Dan aux enjeux de son temps."
+        description="Un thème par édition depuis 2017."
       />
 
       <Statistics items={statistics} title="Le festival en chiffres" eyebrow="Repères" />
@@ -58,7 +58,7 @@ export default async function FestivalPage() {
       <CtaBanner
         eyebrow="Rejoignez-nous"
         title="Prenez part à la prochaine édition"
-        description="Visiteur, artisan, partenaire ou investisseur : le Tonkpi vous attend."
+        description="Rendez-vous à Man, du 9 au 12 décembre 2026."
         primary={{ label: "Participer", href: "/participer" }}
         secondary={{ label: "Les éditions", href: "/editions" }}
       />

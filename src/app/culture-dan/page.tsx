@@ -27,7 +27,7 @@ export default async function CultureDanPage() {
         image={await getPageVisual("culture-dan")}
         eyebrow="Patrimoine"
         title="La culture Dan"
-        description="Au cœur des montagnes de l'Ouest ivoirien, le peuple Dan perpétue un patrimoine d'une richesse exceptionnelle : masques, danses, musiques, savoir-faire et traditions orales."
+        description="Dans les montagnes de l'Ouest ivoirien, les Dan font vivre leurs masques, leurs danses, leur musique et une longue tradition orale."
         breadcrumbs={[{ name: TITLE, path: PATH }]}
         motif="losanges"
         mountainsClassName="text-foret-700"
@@ -85,7 +85,7 @@ export default async function CultureDanPage() {
       <CtaBanner
         eyebrow="Au festival"
         title="Vivez la culture Dan au Festival Tonkpi Nihidaley"
-        description="Masques, danses, concerts, expositions et randonnées : le festival est la meilleure porte d'entrée vers le pays Dan."
+        description="Venir au festival, c'est aussi l'occasion de monter à la Dent de Man, de voir la cascade et de passer par les villages."
         primary={{ label: "Voir le programme", href: "/programme" }}
         secondary={{ label: "Participer", href: "/participer" }}
       />

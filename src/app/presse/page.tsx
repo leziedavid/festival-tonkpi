@@ -55,7 +55,7 @@ export default async function PressPage() {
         image={await getPageVisual("presse")}
         eyebrow="Médias"
         title={TITLE}
-        description="Toute l'actualité du festival, ce qu'en disent les médias et les ressources pour les journalistes."
+        description="Les nouvelles du festival, la revue de presse et les informations pour les journalistes."
         breadcrumbs={[{ name: TITLE, path: PATH }]}
         motif="tissage"
       >

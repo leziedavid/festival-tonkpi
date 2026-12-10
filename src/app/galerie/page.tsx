@@ -35,7 +35,7 @@ export default async function GalleryPage() {
         image={await getPageVisual("galerie")}
         eyebrow="En images"
         title="La galerie du festival"
-        description="Masques, danses, concerts, expositions et paysages : revivez le Festival Tonkpi Nihidaley édition après édition."
+        description="Les photos de chaque édition, depuis 2017."
         breadcrumbs={[{ name: TITLE, path: PATH }]}
         motif="montagnes"
       />
@@ -71,7 +71,7 @@ export default async function GalleryPage() {
       <CtaBanner
         eyebrow="Archives"
         title="Partagez vos photos du festival"
-        description="Photographes, participants, médias : vos images enrichissent la mémoire officielle du festival. Les crédits sont toujours mentionnés."
+        description="Vous avez photographié le festival ? Envoyez-nous vos images : elles seront publiées avec votre nom."
         primary={{ label: "Envoyer des photos", href: "/contact?objet=archives" }}
         secondary={{ label: "Les éditions", href: "/editions" }}
       />

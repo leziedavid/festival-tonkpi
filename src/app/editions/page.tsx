@@ -44,7 +44,7 @@ export default async function EditionsPage() {
       <CtaBanner
         eyebrow="Archives"
         title="Aidez-nous à écrire la mémoire du festival"
-        description="Photos, articles, programmes, vidéos : vos archives permettent de compléter les éditions encore à documenter."
+        description="Certaines éditions sont encore mal documentées. Si vous avez des photos, des articles ou un ancien programme, ils nous seront utiles."
         primary={{ label: "Transmettre des archives", href: "/contact?objet=archives" }}
         secondary={{ label: "Voir la galerie", href: "/galerie" }}
       />

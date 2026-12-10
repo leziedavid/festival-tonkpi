@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <PageHeader
       eyebrow="Erreur 404"
-      title="Cette page s'est perdue dans les montagnes"
+      title="Page introuvable"
       description="Le lien est peut-être incorrect ou la page a été déplacée. Reprenez le chemin depuis l'accueil ou explorez les éditions du festival."
     >
       <div className="flex flex-wrap gap-3">

@@ -211,7 +211,7 @@ async function EditionContent({
         <CtaBanner
           eyebrow={`Édition ${edition.year}`}
           title="Prenez part à la prochaine édition"
-          description="Exposants, partenaires, médias ou visiteurs : rejoignez le festival."
+          description="Exposer, soutenir, couvrir l'événement ou simplement venir : écrivez-nous."
           primary={{ label: "Participer", href: "/participer" }}
           secondary={{ label: "Voir le programme", href: "/programme" }}
         />
