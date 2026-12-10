@@ -13,6 +13,7 @@ npm install
 cp .env.example .env.local   # renseigner NEXT_PUBLIC_SITE_URL
 npm run dev                  # http://localhost:3000
 npm run build                # build de production (échoue sur toute erreur TypeScript)
+npm run check:data           # contrôle d'intégrité des données
 ```
 
 ## Architecture
@@ -36,8 +37,9 @@ src/
     culture/           Culture Dan
     initiator/         Présentation de l'initiateur
     seo/               JSON-LD, fil d'Ariane
-  config/              Configuration technique (URL, langue)
-  data/                Contenus typés : la seule source de données des composants
+  config/              Configuration technique (URL, langue), jetons documentés
+  data/                Contenus typés (éditions, culture, presse...) : source unique
+  services/            Accès asynchrone aux données : seul point d'entrée des pages
   hooks/               Hooks React réutilisables
   lib/                 Utilitaires (cn, SEO, polices, icônes)
   styles/              globals.css et design system
@@ -59,6 +61,22 @@ public/
 - **Sections activables** : chaque section accepte des props et peut être masquée (voir étape 4).
 - **Accessibilité** : lien d'évitement, contrastes AA, navigation clavier, `aria-*` sur les contrôles.
 - **SEO** : `buildMetadata()` pour chaque page, JSON-LD via `<JsonLd />`, sitemap et robots générés.
+
+## Données
+
+Flux : `src/data` → `src/services` (fonctions `async`) → pages `src/app` → composants (props).
+
+- **Types** (`src/types`) : `Edition`, `EditionDetails`, `ProgrammeDay`, `Speaker`, `Initiator`,
+  `Exhibition`, `Artisan`, `Village`, `BusinessForum`, `Article`, `PressArticle`, `GalleryAlbum`,
+  `Video`, `Partner`, `Sponsor`, `Statistic`, `TimelineEntry`, `CultureTopic`, `FaqItem`...
+- **Relations par identifiant** (`guestIds`, `sponsorIds`...) résolues par
+  `getEditionDetails(slug)`, exactement comme le ferait une API.
+- **Fiabilité** : chaque fiche porte un `status` : `verified` (sourcé), `draft` (rédigé pour le
+  site, à valider), `to-document` (absent des archives). Aucune donnée n'est inventée : chiffres
+  inconnus à `null`, thèmes non retrouvés absents, slogans marqués `sloganIsOfficial: false`.
+- **Contrôle** : `npm run check:data` (lancé avant chaque build) vérifie les contrastes des
+  identités d'édition, l'unicité des identifiants, la cohérence des statuts et les relations.
+- **Brancher une API** : remplacer le corps des fonctions de `src/services` (voir son README).
 
 ## Design system
 
@@ -102,7 +120,7 @@ Chaque édition aura sa propre identité visuelle (couleurs, bannière, slogan).
 
 1. ✅ Initialisation et architecture
 2. ✅ Design system (couleurs, typographie, composants de base)
-3. Fichiers `data` et interfaces TypeScript
+3. ✅ Fichiers `data` et interfaces TypeScript
 4. Composants réutilisables
 5. Page d'accueil
 6. Autres pages, une par une

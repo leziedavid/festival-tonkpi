@@ -1,0 +1,245 @@
+import type { CultureTopic, Region, TouristSite } from "@/types";
+
+/**
+ * Contenus de la page « Culture Dan ».
+ *
+ * Textes de synthèse rédigés pour le site (statut « draft ») : ils restent volontairement
+ * généraux et doivent être relus par le comité culturel et les autorités coutumières
+ * avant publication. Les images seront ajoutées à l'étape 7 (public/images/culture).
+ */
+
+export const region: Region = {
+  name: "Tonkpi",
+  capital: "Man",
+  country: "Côte d'Ivoire",
+  departments: ["Man", "Biankouma", "Danané", "Sipilou", "Zouan-Hounien"],
+  intro: [
+    "À l'ouest de la Côte d'Ivoire, aux confins de la Guinée et du Liberia, la région du Tonkpi est le pays des dix-huit montagnes. Son relief, ses forêts et ses cascades en font l'un des paysages les plus spectaculaires du pays.",
+    "Man, son chef-lieu, est surnommée la « ville aux dix-huit montagnes ». La région est le cœur du pays Dan, dont les traditions, les masques et l'artisanat sont connus bien au-delà des frontières ivoiriennes.",
+  ],
+  status: "draft",
+};
+
+export const cultureTopics: CultureTopic[] = [
+  {
+    key: "histoire",
+    title: "Histoire du peuple Dan",
+    icon: "solar:history-linear",
+    intro: "Un peuple mandé des montagnes de l'Ouest, entre Côte d'Ivoire, Liberia et Guinée.",
+    body: [
+      "Les Dan, également appelés Yacouba en Côte d'Ivoire, appartiennent au groupe des peuples mandé du Sud. Ils vivent principalement dans l'ouest montagneux de la Côte d'Ivoire, ainsi qu'au Liberia et en Guinée voisins.",
+      "Leur organisation sociale s'articule autour du village, du lignage et des autorités coutumières, garantes des règles communes et de la transmission des savoirs.",
+    ],
+    images: [],
+    sources: [],
+    status: "draft",
+  },
+  {
+    key: "traditions",
+    title: "Traditions et transmission",
+    icon: "solar:book-bookmark-linear",
+    intro: "Une culture orale vivante, transmise de génération en génération.",
+    body: [
+      "Contes, proverbes, chants et récits fondateurs portent la mémoire collective. Les cérémonies rythment la vie du village et marquent les grandes étapes de l'existence.",
+      "Le festival offre une scène à ces traditions et favorise leur transmission auprès des plus jeunes.",
+    ],
+    images: [],
+    sources: [],
+    status: "draft",
+  },
+  {
+    key: "masques",
+    title: "Les masques Dan",
+    icon: "solar:mask-happly-linear",
+    intro: "Des chefs-d'œuvre de la sculpture africaine, présents dans les grands musées du monde.",
+    body: [
+      "Chez les Dan, le masque n'est pas un simple objet : il incarne un esprit et remplit une fonction dans la société. Certains éduquent, d'autres divertissent, arbitrent ou accompagnent les cérémonies.",
+      "La finesse des masques Dan, leurs visages ovales aux traits épurés, a fait leur renommée internationale. Le festival les présente dans le respect des règles coutumières qui encadrent leurs sorties.",
+    ],
+    highlights: ["Masques de cérémonie", "Masques danseurs", "Échassiers", "Respect des règles coutumières"],
+    images: [],
+    sources: [],
+    status: "draft",
+  },
+  {
+    key: "danse",
+    title: "La danse",
+    icon: "solar:running-round-linear",
+    intro: "Échassiers, jongleurs et danses de masques : un art spectaculaire.",
+    body: [
+      "La région de Man est célèbre pour ses danses acrobatiques, notamment les danseurs sur échasses et les jongleurs, dont les performances impressionnent les visiteurs.",
+      "Les spectacles de danses traditionnelles occupent une place centrale dans la programmation du festival.",
+    ],
+    images: [],
+    sources: [],
+    status: "draft",
+  },
+  {
+    key: "musique",
+    title: "La musique",
+    icon: "solar:music-note-2-linear",
+    intro: "Tambours, chants et instruments traditionnels accompagnent chaque moment de la vie.",
+    body: [
+      "La musique accompagne les sorties de masques, les travaux collectifs, les fêtes et les cérémonies. Percussions et chants polyphoniques en sont les piliers.",
+      "Sur la scène du festival, les ensembles traditionnels côtoient les artistes contemporains, du concert au slam.",
+    ],
+    images: [],
+    sources: [],
+    status: "draft",
+  },
+  {
+    key: "villages",
+    title: "Les villages",
+    icon: "solar:home-smile-angle-linear",
+    intro: "Le village, cœur de la vie sociale et gardien des traditions.",
+    body: [
+      "Nichés au pied des montagnes ou en lisière de forêt, les villages du Tonkpi organisent la vie collective autour des chefferies et des familles.",
+      "Le festival invite les visiteurs à découvrir cet art de vivre à travers des visites et des rencontres.",
+    ],
+    images: [],
+    sources: [],
+    status: "draft",
+  },
+  {
+    key: "gastronomie",
+    title: "La gastronomie",
+    icon: "solar:chef-hat-linear",
+    intro: "Une cuisine de terroir, généreuse et parfumée.",
+    body: [
+      "Le riz occupe une place essentielle dans l'alimentation de la région, accompagné de sauces préparées avec les produits du terroir.",
+      "Le village gastronomique du festival permet de découvrir ces saveurs et le savoir-faire des cuisinières et cuisiniers locaux.",
+    ],
+    images: [],
+    sources: [],
+    status: "draft",
+  },
+  {
+    key: "vetements",
+    title: "Vêtements et parures",
+    icon: "solar:t-shirt-linear",
+    intro: "Étoffes, parures et costumes de cérémonie.",
+    body: [
+      "Tissages, étoffes teintes, raphia et parures composent les tenues de fête et de cérémonie. Les costumes des masques sont eux-mêmes de véritables créations.",
+      "Le festival met à l'honneur les artisans et créateurs qui perpétuent et réinventent ces savoir-faire.",
+    ],
+    images: [],
+    sources: [],
+    status: "draft",
+  },
+  {
+    key: "croyances",
+    title: "Croyances et spiritualité",
+    icon: "solar:moon-stars-linear",
+    intro: "Un monde où la forêt, les ancêtres et les esprits dialoguent avec les vivants.",
+    body: [
+      "La spiritualité Dan accorde une grande place à la forêt et aux esprits, que les masques rendent présents parmi les hommes.",
+      "Ces dimensions sont abordées avec respect, en lien avec les autorités coutumières.",
+    ],
+    images: [],
+    sources: [],
+    status: "draft",
+  },
+  {
+    key: "fetes",
+    title: "Fêtes et cérémonies",
+    icon: "solar:confetti-linear",
+    intro: "Des temps forts qui rassemblent toute la communauté.",
+    body: [
+      "Fêtes agricoles, funérailles, initiations et réjouissances collectives rythment l'année et donnent lieu aux sorties de masques, aux danses et aux chants.",
+      "Le Festival Tonkpi Nihidaley prolonge cet esprit de rassemblement à l'échelle de toute la région.",
+    ],
+    images: [],
+    sources: [],
+    status: "draft",
+  },
+  {
+    key: "montagnes",
+    title: "Les montagnes de Man",
+    icon: "solar:mountains-linear",
+    intro: "Le pays des dix-huit montagnes.",
+    body: [
+      "La Dent de Man, le mont Tonkpi et les nombreux sommets qui entourent la ville composent un paysage unique en Côte d'Ivoire, propice à la randonnée.",
+      "Au nord-ouest, le mont Nimba, aux confins de la Guinée, abrite une réserve naturelle inscrite au patrimoine mondial de l'UNESCO.",
+    ],
+    images: [],
+    sources: [],
+    status: "draft",
+  },
+  {
+    key: "foret",
+    title: "La forêt",
+    icon: "solar:leaf-linear",
+    intro: "Forêts sacrées et biodiversité exceptionnelle.",
+    body: [
+      "Les forêts du Tonkpi sont des réservoirs de biodiversité et des lieux chargés de sens. Certaines sont sacrées et protégées par la tradition.",
+      "Préserver ce patrimoine naturel fait partie des objectifs du festival depuis sa création.",
+    ],
+    images: [],
+    sources: [],
+    status: "draft",
+  },
+  {
+    key: "sites",
+    title: "Sites touristiques",
+    icon: "solar:map-point-favourite-linear",
+    intro: "Cascades, sommets, ponts de lianes et forêts sacrées.",
+    body: [
+      "Le Tonkpi offre une grande diversité de sites : sommets, cascades, ponts de lianes et villages traditionnels. Le festival propose des randonnées et des visites pour les découvrir.",
+    ],
+    images: [],
+    sources: [],
+    status: "draft",
+  },
+];
+
+/** Sites touristiques du Tonkpi (descriptions à valider, sans chiffres non sourcés). */
+export const touristSites: TouristSite[] = [
+  {
+    id: "dent-de-man",
+    name: "La Dent de Man",
+    locality: "Man",
+    kind: "montagne",
+    description: "Sommet emblématique à la silhouette de molaire, symbole de la ville et but de randonnée.",
+    status: "draft",
+  },
+  {
+    id: "mont-tonkpi",
+    name: "Le mont Tonkpi",
+    locality: "Man",
+    kind: "montagne",
+    description: "Le sommet qui a donné son nom à la région, offrant un panorama sur les montagnes environnantes.",
+    status: "draft",
+  },
+  {
+    id: "cascade-man",
+    name: "La cascade de Man",
+    locality: "Man",
+    kind: "cascade",
+    description: "Une chute d'eau en pleine forêt, accessible depuis la ville.",
+    status: "draft",
+  },
+  {
+    id: "ponts-de-lianes",
+    name: "Les ponts de lianes",
+    locality: "Région de Danané",
+    kind: "pont",
+    description: "Des ponts suspendus tressés en lianes, prouesses d'ingénierie traditionnelle entourées de légendes.",
+    status: "draft",
+  },
+  {
+    id: "mont-nimba",
+    name: "Le mont Nimba",
+    locality: "Sipilou, frontière guinéenne",
+    kind: "montagne",
+    description: "Réserve naturelle intégrale inscrite au patrimoine mondial de l'UNESCO, partagée avec la Guinée.",
+    status: "draft",
+  },
+  {
+    id: "foret-des-singes",
+    name: "La forêt des singes sacrés",
+    locality: "Man",
+    kind: "foret",
+    description: "Une forêt où les singes sont protégés par la tradition, au contact des habitants.",
+    status: "draft",
+  },
+];

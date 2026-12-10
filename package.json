@@ -6,11 +6,12 @@
     "icons": "node scripts/generate-icons.mjs",
     "predev": "npm run icons",
     "dev": "next dev",
-    "prebuild": "npm run icons",
+    "prebuild": "npm run icons && npm run check:data",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:data": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-data.ts"
   },
   "dependencies": {
     "@iconify/react": "^6.0.5",

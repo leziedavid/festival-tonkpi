@@ -1,0 +1,30 @@
+import type { FaqItem, FestivalInfo, Initiator, ParticipationOption, Statistic, TimelineEntry } from "@/types";
+import { festival, participationOptions } from "@/data/festival";
+import { initiator } from "@/data/initiator";
+import { faq } from "@/data/faq";
+import { festivalStatistics } from "@/data/statistics";
+import { timeline } from "@/data/timeline";
+
+export async function getFestival(): Promise<FestivalInfo> {
+  return festival;
+}
+
+export async function getInitiator(): Promise<Initiator> {
+  return initiator;
+}
+
+export async function getFaq(category?: FaqItem["category"]): Promise<FaqItem[]> {
+  return category ? faq.filter((item) => item.category === category) : faq;
+}
+
+export async function getFestivalStatistics(): Promise<Statistic[]> {
+  return festivalStatistics;
+}
+
+export async function getTimeline(): Promise<TimelineEntry[]> {
+  return [...timeline].sort((a, b) => a.year - b.year);
+}
+
+export async function getParticipationOptions(): Promise<ParticipationOption[]> {
+  return participationOptions;
+}

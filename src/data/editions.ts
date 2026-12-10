@@ -1,0 +1,298 @@
+import type { Edition, EditionTheme, Source } from "@/types";
+
+/**
+ * Les éditions du Festival Tonkpi Nihidaley.
+ *
+ * Source principale : chronologie établie à partir des archives officielles
+ * transmises par le comité (décembre 2026). Règles :
+ *  - un thème, une date ou un chiffre non retrouvé reste vide, avec le statut « to-document » ;
+ *  - les slogans marqués `sloganIsOfficial: false` sont des propositions éditoriales du site ;
+ *  - les relations (invités, sponsors...) sont des identifiants résolus par `src/services`.
+ *
+ * Il n'y a pas eu d'édition en 2022 : la 6ᵉ édition s'est tenue en 2023.
+ */
+
+const LOCATION = "Man, région du Tonkpi";
+
+const SOURCES = {
+  abidjanNet: { label: "news.abidjan.net" },
+  abidjanNetMedia: { label: "media-files.abidjan.net" },
+  journalDuFaso: { label: "journaldufaso.com" },
+  archives: { label: "Archives officielles du festival (chronologie transmise par le comité)" },
+} satisfies Record<string, Source>;
+
+/** Identités visuelles : contrastes validés par `npm run check:data` (WCAG AA). */
+const THEMES = {
+  2017: { primary: "#a53b22", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#3b140c", surfaceForeground: "#fbf7f0", motif: "losanges" },
+  2018: { primary: "#2d6a4c", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#0e2319", surfaceForeground: "#fbf7f0", motif: "tissage" },
+  2019: { primary: "#36547f", primaryForeground: "#fbf7f0", accent: "#efd38f", surface: "#111c2e", surfaceForeground: "#fbf7f0", motif: "points" },
+  2020: { primary: "#5c4a3c", primaryForeground: "#fbf7f0", accent: "#d9cbb6", surface: "#1b120c", surfaceForeground: "#fbf7f0", motif: "points" },
+  2021: { primary: "#6d2e46", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#2a0f1b", surfaceForeground: "#fbf7f0", motif: "losanges" },
+  2023: { primary: "#2c6e63", primaryForeground: "#fbf7f0", accent: "#efd38f", surface: "#0b2a25", surfaceForeground: "#fbf7f0", motif: "montagnes" },
+  2024: { primary: "#4f5d2f", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#1c2210", surfaceForeground: "#fbf7f0", motif: "tissage" },
+  2025: { primary: "#8c301b", primaryForeground: "#fbf7f0", accent: "#efd38f", surface: "#1a2a45", surfaceForeground: "#fbf7f0", motif: "tissage" },
+  2026: { primary: "#8a5a12", primaryForeground: "#fbf7f0", accent: "#e5bb5c", surface: "#120b07", surfaceForeground: "#fbf7f0", motif: "losanges" },
+} satisfies Record<number, EditionTheme>;
+
+/** Champs relationnels vides : complétés au fil de la documentation (étape 7). */
+const NO_RELATIONS = {
+  programme: [],
+  guestIds: [],
+  artistIds: [],
+  artisanIds: [],
+  villageIds: [],
+  exhibitionIds: [],
+  sponsorIds: [],
+  partnerIds: [],
+  articleIds: [],
+  videoIds: [],
+  testimonialIds: [],
+  statistics: [],
+  awards: [],
+} satisfies Partial<Edition>;
+
+const TO_DOCUMENT_SUMMARY =
+  "Les archives publiques de cette édition restent à compléter. Toute contribution (photos, programme, articles) est la bienvenue.";
+
+export const editions: Edition[] = [
+  {
+    ...NO_RELATIONS,
+    id: "edition-2017",
+    number: 1,
+    year: 2017,
+    slug: "2017",
+    theme: "Culture et développement : enjeux et perspectives pour la région du Tonkpi",
+    themeStatus: "verified",
+    identity: {
+      theme: THEMES[2017],
+      slogan: "La culture, premier levier du Tonkpi",
+      sloganIsOfficial: false,
+    },
+    summary:
+      "La première édition pose les fondations : faire de la culture Dan le principal levier du développement économique, touristique et social de la région du Tonkpi.",
+    datesStatus: "to-document",
+    location: LOCATION,
+    vision:
+      "Faire de la culture Dan le principal levier du développement économique, touristique et social de la région du Tonkpi.",
+    objectives: [
+      "Valoriser la culture et l'identité Dan.",
+      "Préserver le patrimoine culturel et naturel.",
+      "Faire de la culture un moteur du développement régional.",
+      "Promouvoir le tourisme.",
+      "Attirer les investisseurs.",
+      "Renforcer la cohésion sociale.",
+      "Positionner le Tonkpi comme une destination culturelle majeure en Côte d'Ivoire.",
+    ],
+    activities: [
+      "Forum économique « Investir dans le Tonkpi »",
+      "Colloque scientifique",
+      "Village du festival",
+      "Expositions",
+      "Marché artisanal",
+      "Village gastronomique",
+      "Parade carnavalesque",
+      "Spectacles de danses traditionnelles",
+      "Concerts",
+      "Masques Dan",
+      "Contes",
+      "Slam",
+      "Expositions photographiques",
+      "Sculpture",
+      "Peinture",
+      "Sports patrimoniaux",
+      "Randonnées",
+      "Visites touristiques",
+      "Marche de la paix",
+      "Activités pour les enfants",
+      "Fitness",
+    ],
+    businessForumId: "forum-2017",
+    villageIds: ["village-festival", "village-gastronomique", "marche-artisanal"],
+    exhibitionIds: ["expo-photographie", "expo-sculpture", "expo-peinture"],
+    articleIds: ["press-2017-abidjan-net"],
+    galleryAlbumId: "album-2017",
+    sources: [SOURCES.abidjanNet, SOURCES.archives],
+    status: "verified",
+  },
+  {
+    ...NO_RELATIONS,
+    id: "edition-2018",
+    number: 2,
+    year: 2018,
+    slug: "2018",
+    theme: "Culture et cohésion sociale",
+    themeStatus: "verified",
+    identity: {
+      theme: THEMES[2018],
+      slogan: "Ensemble, autour de nos traditions",
+      sloganIsOfficial: false,
+    },
+    summary:
+      "La deuxième édition fait de la culture un facteur de paix, d'unité et de développement durable pour toutes les communautés du Tonkpi.",
+    datesStatus: "to-document",
+    location: LOCATION,
+    vision: "Faire de la culture un facteur de paix, d'unité et de développement durable.",
+    objectives: [
+      "Renforcer la cohésion sociale.",
+      "Valoriser les traditions Dan.",
+      "Favoriser le dialogue interculturel.",
+      "Développer l'économie locale.",
+      "Promouvoir les richesses touristiques du Tonkpi.",
+    ],
+    activities: [],
+    articleIds: ["press-2018-abidjan-net"],
+    galleryAlbumId: "album-2018",
+    sources: [SOURCES.abidjanNetMedia, SOURCES.archives],
+    status: "verified",
+  },
+  {
+    ...NO_RELATIONS,
+    id: "edition-2019",
+    number: 3,
+    year: 2019,
+    slug: "2019",
+    theme: "Paix et culture",
+    themeStatus: "verified",
+    identity: {
+      theme: THEMES[2019],
+      slogan: "La culture au service de la paix",
+      sloganIsOfficial: false,
+    },
+    summary:
+      "Dans un contexte marqué par les échéances électorales, la troisième édition met la culture au service de la paix et du dialogue entre les communautés.",
+    datesStatus: "to-document",
+    location: LOCATION,
+    context: "Contexte pré-électoral.",
+    vision: "Mettre la culture au service de la paix, dans un contexte marqué par les échéances électorales.",
+    objectives: [
+      "Consolider la paix.",
+      "Favoriser le dialogue entre les communautés.",
+      "Préserver les valeurs traditionnelles.",
+      "Renforcer le rôle des autorités coutumières.",
+      "Promouvoir le patrimoine Dan comme facteur d'unité nationale.",
+    ],
+    activities: [],
+    articleIds: ["press-2019-journal-du-faso"],
+    galleryAlbumId: "album-2019",
+    sources: [SOURCES.journalDuFaso, SOURCES.archives],
+    status: "verified",
+  },
+  {
+    ...NO_RELATIONS,
+    id: "edition-2020",
+    number: 4,
+    year: 2020,
+    slug: "2020",
+    themeStatus: "to-document",
+    identity: { theme: THEMES[2020], sloganIsOfficial: false },
+    summary: `Une édition perturbée par la pandémie de COVID-19. ${TO_DOCUMENT_SUMMARY}`,
+    datesStatus: "to-document",
+    location: LOCATION,
+    context: "Édition perturbée par la pandémie de COVID-19.",
+    objectives: [],
+    activities: [],
+    sources: [SOURCES.archives],
+    status: "to-document",
+  },
+  {
+    ...NO_RELATIONS,
+    id: "edition-2021",
+    number: 5,
+    year: 2021,
+    slug: "2021",
+    themeStatus: "to-document",
+    identity: { theme: THEMES[2021], sloganIsOfficial: false },
+    summary: TO_DOCUMENT_SUMMARY,
+    datesStatus: "to-document",
+    location: LOCATION,
+    objectives: [],
+    activities: [],
+    sources: [SOURCES.archives],
+    status: "to-document",
+  },
+  {
+    ...NO_RELATIONS,
+    id: "edition-2023",
+    number: 6,
+    year: 2023,
+    slug: "2023",
+    theme: "Culture et tourisme",
+    themeStatus: "verified",
+    identity: {
+      theme: THEMES[2023],
+      slogan: "Le Tonkpi, destination culture",
+      sloganIsOfficial: false,
+    },
+    summary:
+      "La sixième édition met en lumière le potentiel touristique du Tonkpi : ses montagnes, ses forêts, ses villages et son patrimoine vivant.",
+    datesStatus: "to-document",
+    location: LOCATION,
+    objectives: [],
+    activities: [],
+    galleryAlbumId: "album-2023",
+    sources: [SOURCES.archives],
+    status: "draft",
+  },
+  {
+    ...NO_RELATIONS,
+    id: "edition-2024",
+    number: 7,
+    year: 2024,
+    slug: "2024",
+    themeStatus: "to-document",
+    identity: { theme: THEMES[2024], sloganIsOfficial: false },
+    summary: TO_DOCUMENT_SUMMARY,
+    datesStatus: "to-document",
+    location: LOCATION,
+    objectives: [],
+    activities: [],
+    sources: [SOURCES.archives],
+    status: "to-document",
+  },
+  {
+    ...NO_RELATIONS,
+    id: "edition-2025",
+    number: 8,
+    year: 2025,
+    slug: "2025",
+    theme: "Culture et alliances interethniques",
+    themeStatus: "verified",
+    identity: {
+      theme: THEMES[2025],
+      slogan: "Nos alliances, notre force",
+      sloganIsOfficial: false,
+    },
+    summary:
+      "La huitième édition célèbre les alliances interethniques, ces liens séculaires qui unissent les peuples et fondent le vivre-ensemble.",
+    datesStatus: "to-document",
+    location: LOCATION,
+    objectives: [],
+    activities: [],
+    galleryAlbumId: "album-2025",
+    sources: [SOURCES.archives],
+    status: "draft",
+  },
+  {
+    ...NO_RELATIONS,
+    id: "edition-2026",
+    number: 9,
+    year: 2026,
+    slug: "2026",
+    theme: "Culture et Communication",
+    themeStatus: "verified",
+    identity: {
+      theme: THEMES[2026],
+      slogan: "Faire rayonner la culture Dan",
+      sloganIsOfficial: false,
+    },
+    summary:
+      "La neuvième édition interroge le lien entre culture et communication : transmettre, raconter et faire rayonner le patrimoine Dan bien au-delà du Tonkpi.",
+    datesStatus: "to-document",
+    location: LOCATION,
+    objectives: [],
+    activities: [],
+    galleryAlbumId: "album-2026",
+    sources: [SOURCES.archives],
+    status: "draft",
+  },
+];

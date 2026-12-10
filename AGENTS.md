@@ -19,7 +19,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Conventions du projet Festival Tonkpi Nihidaley
 
 - Lire `README.md` (architecture, règles, chronologie des éditions) avant toute modification.
-- Les composants ne contiennent jamais de données : elles viennent de `src/data`, typées par `src/types`.
+- Les composants ne contiennent jamais de données. Les pages les obtiennent via `src/services`
+  (jamais `src/data` en direct) et les passent en props. `npm run check:data` doit passer.
 - Icônes : `@iconify/react` avec le jeu **Solar** uniquement ; jamais `lucide-react`. Après ajout
   d'un composant shadcn, remplacer ses imports Lucide par `<Icon icon="solar:..." />`.
 - `cacheComponents` est activé : pas de `Date.now()` / `new Date()` au rendu d'un composant client
