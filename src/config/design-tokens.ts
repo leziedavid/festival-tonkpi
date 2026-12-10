@@ -41,11 +41,11 @@ export const palette: PaletteFamily[] = [
     token: "foret",
     meaning: "Montagnes de Man et forêt sacrée : nature, tourisme.",
     shades: [
-      { step: 100, hex: "#d3e6da" },
-      { step: 300, hex: "#74ab8b" },
-      { step: 500, hex: "#2d6a4c" },
-      { step: 700, hex: "#1e4634" },
-      { step: 900, hex: "#0e2319" },
+      { step: 100, hex: "#c2ecd8" },
+      { step: 300, hex: "#52c690" },
+      { step: 500, hex: "#009e60" },
+      { step: 700, hex: "#00633c" },
+      { step: 900, hex: "#04331f" },
     ],
   },
   {
@@ -97,10 +97,10 @@ export const sampleEditionThemes: { label: string; theme: EditionTheme }[] = [
   {
     label: "Exemple « Forêt »",
     theme: {
-      primary: "#2d6a4c",
+      primary: "#009e60",
       primaryForeground: "#fbfaf6",
       accent: "#e5bb5c",
-      surface: "#0e2319",
+      surface: "#04331f",
       surfaceForeground: "#fbfaf6",
       motif: "montagnes",
     },

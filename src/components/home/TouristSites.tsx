@@ -58,7 +58,7 @@ export function TouristSites({ sites, eyebrow, title, description, link, limit, 
                   fill
                   sizes={i === 0 ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, 50vw"}
                   imageClassName="transition-transform duration-700 ease-premium group-hover:scale-105"
-                  fallback={{ motif: kind.motif, from: "#24573e", to: "#0e2319" }}
+                  fallback={{ motif: kind.motif, from: "#00633c", to: "#04331f" }}
                 />
                 <div aria-hidden className="scrim-bottom absolute inset-0" />
                 <div className="absolute inset-x-0 bottom-0 p-6">

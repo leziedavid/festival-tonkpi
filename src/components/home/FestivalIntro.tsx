@@ -29,7 +29,7 @@ export function FestivalIntro({ mission, values, eyebrow, title, link, images = 
         <Reveal preset="fadeIn" className="relative order-last lg:order-first">
           <div className="grid grid-cols-5 gap-4">
             <MediaImage image={images[0]} ratio="3/4" className="col-span-3 rounded-2xl" sizes="(min-width: 1024px) 30vw, 60vw" fallback={{ motif: "losanges" }} />
-            <MediaImage image={images[1]} ratio="3/4" className="col-span-2 mt-16 rounded-2xl" sizes="(min-width: 1024px) 20vw, 40vw" fallback={{ motif: "montagnes", from: "#1e4634", to: "#0e2319" }} />
+            <MediaImage image={images[1]} ratio="3/4" className="col-span-2 mt-16 rounded-2xl" sizes="(min-width: 1024px) 20vw, 40vw" fallback={{ motif: "montagnes", from: "#00633c", to: "#04331f" }} />
           </div>
           <div className="absolute -bottom-6 left-6 rounded-2xl bg-kola-900 px-6 py-4 text-kola-50 shadow-lift">
             <p className="text-xs tracking-[0.25em] text-ocre-300 uppercase">Depuis</p>

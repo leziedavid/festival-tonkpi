@@ -64,16 +64,16 @@
   --color-ocre-900: #3a1e00;
 
   /* Forêt : montagnes de Man, nature */
-  --color-foret-50: #eef5f1;
-  --color-foret-100: #d3e6da;
-  --color-foret-200: #a7ccb5;
-  --color-foret-300: #74ab8b;
-  --color-foret-400: #468866;
-  --color-foret-500: #2d6a4c;
-  --color-foret-600: #24573e;
-  --color-foret-700: #1e4634;
-  --color-foret-800: #163427;
-  --color-foret-900: #0e2319;
+  --color-foret-50: #e6f7ef;
+  --color-foret-100: #c2ecd8;
+  --color-foret-200: #8fdcb8;
+  --color-foret-300: #52c690;
+  --color-foret-400: #1faf6e;
+  --color-foret-500: #009e60;
+  --color-foret-600: #007a4a;
+  --color-foret-700: #00633c;
+  --color-foret-800: #034a2e;
+  --color-foret-900: #04331f;
 
   /* Indigo : étoffes teintes */
   --color-indigo-50: #e6f7ef;
@@ -256,10 +256,8 @@
   .tone-dark {
     --background: var(--color-kola-900);
   }
-  .tone-forest {
-    --background: var(--color-foret-700);
-  }
   /* Vert profond et pur, comme le pied de page : texte blanc, accents vert vif du drapeau. */
+  .tone-forest,
   .tone-indigo {
     --background: var(--color-kola-900);
     --foreground: #ffffff;
