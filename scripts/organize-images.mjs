@@ -24,6 +24,14 @@ async function sourceOf(id) {
 
 /** Destination (relative à public/images) → photo de référence (identifiant de gallery). */
 export const COPIES = {
+  // Couvertures des actualités : actualites/<slug>.jpg
+  "actualites/ouverture-9e-edition-colloque-centre-bethanie.jpg": "2026-colloque",
+  "actualites/theme-9e-edition-culture-et-communication.jpg": "2026-danse-lancement",
+  "actualites/le-site-officiel-memoire-du-festival.jpg": "2017-masque-echasses",
+  "actualites/retour-8e-edition-alliances-interethniques.jpg": "2025-lancement",
+  "actualites/7e-edition-fonds-100-millions-jeunes.jpg": "2024-masque-echassier",
+  "actualites/6e-edition-culture-et-tourisme.jpg": "2023-masque-colloque",
+  "actualites/5e-edition-gastronomie-beaute-et-mode.jpg": "2022-concours-beaute",
   // Bannières d'édition : editions/<année>/banniere.jpg
   "editions/2017/banniere.jpg": "2017-danseurs-percussions",
   "editions/2018/banniere.jpg": "2018-benevole-0555",

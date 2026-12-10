@@ -1,5 +1,6 @@
 import type { Statistic } from "@/types";
 import { editions } from "./editions";
+import { pressArticles } from "./press";
 
 /**
  * Chiffres clés du festival.
@@ -53,5 +54,43 @@ export const festivalStatistics: Statistic[] = [
     suffix: "+",
     icon: "solar:shop-2-linear",
     status: "to-document",
+  },
+];
+
+/** Chiffres relayés par la presse (page /presse) : chaque valeur cite son article. */
+export const pressStatistics: Statistic[] = [
+  {
+    id: "press-festivaliers-2019",
+    label: "Festivaliers en 2019",
+    value: 300000,
+    icon: "solar:users-group-rounded-linear",
+    description: "Bilan de la 3e édition publié par Abidjan.net.",
+    status: "verified",
+  },
+  {
+    id: "press-visiteurs-2018",
+    label: "Visiteurs en 2018",
+    value: 150000,
+    prefix: "+",
+    icon: "solar:user-hands-linear",
+    description: "Selon les organisateurs, cités par Fraternité Matin.",
+    status: "verified",
+  },
+  {
+    id: "press-fonds-jeunes",
+    label: "Fonds annuel pour les jeunes",
+    value: 100,
+    suffix: " M FCFA",
+    icon: "solar:hand-money-linear",
+    description: "Annoncé à l'ouverture de la 7e édition (Man-info, 2024).",
+    status: "verified",
+  },
+  {
+    id: "press-articles",
+    label: "Articles référencés",
+    value: pressArticles.length,
+    icon: "solar:document-text-linear",
+    description: "Revue de presse de 2017 à 2026, liens vers les articles d'origine.",
+    status: "verified",
   },
 ];

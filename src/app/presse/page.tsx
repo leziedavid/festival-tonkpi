@@ -1,15 +1,36 @@
-import { AppLink, PageHeader, Section, SectionHeading } from "@/components/common";
-import { ArticleList, PressEditionReviews, PressKit } from "@/components/presse";
+import {
+  AppLink,
+  PageHeader,
+  Section,
+  SectionHeading,
+  Statistics,
+} from "@/components/common";
+import {
+  ArticleList,
+  PressEditionReviews,
+  PressKit,
+} from "@/components/presse";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
-import { getNews, getPageVisual, getPressDocuments, getPressEditionReviews } from "@/services";
+import {
+  getNews,
+  getPageVisual,
+  getPressDocuments,
+  getPressEditionReviews,
+  getPressOutlets,
+  getPressStatistics,
+} from "@/services";
 
 const PATH = "/presse";
 const TITLE = "Infos & Presse";
 const DESCRIPTION =
   "Actualités officielles, revue de presse, dossier de presse et accréditation des médias du Festival Tonkpi Nihidaley.";
 
-export const metadata = buildMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
+export const metadata = buildMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: PATH,
+});
 
 const SUBNAV = [
   { label: "Actualités", href: "#actualites" },
@@ -20,7 +41,13 @@ const SUBNAV = [
 
 /** /presse : actualités, revue de presse, espace médias et accréditation. */
 export default async function PressPage() {
-  const [news, reviews, documents] = await Promise.all([getNews(), getPressEditionReviews(), getPressDocuments()]);
+  const [news, reviews, documents, stats, outlets] = await Promise.all([
+    getNews(),
+    getPressEditionReviews(),
+    getPressDocuments(),
+    getPressStatistics(),
+    getPressOutlets(),
+  ]);
 
   return (
     <>
@@ -36,7 +63,10 @@ export default async function PressPage() {
           <ul className="flex flex-wrap gap-2">
             {SUBNAV.map((item) => (
               <li key={item.href}>
-                <AppLink href={item.href} className="inline-flex rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-gold hover:text-gold">
+                <AppLink
+                  href={item.href}
+                  className="inline-flex rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-gold hover:text-gold"
+                >
                   {item.label}
                 </AppLink>
               </li>
@@ -45,10 +75,58 @@ export default async function PressPage() {
         </nav>
       </PageHeader>
 
-      <ArticleList articles={news} eyebrow="Actualités" title="Les dernières nouvelles" />
+      <ArticleList
+        articles={news}
+        eyebrow="Actualités"
+        title="Les dernières nouvelles"
+      />
+
+      <Statistics
+        items={stats}
+        id="chiffres-presse"
+        eyebrow="Dans la presse"
+        title="Le festival vu par les médias"
+        description="Les chiffres relayés par la presse ivoirienne, avec leur source."
+        tone="edition"
+      />
+
+      {outlets.length > 0 && (
+        <Section
+          tone="white"
+          spacing="md"
+          id="medias"
+          aria-labelledby="medias-title"
+        >
+          <SectionHeading
+            id="medias-title"
+            eyebrow="Ils en ont parlé"
+            title="Les médias qui suivent le festival"
+            align="center"
+          />
+          <ul className="mx-auto flex max-w-5xl flex-wrap justify-center gap-3">
+            {outlets.map(({ outlet, count, years }) => (
+              <li
+                key={outlet}
+                className="flex items-center gap-3 rounded-full border border-border bg-card px-5 py-2.5"
+              >
+                <span className="font-display text-lg">{outlet}</span>
+                <span className="text-xs text-muted-foreground">
+                  {count} article{count > 1 ? "s" : ""}
+                  {years.length > 0 &&
+                    ` · ${years.length > 1 ? `${years[0]}–${years.at(-1)}` : years[0]}`}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       {reviews.length > 0 && (
-        <Section tone="sand" id="revue-de-presse" aria-labelledby="revue-de-presse-title">
+        <Section
+          tone="sand"
+          id="revue-de-presse"
+          aria-labelledby="revue-de-presse-title"
+        >
           <SectionHeading
             id="revue-de-presse-title"
             eyebrow="Revue de presse"
@@ -62,12 +140,21 @@ export default async function PressPage() {
       <PressKit
         documents={documents}
         accreditation={{
-          description: "Journalistes, photographes et vidéastes : adressez votre demande d'accréditation au comité d'organisation en précisant votre média et la couverture envisagée.",
-          link: { label: "Demander une accréditation", href: "/contact?objet=presse" },
+          description:
+            "Journalistes, photographes et vidéastes : adressez votre demande d'accréditation au comité d'organisation en précisant votre média et la couverture envisagée.",
+          link: {
+            label: "Demander une accréditation",
+            href: "/contact?objet=presse",
+          },
         }}
       />
 
-      <JsonLd data={breadcrumbJsonLd([{ name: "Accueil", path: "/" }, { name: TITLE, path: PATH }])} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Accueil", path: "/" },
+          { name: TITLE, path: PATH },
+        ])}
+      />
     </>
   );
 }
