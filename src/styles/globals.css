@@ -259,17 +259,17 @@
   .tone-forest {
     --background: var(--color-foret-700);
   }
-  /* Vert pur du drapeau (#009E60) : texte blanc, boutons blancs. */
+  /* Vert profond et pur, comme le pied de page : texte blanc, accents vert vif du drapeau. */
   .tone-indigo {
-    --background: var(--color-indigo-500);
+    --background: var(--color-kola-900);
     --foreground: #ffffff;
-    --card: color-mix(in oklab, #ffffff 10%, transparent);
+    --card: #0b3a24;
     --card-foreground: #ffffff;
-    --muted-foreground: color-mix(in oklab, #ffffff 92%, transparent);
-    --gold: #ffffff;
-    --border: color-mix(in oklab, #ffffff 30%, transparent);
-    --primary: #ffffff;
-    --primary-foreground: var(--color-indigo-700);
+    --muted-foreground: color-mix(in oklab, #ffffff 85%, transparent);
+    --gold: var(--color-indigo-300);
+    --border: color-mix(in oklab, var(--color-indigo-400) 35%, transparent);
+    --primary: var(--color-indigo-300);
+    --primary-foreground: var(--color-kola-900);
   }
   /* Orange pur du drapeau (#F77F00) : texte blanc, boutons blancs. */
   .tone-laterite {
