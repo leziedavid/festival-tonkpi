@@ -8,8 +8,14 @@ export const siteConfig = {
   tagline: "Le Festival des Arts et de la Culture Dan",
   description:
     "Site officiel du Festival Tonkpi Nihidaley, le Festival des Arts et de la Culture Dan : histoire, éditions, programme, galerie et patrimoine de la région du Tonkpi (Man, Côte d'Ivoire).",
-  /** À définir en production via NEXT_PUBLIC_SITE_URL (voir .env.example). */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  /**
+   * URL publique : NEXT_PUBLIC_SITE_URL (domaine officiel, voir .env.example), sinon le domaine
+   * de production Vercel (variable système exposée automatiquement), sinon le serveur local.
+   */
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
+  ).replace(/\/$/, ""),
   /** Adresse qui reçoit les messages du formulaire (NEXT_PUBLIC_CONTACT_EMAIL) ; absente, le formulaire reste désactivé. */
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined,
   locale: "fr_CI",
