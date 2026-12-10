@@ -18,10 +18,11 @@ import { businessForums } from "../src/data/business.ts";
 import { sponsors } from "../src/data/sponsors.ts";
 import { partners } from "../src/data/partners.ts";
 import { testimonials } from "../src/data/testimonials.ts";
+import { editionChronicles } from "../src/data/chronicles.ts";
 
 const errors: string[] = [];
 const MIN_CONTRAST = 4.5;
-const MUTED_ON_DARK = "#d9cbb6"; // --color-kola-300, texte secondaire des tons sombres
+const MUTED_ON_DARK = "#c9d3cb"; // --color-kola-300, texte secondaire des tons sombres
 
 function luminance(hex: string): number {
   const [r, g, b] = [1, 3, 5].map((i) => {
@@ -103,6 +104,22 @@ for (const e of editions) {
 }
 for (const album of galleryAlbums) {
   if (album.items.length > 10) errors.push(`${album.id} : ${album.items.length} images (10 maximum par édition)`);
+}
+
+// Récits d'édition : toutes les rubriques, articles existants.
+const CHRONICLE_KEYS = ["presentation", "theme", "objectifs", "activites", "deroulement", "invites", "expositions", "village-artisanal", "forum", "colloque", "animations", "spectacles", "bilan"];
+const articleIds = new Set(pressArticles.map((a) => a.id));
+for (const e of editions) {
+  const chronicle = editionChronicles.find((c) => c.editionYear === e.year);
+  if (!chronicle) {
+    errors.push(`${e.year} : récit d'édition manquant`);
+    continue;
+  }
+  const keys = chronicle.sections.map((s) => s.key);
+  unique(`${e.year} : rubrique`, keys);
+  for (const key of CHRONICLE_KEYS) if (!keys.includes(key as never)) errors.push(`${e.year} : rubrique « ${key} » manquante`);
+  for (const section of chronicle.sections)
+    for (const id of section.articleIds ?? []) if (!articleIds.has(id)) errors.push(`${e.year} / ${section.key} : article « ${id} » introuvable`);
 }
 
 if (errors.length) {

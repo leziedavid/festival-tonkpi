@@ -198,6 +198,7 @@ export const editions: Edition[] = [
   {
     ...NO_RELATIONS,
     id: "edition-2021",
+    galleryAlbumId: "album-2021",
     number: 4,
     year: 2021,
     slug: "2021",
@@ -226,6 +227,7 @@ export const editions: Edition[] = [
   {
     ...NO_RELATIONS,
     id: "edition-2022",
+    galleryAlbumId: "album-2022",
     number: 5,
     year: 2022,
     slug: "2022",
@@ -269,6 +271,7 @@ export const editions: Edition[] = [
   {
     ...NO_RELATIONS,
     id: "edition-2024",
+    galleryAlbumId: "album-2024",
     number: 7,
     year: 2024,
     slug: "2024",

@@ -14,3 +14,4 @@ export * from "./statistics";
 export * from "./theme";
 export * from "./timeline";
 export * from "./home";
+export * from "./chronicle";

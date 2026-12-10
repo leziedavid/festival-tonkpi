@@ -1,7 +1,7 @@
 "use client";
 
 import { Icon } from "@iconify/react";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -20,16 +20,23 @@ function applyTheme(theme: Theme) {
   setTimeout(() => style.remove(), 1);
 }
 
+/** Le thème courant est lu sur la classe de <html> (posée par le script d'initialisation). */
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+const readTheme = (): Theme => (document.documentElement.classList.contains("dark") ? "dark" : "light");
+const readServerTheme = (): Theme | null => null;
+
 /** Bascule mode clair / mode sombre, mémorisée dans le navigateur et synchronisée entre onglets. */
 export function ThemeToggle({ className }: { className?: string }) {
-  const [theme, setTheme] = useState<Theme | null>(null);
+  const theme = useSyncExternalStore<Theme | null>(subscribe, readTheme, readServerTheme);
 
   useEffect(() => {
-    setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
     const onStorage = (event: StorageEvent) => {
       if (event.key !== THEME_STORAGE_KEY || (event.newValue !== "dark" && event.newValue !== "light")) return;
       applyTheme(event.newValue);
-      setTheme(event.newValue);
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
@@ -39,7 +46,6 @@ export function ThemeToggle({ className }: { className?: string }) {
   const toggle = () => {
     const next: Theme = isDark ? "light" : "dark";
     applyTheme(next);
-    setTheme(next);
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next);
     } catch {}

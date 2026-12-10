@@ -9,3 +9,4 @@ export { EditionReview, type EditionReviewProps } from "./EditionReview";
 export { EditionSpeech, type EditionSpeechProps } from "./EditionSpeech";
 export { EditionHeroSkeleton } from "./EditionHeroSkeleton";
 export { EditionThemes, type EditionThemesProps } from "./EditionThemes";
+export { EditionChronicle, type EditionChronicleProps } from "./EditionChronicle";
