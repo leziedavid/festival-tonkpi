@@ -4,6 +4,7 @@ import { fontDisplay, fontSans } from "@/lib/fonts";
 import { IconRegistry } from "@/lib/icons/registry";
 import { buildMetadata, organizationJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { MotionProvider } from "@/components/common/MotionProvider";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -35,9 +36,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Aller au contenu
         </a>
         {/* L'en-tête et le pied de page arrivent à l'étape 4 (components/layout). */}
-        <main id="contenu" className="flex flex-1 flex-col">
-          {children}
-        </main>
+        <MotionProvider>
+          <main id="contenu" className="flex flex-1 flex-col">
+            {children}
+          </main>
+        </MotionProvider>
         <JsonLd data={organizationJsonLd()} />
       </body>
     </html>

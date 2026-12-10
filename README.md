@@ -60,6 +60,28 @@ public/
 - **Accessibilité** : lien d'évitement, contrastes AA, navigation clavier, `aria-*` sur les contrôles.
 - **SEO** : `buildMetadata()` pour chaque page, JSON-LD via `<JsonLd />`, sitemap et robots générés.
 
+## Design system
+
+Référentiel visuel consultable sur **`/design-system`** (page non indexée).
+
+- **Palette** (`src/styles/globals.css`) : `laterite` (principale), `ocre` (prestige), `foret`
+  (nature, montagnes de Man), `indigo` (institutionnel), `kola` (neutres chauds). Tous les couples
+  texte/fond utilisés atteignent WCAG AA (≥ 4,5:1).
+- **Typographie** : Fraunces (titres) + Manrope (texte), échelle fluide `text-display-{sm..2xl}`, `text-lead`.
+- **Tons de section** : `<Section tone="light|sand|white|dark|forest|indigo|laterite|edition">`
+  redéfinit les couleurs sémantiques ; boutons, textes et pastilles s'adaptent seuls.
+- **Identité d'édition** : `<EditionThemeScope theme={...}>` fournit `--edition-*`
+  (`bg-edition-primary`, `text-edition-accent`, ton `edition`, bouton `variant="edition"`).
+- **Motifs originaux** : `<MotifPattern variant="losanges|montagnes|points|tissage" />`,
+  `<MotifBand />`, `<MotifDivider />`.
+- **Animations** : `<Reveal>`, `<RevealGroup>` / `<RevealItem>` (Framer Motion en `LazyMotion`,
+  réglage « réduire les animations » respecté). Ne pas animer le titre principal d'une page (LCP).
+- **Composants de base** : `Container`, `Section`, `SectionHeading`, `Eyebrow`, `Logo`, `Emblem`,
+  et shadcn/ui restylés (`Button` : default, gold, edition, outline, light, glass… ; `Badge` : gold,
+  forest, indigo, laterite, edition, glass, `pending` pour « À documenter »).
+
+L'emblème actuel est un dessin provisoire : il sera remplacé par le logo officiel (`public/logos`).
+
 ## Chronologie officielle des éditions
 
 | Édition | Année | Thème | Statut |
@@ -79,7 +101,7 @@ Chaque édition aura sa propre identité visuelle (couleurs, bannière, slogan).
 ## Feuille de route
 
 1. ✅ Initialisation et architecture
-2. Design system (couleurs, typographie, composants de base)
+2. ✅ Design system (couleurs, typographie, composants de base)
 3. Fichiers `data` et interfaces TypeScript
 4. Composants réutilisables
 5. Page d'accueil
