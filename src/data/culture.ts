@@ -18,6 +18,18 @@ export const DESTINATION = {
   singes: destination("foret-des-singes", "Un singe dans la végétation, à Man", 1600, 720, "Zonhgrace59 · Wikimedia Commons · CC BY 4.0", "55% 50%"),
 } satisfies Record<string, ImageAsset>;
 
+/** Patrimoine Dan (expositions, page Culture Dan) : Wikimedia Commons, voir public/images/patrimoine/SOURCES.md. */
+const patrimoine = (file: string, alt: string, width: number, height: number, credit: string, focalPoint?: string): ImageAsset => ({
+  src: `/images/patrimoine/${file}.jpg`, alt, width, height, credit, focalPoint,
+});
+export const PATRIMOINE = {
+  masqueSculpte: patrimoine("masque-dan-sculpte", "Masque Dan sculpté en bois, fin du XIXe ou début du XXe siècle", 984, 1600, "Zythème · Wikimedia Commons · CC0", "50% 30%"),
+  villageZadepleu: patrimoine("village-zadepleu", "Le village de Zadepleu vu du ciel, entre champs et forêt", 1067, 1600, "Sahi Tia · Wikimedia Commons · CC BY-SA 4.0", "50% 45%"),
+  masquesDanMan: patrimoine("masques-dan-man", "Passage de masques Dan dans une rue de Man", 1600, 1067, "Dadrik · Wikimedia Commons · CC BY-SA 4.0"),
+  masqueRites: patrimoine("masques-dan-rites", "Masque Dan orné de grelots, objet rituel", 1200, 1600, "Soldat rose wikilove · Wikimedia Commons · CC BY-SA 4.0", "50% 35%"),
+  pagneDan: patrimoine("pagne-dan", "Habitants vêtus du pagne traditionnel Yacouba aux motifs bleus et blancs", 1024, 681, "Neverdie225 · Wikimedia Commons · CC BY-SA 4.0"),
+} satisfies Record<string, ImageAsset>;
+
 /**
  * Contenus de la page « Culture Dan ».
  *
@@ -48,7 +60,7 @@ export const cultureTopics: CultureTopic[] = [
       "Les Dan, également appelés Yacouba en Côte d'Ivoire, appartiennent au groupe des peuples mandé du Sud. Ils vivent principalement dans l'ouest montagneux de la Côte d'Ivoire, ainsi qu'au Liberia et en Guinée voisins.",
       "Leur organisation sociale s'articule autour du village, du lignage et des autorités coutumières, garantes des règles communes et de la transmission des savoirs.",
     ],
-    images: [],
+    images: [PATRIMOINE.masquesDanMan, PATRIMOINE.pagneDan],
     sources: [],
     status: "draft",
   },
@@ -114,7 +126,7 @@ export const cultureTopics: CultureTopic[] = [
       "Nichés au pied des montagnes ou en lisière de forêt, les villages du Tonkpi organisent la vie collective autour des chefferies et des familles.",
       "Le festival invite les visiteurs à découvrir cet art de vivre à travers des visites et des rencontres.",
     ],
-    images: [],
+    images: [PATRIMOINE.villageZadepleu, DESTINATION.vueDepuisLaDent],
     sources: [],
     status: "draft",
   },
@@ -153,7 +165,7 @@ export const cultureTopics: CultureTopic[] = [
       "La spiritualité Dan accorde une grande place à la forêt et aux esprits, que les masques rendent présents parmi les hommes.",
       "Ces dimensions sont abordées avec respect, en lien avec les autorités coutumières.",
     ],
-    images: [],
+    images: [PATRIMOINE.masqueRites, PATRIMOINE.masqueSculpte],
     sources: [],
     status: "draft",
   },

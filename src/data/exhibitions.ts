@@ -1,5 +1,6 @@
 import type { Artisan, Exhibition, Village } from "@/types";
 import { photoAt } from "./photos.ts";
+import { DESTINATION, PATRIMOINE } from "./culture.ts";
 
 /**
  * Expositions, artisans et villages thématiques.
@@ -9,6 +10,7 @@ import { photoAt } from "./photos.ts";
 export const exhibitions: Exhibition[] = [
   {
     id: "expo-photographie",
+    cover: DESTINATION.vueDepuisLaDent,
     title: "Expositions photographiques",
     category: "photographie",
     description: ["Regards de photographes sur le Tonkpi, ses paysages, ses habitants et ses traditions."],
@@ -17,6 +19,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "expo-sculpture",
+    cover: PATRIMOINE.masqueSculpte,
     title: "Sculpture",
     category: "sculpture",
     description: ["La sculpture, art majeur du pays Dan, présentée par des artistes de la région."],
@@ -25,6 +28,7 @@ export const exhibitions: Exhibition[] = [
   },
   {
     id: "expo-peinture",
+    cover: PATRIMOINE.pagneDan,
     title: "Peinture",
     category: "peinture",
     description: ["Des peintres contemporains inspirés par la culture et les paysages du Tonkpi."],
