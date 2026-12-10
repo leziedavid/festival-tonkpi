@@ -52,7 +52,7 @@ export function CultureHighlights({ topics, eyebrow, title, description, link, b
                 ratio="3/4"
                 sizes="(min-width: 1024px) 25vw, 50vw"
                 imageClassName="transition-transform duration-700 ease-premium group-hover:scale-105"
-                fallback={{ motif: MOTIFS[i % MOTIFS.length], from: "#33241a", to: "#120b07" }}
+                fallback={{ motif: MOTIFS[i % MOTIFS.length], from: "#1d3a2b", to: "#041a11" }}
               />
               <div aria-hidden className="scrim-bottom absolute inset-0" />
               <div className="absolute inset-x-0 bottom-0 p-6">

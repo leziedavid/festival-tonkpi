@@ -34,7 +34,7 @@ export function InitiatorSection({ initiator, eyebrow, title, link, detailed = f
             ratio="4/5"
             sizes="(min-width: 1024px) 40vw, 100vw"
             className="rounded-[1.75rem] shadow-lift"
-            fallback={{ motif: "losanges", from: "#4a3a2e", to: "#1b120c" }}
+            fallback={{ motif: "losanges", from: "#33503f", to: "#072619" }}
           />
           <span aria-hidden className="absolute -top-4 -left-4 -z-10 size-32 rounded-[1.75rem] border border-ocre-400/50" />
         </Reveal>

@@ -41,13 +41,13 @@ const SOURCES = {
  */
 const THEMES = {
   2017: { primary: "#b35200", primaryForeground: "#fbf7f0", accent: "#2bc481", surface: "#06281a", surfaceForeground: "#fbf7f0", motif: "losanges" },
-  2018: { primary: "#00774a", primaryForeground: "#fbf7f0", accent: "#ff8f1f", surface: "#2b1503", surfaceForeground: "#fbf7f0", motif: "tissage" },
+  2018: { primary: "#00774a", primaryForeground: "#fbf7f0", accent: "#ff8f1f", surface: "#06301f", surfaceForeground: "#fbf7f0", motif: "tissage" },
   2019: { primary: "#ad4f00", primaryForeground: "#fbf7f0", accent: "#35cf8a", surface: "#0a2e20", surfaceForeground: "#fbf7f0", motif: "points" },
-  2021: { primary: "#006f46", primaryForeground: "#fbf7f0", accent: "#ff9a33", surface: "#241104", surfaceForeground: "#fbf7f0", motif: "losanges" },
+  2021: { primary: "#006f46", primaryForeground: "#fbf7f0", accent: "#ff9a33", surface: "#08291b", surfaceForeground: "#fbf7f0", motif: "losanges" },
   2022: { primary: "#a64c00", primaryForeground: "#fbf7f0", accent: "#4ad996", surface: "#082319", surfaceForeground: "#fbf7f0", motif: "points" },
-  2023: { primary: "#00804f", primaryForeground: "#fbf7f0", accent: "#ffa347", surface: "#1f1005", surfaceForeground: "#fbf7f0", motif: "montagnes" },
+  2023: { primary: "#00804f", primaryForeground: "#fbf7f0", accent: "#ffa347", surface: "#0a3322", surfaceForeground: "#fbf7f0", motif: "montagnes" },
   2024: { primary: "#b85400", primaryForeground: "#fbf7f0", accent: "#22bb78", surface: "#04301f", surfaceForeground: "#fbf7f0", motif: "tissage" },
-  2025: { primary: "#007548", primaryForeground: "#fbf7f0", accent: "#f98b1a", surface: "#2e1604", surfaceForeground: "#fbf7f0", motif: "tissage" },
+  2025: { primary: "#007548", primaryForeground: "#fbf7f0", accent: "#f98b1a", surface: "#042b1d", surfaceForeground: "#fbf7f0", motif: "tissage" },
   2026: { primary: "#ad5000", primaryForeground: "#fbf7f0", accent: "#3dd68c", surface: "#052a1c", surfaceForeground: "#fbf7f0", motif: "losanges" },
 } satisfies Record<number, EditionTheme>;
 
@@ -138,7 +138,7 @@ export const editions: Edition[] = [
     theme: "Culture et cohésion sociale",
     themeStatus: "verified",
     identity: {
-      banner: photoAt("2018-benevole-0538", "editions/2018/banniere.jpg"),
+      banner: photoAt("2018-benevole-0555", "editions/2018/banniere.jpg"),
       theme: THEMES[2018],
       slogan: "Ensemble, autour de nos traditions",
       sloganIsOfficial: false,
@@ -295,7 +295,7 @@ export const editions: Edition[] = [
     theme: "Culture et alliances interethniques",
     themeStatus: "verified",
     identity: {
-      banner: photoAt("2025-lancement", "editions/2025/banniere.jpg", "50% 35%"),
+      banner: photoAt("2025-allocution", "editions/2025/banniere.jpg"),
       theme: THEMES[2025],
       slogan: "Nos alliances, notre force",
       sloganIsOfficial: false,
@@ -320,7 +320,7 @@ export const editions: Edition[] = [
     theme: "Culture et Communication",
     themeStatus: "verified",
     identity: {
-      banner: photoAt("2026-passage-masque", "editions/2026/banniere.jpg"),
+      banner: photoAt("2026-danse-lancement", "editions/2026/banniere.jpg"),
       theme: THEMES[2026],
       slogan: "Faire rayonner la culture Dan",
       sloganIsOfficial: false,

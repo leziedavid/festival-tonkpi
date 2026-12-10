@@ -98,7 +98,7 @@ export default async function HomePage() {
       <FestivalIntro images={festival.introImages} mission={festival.mission} values={festival.values} eyebrow={c.eyebrow} title={c.title ?? festival.name} link={c.link} foundedYear={festival.foundedYear} />
     ),
     tonkpi: (c) => <RegionIntro region={region} eyebrow={c.eyebrow} title={c.title ?? region.name} link={c.link} />,
-    "peuple-dan": (c) => <CultureHighlights topics={featuredTopics} eyebrow={c.eyebrow} title={c.title ?? "Le peuple Dan"} description={c.description} link={c.link} />,
+    "peuple-dan": (c) => <CultureHighlights topics={featuredTopics} eyebrow={c.eyebrow} title={c.title ?? "Le peuple Dan"} description={c.description} link={c.link} tone="white" />,
     region: (c) => <TouristSites sites={sites} eyebrow={c.eyebrow} title={c.title ?? "La région"} description={c.description} link={c.link} limit={c.limit} />,
     initiateur: (c) => <InitiatorSection initiator={initiator} eyebrow={c.eyebrow} title={c.title ?? initiator.name} link={c.link} />,
     chiffres: (c) => <Statistics items={stats} eyebrow={c.eyebrow} title={c.title} />,

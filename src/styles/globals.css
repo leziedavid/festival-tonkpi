@@ -24,30 +24,31 @@
 
 /* ---------- Jetons bruts : palettes et échelles ---------- */
 @theme {
+  /* Palette fidèle au drapeau ivoirien : « laterite » = orange, « kola » = verts profonds et blancs chauds, plus aucun brun. */
   /* Kola : neutres chauds (texte, fonds sombres) */
-  --color-kola-50: #fbf7f0;
-  --color-kola-100: #f3e9d8;
-  --color-kola-200: #e6d6bd;
-  --color-kola-300: #d9cbb6;
-  --color-kola-400: #a8937e;
-  --color-kola-500: #6b5a4c;
-  --color-kola-600: #4a3a2e;
-  --color-kola-700: #33241a;
-  --color-kola-800: #261910;
-  --color-kola-900: #1b120c;
-  --color-kola-950: #120b07;
+  --color-kola-50: #fbfaf6;
+  --color-kola-100: #f1f2ec;
+  --color-kola-200: #e2e5dc;
+  --color-kola-300: #c9d3cb;
+  --color-kola-400: #93a59a;
+  --color-kola-500: #4f6a5c;
+  --color-kola-600: #33503f;
+  --color-kola-700: #1d3a2b;
+  --color-kola-800: #0f2c1f;
+  --color-kola-900: #072619;
+  --color-kola-950: #041a11;
 
   /* Latérite : couleur principale */
-  --color-laterite-50: #fbf0eb;
-  --color-laterite-100: #f5d9cd;
-  --color-laterite-200: #ebb29c;
-  --color-laterite-300: #dd8665;
-  --color-laterite-400: #c85d3c;
-  --color-laterite-500: #a53b22;
-  --color-laterite-600: #8c301b;
-  --color-laterite-700: #702616;
-  --color-laterite-800: #561d11;
-  --color-laterite-900: #3b140c;
+  --color-laterite-50: #fff4e6;
+  --color-laterite-100: #ffe3c2;
+  --color-laterite-200: #ffc685;
+  --color-laterite-300: #ffa847;
+  --color-laterite-400: #f77f00;
+  --color-laterite-500: #c25a00;
+  --color-laterite-600: #b35200;
+  --color-laterite-700: #8f4100;
+  --color-laterite-800: #6b3100;
+  --color-laterite-900: #472000;
 
   /* Ocre / or : accent de prestige */
   --color-ocre-50: #fcf6e9;
@@ -56,10 +57,10 @@
   --color-ocre-300: #e5bb5c;
   --color-ocre-400: #d4a23c;
   --color-ocre-500: #b8862a;
-  --color-ocre-600: #8a5a12;
-  --color-ocre-700: #6b450e;
-  --color-ocre-800: #4d310a;
-  --color-ocre-900: #332106;
+  --color-ocre-600: #a65300;
+  --color-ocre-700: #7f4000;
+  --color-ocre-800: #5a2e00;
+  --color-ocre-900: #3a1e00;
 
   /* Forêt : montagnes de Man, nature */
   --color-foret-50: #eef5f1;
@@ -108,9 +109,10 @@
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Ombres chaudes (teintées kola plutôt que noir pur) */
-  --shadow-soft: 0 1px 2px rgb(27 18 12 / 0.04), 0 8px 24px -6px rgb(27 18 12 / 0.1);
-  --shadow-lift: 0 2px 4px rgb(27 18 12 / 0.05), 0 24px 48px -12px rgb(27 18 12 / 0.22);
-  --shadow-glow: 0 0 0 1px rgb(212 162 60 / 0.35), 0 12px 40px -8px rgb(212 162 60 / 0.45);
+  /* Design plat : ombres quasi invisibles (le relief vient des couleurs et des bordures). */
+  --shadow-soft: 0 1px 2px rgb(4 26 17 / 0.04);
+  --shadow-lift: 0 1px 3px rgb(4 26 17 / 0.07);
+  --shadow-glow: 0 0 0 1px rgb(212 162 60 / 0.35);
 
   /* Largeurs de contenu */
   --container-site: 80rem;
@@ -259,13 +261,19 @@
   .tone-indigo {
     --background: var(--color-indigo-700);
   }
+  /* Orange vif du drapeau : texte vert profond (contraste ≈ 6), boutons verts. */
   .tone-laterite {
-    --background: var(--color-laterite-600);
-    --muted-foreground: var(--color-kola-100);
-    /* L'ocre vif manque de contraste sur latérite : or clair et bouton crème. */
-    --gold: var(--color-ocre-200);
-    --primary: var(--color-kola-50);
-    --primary-foreground: var(--color-laterite-600);
+    --background: var(--color-laterite-400);
+    --foreground: var(--color-kola-900);
+    --card-foreground: var(--color-kola-900);
+    --muted-foreground: var(--color-kola-800);
+    --secondary-foreground: var(--color-kola-900);
+    --accent-foreground: var(--color-kola-900);
+    --gold: var(--color-kola-900);
+    --border: color-mix(in oklab, var(--color-kola-900) 22%, transparent);
+    --input: color-mix(in oklab, var(--color-kola-900) 30%, transparent);
+    --primary: var(--color-kola-900);
+    --primary-foreground: var(--color-kola-50);
   }
   .tone-edition {
     --background: var(--edition-surface);
@@ -365,9 +373,9 @@
 /* Bannières photo : la photo reste visible ; seul l'espace du texte est légèrement assombri. */
 @utility scrim-text {
   background:
-    linear-gradient(to bottom, rgb(18 11 7 / 0.5) 0%, rgb(18 11 7 / 0) 22%),
-    linear-gradient(to top, rgb(18 11 7 / 0.45) 0%, rgb(18 11 7 / 0) 30%),
-    linear-gradient(to right, rgb(18 11 7 / 0.66) 0%, rgb(18 11 7 / 0.32) 50%, rgb(18 11 7 / 0) 78%);
+    linear-gradient(to bottom, rgb(4 26 17 / 0.5) 0%, rgb(4 26 17 / 0) 22%),
+    linear-gradient(to top, rgb(4 26 17 / 0.45) 0%, rgb(4 26 17 / 0) 30%),
+    linear-gradient(to right, rgb(4 26 17 / 0.66) 0%, rgb(4 26 17 / 0.32) 50%, rgb(4 26 17 / 0) 78%);
 }
 
 /* Texte posé sur une photo : ombre douce pour la lisibilité, sans voile plein. */
@@ -380,8 +388,8 @@
 @utility scrim-bottom {
   background: linear-gradient(
     to top,
-    rgb(18 11 7 / 0.92) 0%,
-    rgb(18 11 7 / 0.55) 40%,
-    rgb(18 11 7 / 0) 75%
+    rgb(4 26 17 / 0.92) 0%,
+    rgb(4 26 17 / 0.55) 40%,
+    rgb(4 26 17 / 0) 75%
   );
 }

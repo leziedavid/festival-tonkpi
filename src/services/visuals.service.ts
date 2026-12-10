@@ -1,8 +1,11 @@
 import type { GalleryItem, ImageAsset } from "@/types";
+import { DESTINATION } from "@/data/culture";
 import { pageVisuals, photoAt, photosTagged, type PageVisualKey } from "@/data/photos";
 
 /** Photo d'en-tête d'une page (voir `pageVisuals`). */
 export async function getPageVisual(key: PageVisualKey): Promise<ImageAsset> {
+  // Culture Dan : la Dent de Man (1 600 px), plus nette que les photos de presse.
+  if (key === "culture-dan") return DESTINATION.dentDeMan;
   return photoAt(pageVisuals[key], `banners/pages/${key}.jpg`);
 }
 

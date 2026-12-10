@@ -56,7 +56,7 @@ export function Hero({ title, highlight, subtitle, eyebrow, image, images, video
         ) : images && images.length > 1 ? (
           <ImageSlideshow images={images} priority />
         ) : (
-          <MediaImage image={image ?? images?.[0]} fill priority quality={90} sizes="100vw" fallback={{ motif: "losanges", from: "#33241a", to: "#120b07" }} />
+          <MediaImage image={image ?? images?.[0]} fill priority quality={90} sizes="100vw" fallback={{ motif: "losanges", from: "#1d3a2b", to: "#041a11" }} />
         )}
       </div>
       <div aria-hidden className="scrim-text absolute inset-0 -z-10" />

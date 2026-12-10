@@ -623,11 +623,15 @@ export type PageVisualKey =
 /** Photo d'arrière-plan de l'en-tête de chaque page (assombrie par PageHeader). */
 export const pageVisuals: Record<PageVisualKey, string> = {
   // identifiant de la photo ; le fichier servi est banners/pages/<page>.jpg
-  editions: "2019-scene-festival",
-  programme: "2019-concert-nuit", "business-forum": "2021-forum",
-  expositions: "2019-stands",
-  participer: "2018-benevole-0538",
-  presse: "2018-lancement-presse",
-  galerie: "2017-coiffes-plumes","culture-dan": "2026-passage-masque","le-festival": "2021-bienvenue",
-  contact: "2017-tenues-dan",
+  // Photos d'au moins 1 000 px de large : une photo plus petite paraît floue en plein écran.
+  editions: "2017-danseurs-percussions",
+  programme: "2019-defile-masques",
+  "business-forum": "2023-officiels",
+  expositions: "2023-cafe-cacao",
+  participer: "2018-benevole-0632",
+  presse: "2026-mabri",
+  galerie: "2017-danse-femmes",
+  "culture-dan": "2017-danse-femmes", // remplacée par la Dent de Man (voir visuals.service)
+  "le-festival": "2018-benevole-0555",
+  contact: "2023-remise-dons",
 };

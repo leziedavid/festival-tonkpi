@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1b120c",
+  themeColor: "#072619",
   colorScheme: "light dark",
 };
 
@@ -66,6 +66,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             contacts={festival.contacts}
             socials={festival.socials}
             yearsLabel={`${festival.foundedYear} – ${festival.currentEditionYear}`}
+            theme={currentEdition.identity.theme}
           />
         </MotionProvider>
         <JsonLd data={organizationJsonLd()} />

@@ -8,7 +8,7 @@ import { photoAt } from "./photos.ts";
 const destination = (file: string, alt: string, width: number, height: number, credit: string, focalPoint?: string): ImageAsset => ({
   src: `/images/destination/${file}.jpg`, alt, width, height, credit, focalPoint,
 });
-const DESTINATION = {
+export const DESTINATION = {
   dentDeMan: destination("dent-de-man", "La Dent de Man dominant la forêt", 1600, 1067, "Milequem Diarassouba · Wikimedia Commons · CC BY-SA 4.0"),
   vueDepuisLaDent: destination("vue-depuis-la-dent-de-man", "La ville de Man et ses montagnes vues depuis la Dent de Man", 1600, 1205, "NricDon · Wikimedia Commons · CC BY-SA 4.0"),
   montTonkpi: destination("mont-tonkpi", "Les pentes boisées du mont Tonkpi", 900, 1600, "Bayal · Wikimedia Commons · CC BY-SA 4.0", "50% 30%"),

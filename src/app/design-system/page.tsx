@@ -72,7 +72,7 @@ export default function DesignSystemPage() {
                   <div
                     key={shade.step}
                     className="flex flex-1 items-end p-2 text-[0.625rem] font-semibold"
-                    style={{ background: shade.hex, color: shade.step >= 500 ? "#fbf7f0" : "#1b120c" }}
+                    style={{ background: shade.hex, color: shade.step >= 500 ? "#fbfaf6" : "#072619" }}
                   >
                     {shade.step}
                   </div>
