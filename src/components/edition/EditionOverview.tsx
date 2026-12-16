@@ -41,7 +41,7 @@ export function EditionOverview({
           {edition.vision && (
             <Reveal className="mt-10 rounded-2xl border-l-4 border-gold bg-card p-6 shadow-soft md:p-8">
               <p className="eyebrow text-gold">La vision</p>
-              <p className="mt-3 font-display text-xl leading-snug md:text-2xl">{edition.vision}</p>
+              <p className="mt-3 text-xl leading-snug font-light md:text-2xl">{edition.vision}</p>
             </Reveal>
           )}
 
@@ -76,13 +76,13 @@ function ItemList({ title, icon, items, variant = "list" }: { title: string; ico
   if (variant === "tags") {
     return (
       <div>
-        <h3 className="flex items-center gap-2 font-display text-xl">
+        <h3 className="flex items-center gap-2 font-display text-[1.75rem] leading-none">
           <Icon icon={icon} aria-hidden className="size-5 text-gold" />
           {title}
         </h3>
         <ul className="mt-5 flex flex-wrap gap-2">
           {items.map((item) => (
-            <li key={item} className="rounded-full border border-border bg-card px-4 py-2 text-sm">
+            <li key={item} className="rounded-none border border-border bg-card px-4 py-2 text-sm">
               {item}
             </li>
           ))}
@@ -92,7 +92,7 @@ function ItemList({ title, icon, items, variant = "list" }: { title: string; ico
   }
   return (
     <div>
-      <h3 className="flex items-center gap-2 font-display text-xl">
+      <h3 className="flex items-center gap-2 font-display text-[1.75rem] leading-none">
         <Icon icon={icon} aria-hidden className="size-5 text-gold" />
         {title}
       </h3>

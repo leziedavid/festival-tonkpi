@@ -20,7 +20,7 @@ export function EditionSpeech({ speech, eyebrow = "Discours d'ouverture", tone =
         <p className="eyebrow">{eyebrow}</p>
         {speech.title && <h2 className="mt-4 text-display-md font-medium">{speech.title}</h2>}
         {speech.excerpt && (
-          <blockquote className="mt-8 space-y-4 font-display text-xl leading-relaxed italic md:text-2xl">
+          <blockquote className="mt-8 space-y-4 font-sans font-light text-xl leading-relaxed italic md:text-2xl">
             {speech.excerpt.map((paragraph) => (
               <p key={paragraph}>« {paragraph} »</p>
             ))}

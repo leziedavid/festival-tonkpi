@@ -40,7 +40,7 @@ function VideoPlayer({ video }: { video: Video }) {
     <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0" aria-label={`Lire la vidéo : ${video.title}`}>
       {poster && <Image src={poster} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-premium group-hover:scale-105" />}
       <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-kola-950/80 via-kola-950/20 to-transparent" />
-      <span aria-hidden className="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-ocre-400 text-kola-900 shadow-glow transition-transform group-hover:scale-110">
+      <span aria-hidden className="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-none bg-ocre-400 text-kola-900 shadow-glow transition-transform group-hover:scale-110">
         <Icon icon="solar:play-bold" className="ml-1 size-7" />
       </span>
     </button>

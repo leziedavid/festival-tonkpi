@@ -45,13 +45,13 @@ export function ProgrammeFormats({
               format.id === featuredId && "lg:col-span-2",
             )}
           >
-            <span className="flex size-12 items-center justify-center rounded-full bg-gold/15 text-gold">
+            <span className="flex size-12 items-center justify-center rounded-none bg-gold/15 text-gold">
               <Icon icon={format.icon} aria-hidden className="size-6" />
             </span>
-            <h3 className="mt-5 font-display text-2xl">{format.title}</h3>
+            <h3 className="mt-5 font-display text-3xl leading-none">{format.title}</h3>
             <ul className="mt-4 flex flex-wrap gap-2">
               {format.activities.map((activity) => (
-                <li key={activity} className="rounded-full border border-border px-3.5 py-1.5 text-sm text-foreground/85">
+                <li key={activity} className="rounded-none border border-border px-3.5 py-1.5 text-sm text-foreground/85">
                   {activity}
                 </li>
               ))}

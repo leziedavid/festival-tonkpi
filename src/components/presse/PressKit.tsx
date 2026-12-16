@@ -76,7 +76,7 @@ export function PressKit({
         {accreditation && (
           <aside id="accreditation" aria-labelledby="accreditation-title" className="scroll-mt-28 self-start rounded-2xl bg-card/70 p-7 backdrop-blur-sm md:p-8">
             <Icon icon="solar:card-2-linear" aria-hidden className="size-9 text-gold" />
-            <h3 id="accreditation-title" className="mt-5 font-display text-2xl">
+            <h3 id="accreditation-title" className="mt-5 font-display text-3xl leading-none">
               Accréditation presse
             </h3>
             <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted-foreground">{accreditation.description}</p>

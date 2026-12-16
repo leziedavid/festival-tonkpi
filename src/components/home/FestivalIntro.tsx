@@ -28,12 +28,12 @@ export function FestivalIntro({ mission, values, eyebrow, title, link, images = 
       <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <Reveal preset="fadeIn" className="relative order-last lg:order-first">
           <div className="grid grid-cols-5 gap-4">
-            <MediaImage image={images[0]} ratio="3/4" className="col-span-3 rounded-2xl" sizes="(min-width: 1024px) 30vw, 60vw" fallback={{ motif: "losanges" }} />
-            <MediaImage image={images[1]} ratio="3/4" className="col-span-2 mt-16 rounded-2xl" sizes="(min-width: 1024px) 20vw, 40vw" fallback={{ motif: "montagnes", from: "#00633c", to: "#04331f" }} />
+            <MediaImage image={images[0]} ratio="3/4" className="col-span-3" sizes="(min-width: 1024px) 30vw, 60vw" fallback={{ motif: "losanges" }} />
+            <MediaImage image={images[1]} ratio="3/4" className="col-span-2 mt-16" sizes="(min-width: 1024px) 20vw, 40vw" fallback={{ motif: "montagnes", from: "#00633c", to: "#04331f" }} />
           </div>
-          <div className="absolute -bottom-6 left-6 rounded-2xl bg-kola-900 px-6 py-4 text-kola-50 shadow-lift">
-            <p className="text-xs tracking-[0.25em] text-ocre-300 uppercase">Depuis</p>
-            <p className="font-display text-4xl">{foundedYear}</p>
+          <div className="tf-panel absolute -bottom-6 left-6 bg-brand px-6 py-4 text-white">
+            <p className="font-mono text-[10px] tracking-[0.14em] text-laterite-400 uppercase">Depuis</p>
+            <p className="font-display text-5xl leading-none">{foundedYear}</p>
           </div>
         </Reveal>
 
@@ -44,16 +44,22 @@ export function FestivalIntro({ mission, values, eyebrow, title, link, images = 
               <p key={paragraph}>{paragraph}</p>
             ))}
           </Reveal>
-          <RevealGroup as="ul" className="mt-10 grid gap-x-6 gap-y-7 sm:grid-cols-2">
-            {values.map((value) => (
-              <RevealItem as="li" key={value.title} className="flex gap-4">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-gold">
-                  <Icon icon={value.icon} aria-hidden className="size-5" />
+          <RevealGroup as="ul" className="mt-10 grid border-t border-l border-border sm:grid-cols-2">
+            {values.map((value, index) => (
+              <RevealItem
+                as="li"
+                key={value.title}
+                className="group relative flex flex-col gap-3 overflow-hidden border-r border-b border-border p-6 transition-colors duration-500 hover:bg-[var(--color-sable)] dark:hover:bg-white/5"
+              >
+                <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-laterite-400 transition-transform duration-500 group-hover:scale-x-100" />
+                <span className="flex items-start justify-between">
+                  <span aria-hidden className="font-display text-5xl leading-none text-laterite-400/35 transition-colors duration-500 group-hover:text-laterite-400">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <Icon icon={value.icon} aria-hidden className="size-5 text-muted-foreground" />
                 </span>
-                <span>
-                  <span className="block font-display text-lg">{value.title}</span>
-                  <span className="mt-1 block text-sm text-muted-foreground">{value.description}</span>
-                </span>
+                <span className="block font-display text-2xl leading-none heading-color uppercase">{value.title}</span>
+                <span className="block text-sm leading-relaxed text-muted-foreground">{value.description}</span>
               </RevealItem>
             ))}
           </RevealGroup>

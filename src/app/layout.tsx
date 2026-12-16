@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { siteConfig } from "@/config/site";
-import { fontDisplay, fontSans } from "@/lib/fonts";
+import { fontDisplay, fontMono } from "@/lib/fonts";
 import { IconRegistry } from "@/lib/icons/registry";
 import { buildMetadata, organizationJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -38,7 +38,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const cta = navigation.find((item) => item.highlight);
 
   return (
-    <html lang="fr" className={`${fontSans.variable} ${fontDisplay.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="fr" className={`${fontMono.variable} ${fontDisplay.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Thème clair/sombre posé avant l'affichage (pas de flash). */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

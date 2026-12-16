@@ -57,7 +57,7 @@ export function CultureHighlights({ topics, eyebrow, title, description, link, b
               <div aria-hidden className="scrim-bottom absolute inset-0" />
               <div className="absolute inset-x-0 bottom-0 p-6">
                 <Icon icon={topic.icon} aria-hidden className="size-7 text-ocre-300" />
-                <h3 className="mt-3 font-display text-2xl text-kola-50">
+                <h3 className="mt-3 font-display text-3xl leading-none text-kola-50">
                   <AppLink href={`${basePath}#${topic.key}`} className="after:absolute after:inset-0">
                     {topic.title}
                   </AppLink>

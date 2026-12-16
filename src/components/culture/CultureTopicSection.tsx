@@ -28,7 +28,7 @@ export function CultureTopicSection({ topic, reverse = false, motif = "losanges"
             className="rounded-2xl"
             fallback={{ motif, from: "#33241a", to: "#120b07" }}
           />
-          <span className="absolute -bottom-5 left-6 flex size-14 items-center justify-center rounded-full bg-kola-900 text-ocre-300 shadow-lift">
+          <span className="absolute -bottom-5 left-6 flex size-14 items-center justify-center rounded-none bg-kola-900 text-ocre-300 shadow-lift">
             <Icon icon={topic.icon} aria-hidden className="size-7" />
           </span>
           {others.length > 0 && (
@@ -52,7 +52,7 @@ export function CultureTopicSection({ topic, reverse = false, motif = "losanges"
           {topic.highlights && topic.highlights.length > 0 && (
             <ul className="mt-6 flex flex-wrap gap-2">
               {topic.highlights.map((item) => (
-                <li key={item} className="rounded-full border border-border bg-card px-3.5 py-1.5 text-sm">
+                <li key={item} className="rounded-none border border-border bg-card px-3.5 py-1.5 text-sm">
                   {item}
                 </li>
               ))}

@@ -5,13 +5,13 @@ import { Slot } from "radix-ui"
 
 /* Pastilles : thèmes, statuts, catégories. */
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full border border-transparent px-3 py-1 text-xs font-semibold whitespace-nowrap transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>svg]:pointer-events-none [&>svg]:size-3.5",
+  "inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-none border border-transparent px-2.5 py-1 font-mono text-[10px] font-normal tracking-[0.1em] whitespace-nowrap uppercase transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-ring/50 [&>svg]:pointer-events-none [&>svg]:size-3.5",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground [a&]:hover:bg-primary/90",
         secondary: "bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90",
-        gold: "bg-ocre-100 text-ocre-700",
+        gold: "bg-laterite-50 text-laterite-700",
         forest: "bg-foret-100 text-foret-700",
         indigo: "bg-indigo-100 text-indigo-700",
         laterite: "bg-laterite-100 text-laterite-700",

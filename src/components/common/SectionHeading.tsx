@@ -4,8 +4,8 @@ import { Eyebrow } from "./Eyebrow";
 import { Reveal } from "./Reveal";
 
 const SIZES = {
-  sm: "text-display-sm",
-  md: "text-display-md",
+  sm: "text-display-md",
+  md: "text-display-lg",
   lg: "text-display-lg",
   xl: "text-display-xl",
 } as const;
@@ -51,11 +51,11 @@ export function SectionHeading({
       )}
     >
       <div className={cn("flex max-w-3xl flex-col gap-4", centered && "items-center")}>
-        {eyebrow && <Eyebrow align={align}>{eyebrow}</Eyebrow>}
-        <Heading id={id} className={cn(SIZES[size], "font-medium")}>
+        {eyebrow && <Eyebrow align={align} numbered>{eyebrow}</Eyebrow>}
+        <Heading id={id} className={cn(SIZES[size], "heading-color")}>
           {title}
         </Heading>
-        {description && <p className="text-lead text-muted-foreground">{description}</p>}
+        {description && <p className="max-w-xl text-[15px] leading-relaxed text-muted-foreground">{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </Wrapper>

@@ -69,7 +69,7 @@ export function BusinessForum({
             {sectors.map((sector) => (
               <RevealItem as="li" key={sector.id} className="rounded-2xl border border-border bg-card p-6">
                 <Icon icon={sector.icon} aria-hidden className="size-8 text-gold" />
-                <h3 className="mt-4 font-display text-xl">{sector.name}</h3>
+                <h3 className="mt-4 font-display text-[1.75rem] leading-none">{sector.name}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{sector.description}</p>
                 <StatusBadge status={sector.status} className="mt-3" />
               </RevealItem>

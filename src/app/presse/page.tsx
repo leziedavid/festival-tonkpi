@@ -65,7 +65,7 @@ export default async function PressPage() {
               <li key={item.href}>
                 <AppLink
                   href={item.href}
-                  className="inline-flex rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-gold hover:text-gold"
+                  className="inline-flex border border-border px-4 py-2 font-mono text-[11px] tracking-[0.1em] uppercase transition-colors hover:border-gold hover:text-gold"
                 >
                   {item.label}
                 </AppLink>
@@ -107,7 +107,7 @@ export default async function PressPage() {
             {outlets.map(({ outlet, count, years }) => (
               <li
                 key={outlet}
-                className="flex items-center gap-3 rounded-full border border-border bg-card px-5 py-2.5"
+                className="flex items-center gap-3 border border-border bg-card px-5 py-2.5"
               >
                 <span className="font-display text-lg">{outlet}</span>
                 <span className="text-xs text-muted-foreground">

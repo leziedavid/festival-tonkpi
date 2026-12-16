@@ -1,16 +1,17 @@
-import { Fraunces, Manrope } from "next/font/google";
+import { Bebas_Neue, Space_Mono } from "next/font/google";
 
-/** Police de titres : serif expressive, pour le prestige et le patrimoine. */
-export const fontDisplay = Fraunces({
+/** Police de titres : capitales condensées (Bebas Neue), toujours en majuscules. */
+export const fontDisplay = Bebas_Neue({
   subsets: ["latin"],
+  weight: "400",
   variable: "--font-display",
   display: "swap",
-  // Axe de graisse uniquement : les axes SOFT/opsz alourdissaient le fichier (LCP mobile).
 });
 
-/** Police de texte : sans-serif moderne et très lisible. */
-export const fontSans = Manrope({
+/** Police « interface » : sur-titres, menu, boutons, chapeaux (Space Mono, majuscules espacées). */
+export const fontMono = Space_Mono({
   subsets: ["latin"],
-  variable: "--font-sans",
+  weight: ["400", "700"],
+  variable: "--font-mono",
   display: "swap",
 });

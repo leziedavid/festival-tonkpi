@@ -35,7 +35,7 @@ export function SpeakerCard({ speaker }: { speaker: Speaker }) {
         fallback={{ motif: "points", label: initials(speaker.name) }}
       />
       <p className="eyebrow mt-4">{ROLE_LABELS[speaker.role]}</p>
-      <h3 className="mt-1.5 font-display text-xl">{speaker.name}</h3>
+      <h3 className="mt-1.5 font-display text-[1.75rem] leading-none">{speaker.name}</h3>
       {(speaker.title || speaker.organization) && (
         <p className="mt-1 text-sm text-muted-foreground">{[speaker.title, speaker.organization].filter(Boolean).join(" · ")}</p>
       )}

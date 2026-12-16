@@ -40,7 +40,7 @@ export function ForumHistory({
         {showUpcoming && (
           <RevealItem as="li" className="flex flex-col rounded-2xl border border-dashed border-gold/60 bg-card p-6 md:p-7">
             <p className="font-display text-5xl text-gold">{upcomingYear}</p>
-            <h3 className="mt-4 font-display text-xl">Prochain forum</h3>
+            <h3 className="mt-4 font-display text-[1.75rem] leading-none">Prochain forum</h3>
             <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
               <Icon icon="solar:hourglass-line-linear" aria-hidden className="size-4 text-gold" />
               Thématiques et intervenants à venir
@@ -50,7 +50,7 @@ export function ForumHistory({
         {sorted.map((forum) => (
           <RevealItem as="li" key={forum.id} className="group relative flex flex-col rounded-2xl bg-card p-6 shadow-soft transition-shadow hover:shadow-lift md:p-7">
             <p className="font-display text-5xl text-primary">{forum.editionYear}</p>
-            <h3 className="mt-4 font-display text-xl">
+            <h3 className="mt-4 font-display text-[1.75rem] leading-none">
               <AppLink href={`${editionBasePath}/${forum.editionYear}`} className="after:absolute after:inset-0">
                 « {forum.title} »
               </AppLink>

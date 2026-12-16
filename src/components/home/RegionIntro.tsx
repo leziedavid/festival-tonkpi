@@ -2,7 +2,6 @@ import { Icon } from "@iconify/react";
 import { AppLink } from "@/components/common/AppLink";
 import { Container } from "@/components/common/Container";
 import { MotifPattern } from "@/components/common/Motif";
-import { Mountains } from "@/components/common/Mountains";
 import { Reveal, RevealGroup, RevealItem } from "@/components/common/Reveal";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Button } from "@/components/ui/button";
@@ -53,7 +52,6 @@ export function RegionIntro({ region, eyebrow, title, link, hidden, id = "tonkpi
           </RevealGroup>
         </div>
       </Container>
-      <Mountains className="h-28 text-foret-900 md:h-48" />
     </section>
   );
 }

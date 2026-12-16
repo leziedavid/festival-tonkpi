@@ -54,18 +54,18 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <Button
       type="button"
-      variant="glass"
+      variant="ghost"
       size="icon-sm"
       onClick={toggle}
       aria-label={isDark ? "Passer en mode clair" : "Passer en mode sombre"}
       aria-pressed={theme === null ? undefined : isDark}
-      className={cn("shrink-0", className)}
+      className={cn("shrink-0 border-0 text-current hover:bg-current/10", className)}
     >
       <Icon
         key={theme ?? "init"}
         icon={isDark ? "solar:moon-bold-duotone" : "solar:sun-bold-duotone"}
         aria-hidden
-        className={cn("size-5 animate-in zoom-in duration-300", isDark ? "text-ocre-200" : "text-ocre-300")}
+        className={cn("size-5 animate-in zoom-in duration-300", isDark ? "text-ocre-200" : "text-laterite-400")}
       />
     </Button>
   );

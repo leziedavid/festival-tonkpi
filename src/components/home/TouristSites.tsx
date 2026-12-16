@@ -66,7 +66,7 @@ export function TouristSites({ sites, eyebrow, title, description, link, limit, 
                     <Icon icon={kind.icon} aria-hidden className="size-4" />
                     {kind.label} · {site.locality}
                   </p>
-                  <h3 className={i === 0 ? "mt-2 text-display-md text-kola-50" : "mt-2 font-display text-2xl text-kola-50"}>{site.name}</h3>
+                  <h3 className={i === 0 ? "mt-2 text-display-md text-kola-50" : "mt-2 font-display text-3xl leading-none text-kola-50"}>{site.name}</h3>
                   <p className="mt-2 max-w-md text-sm text-kola-200">{site.description}</p>
                 </div>
               </article>

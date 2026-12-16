@@ -47,6 +47,8 @@ export interface HomeContent {
     primaryCta: Link;
     secondaryCta: Link;
   };
+  /** Mots du bandeau défilant sous le hero. */
+  marquee: string[];
   /** Rubriques Culture Dan mises en avant. */
   featuredCultureTopics: CultureTopicKey[];
   cta: { eyebrow: string; title: string; description: string; primary: Link; secondary: Link };

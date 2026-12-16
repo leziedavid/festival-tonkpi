@@ -27,7 +27,7 @@
   /* « indigo » : désormais le vert vif du drapeau ivoirien (#009E60), aucun bleu. */
   /* Palette fidèle au drapeau ivoirien : « laterite » = orange, « kola » = verts profonds et blancs chauds, plus aucun brun. */
   /* Kola : neutres chauds (texte, fonds sombres) */
-  --color-kola-50: #fbfaf6;
+  --color-kola-50: #faf9f5;
   --color-kola-100: #f1f2ec;
   --color-kola-200: #e2e5dc;
   --color-kola-300: #c9d3cb;
@@ -38,6 +38,12 @@
   --color-kola-800: #0f2c1f;
   --color-kola-900: #072619;
   --color-kola-950: #041a11;
+
+  /* Vert de marque : aplats, titres et boutons pleins (rôle du violet de la maquette de référence). */
+  --color-brand: #034a2e;
+  --color-brand-deep: #02331f;
+  /* Fond « sable » : crème légèrement teinté de vert. */
+  --color-sable: #f1f4ef;
 
   /* Latérite : couleur principale */
   --color-laterite-50: #fff4e6;
@@ -87,23 +93,24 @@
   --color-indigo-800: #034a2e;
   --color-indigo-900: #04331f;
 
-  /* Typographie : échelle fluide (mobile → desktop) */
-  --text-display-2xl: clamp(3rem, 2rem + 5vw, 6.5rem);
-  --text-display-2xl--line-height: 0.95;
-  --text-display-2xl--letter-spacing: -0.03em;
-  --text-display-xl: clamp(2.5rem, 1.8rem + 3.5vw, 4.75rem);
-  --text-display-xl--line-height: 1;
-  --text-display-xl--letter-spacing: -0.025em;
-  --text-display-lg: clamp(2rem, 1.5rem + 2.4vw, 3.5rem);
-  --text-display-lg--line-height: 1.05;
-  --text-display-lg--letter-spacing: -0.02em;
-  --text-display-md: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
-  --text-display-md--line-height: 1.1;
-  --text-display-md--letter-spacing: -0.015em;
-  --text-display-sm: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
-  --text-display-sm--line-height: 1.2;
-  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-  --text-lead--line-height: 1.65;
+  /* Typographie : capitales condensées, interlignage serré (0,92), échelle fluide */
+  --text-display-2xl: clamp(3.2rem, 1.6rem + 5.4vw, 6.4rem);
+  --text-display-2xl--line-height: 0.92;
+  --text-display-2xl--letter-spacing: 0.005em;
+  --text-display-xl: clamp(3rem, 1.6rem + 5vw, 5.75rem);
+  --text-display-xl--line-height: 0.92;
+  --text-display-xl--letter-spacing: 0.01em;
+  --text-display-lg: clamp(2.6rem, 1.4rem + 4.4vw, 5rem);
+  --text-display-lg--line-height: 0.92;
+  --text-display-lg--letter-spacing: 0.01em;
+  --text-display-md: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --text-display-md--line-height: 0.95;
+  --text-display-md--letter-spacing: 0.01em;
+  --text-display-sm: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  --text-display-sm--line-height: 1;
+  --text-display-sm--letter-spacing: 0.01em;
+  --text-lead: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --text-lead--line-height: 1.7;
 
   /* Courbes et durées d'animation */
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
@@ -123,24 +130,28 @@
 
 /* ---------- Jetons sémantiques (shadcn/ui) : ton clair par défaut ---------- */
 :root {
-  --radius: 0.75rem;
+  --radius: 0rem;
 
   --background: var(--color-kola-50);
   --foreground: var(--color-kola-900);
   --card: #ffffff;
   --card-foreground: var(--color-kola-900);
+  /* Couleur des grands titres (vert de marque sur fond clair). */
+  --heading: var(--color-brand);
+  /* Sur-titres, numéros, filets : orange du drapeau. */
+  --eyebrow: var(--color-laterite-400);
   --popover: #ffffff;
   --popover-foreground: var(--color-kola-900);
-  --primary: var(--color-laterite-500);
-  --primary-foreground: var(--color-kola-50);
+  --primary: var(--color-brand);
+  --primary-foreground: #ffffff;
   --secondary: var(--color-kola-100);
   --secondary-foreground: var(--color-kola-900);
   --muted: var(--color-kola-100);
-  --muted-foreground: var(--color-kola-500);
+  --muted-foreground: #5f6b64;
   --accent: var(--color-ocre-100);
   --accent-foreground: var(--color-kola-900);
   /* Or « texte » : version foncée lisible sur fond clair */
-  --gold: var(--color-ocre-600);
+  --gold: var(--color-laterite-500);
   --gold-bright: var(--color-ocre-400);
   --destructive: #b42318;
   --border: color-mix(in oklab, var(--color-kola-900) 12%, transparent);
@@ -180,11 +191,13 @@
   --border: rgb(255 255 255 / 0.1);
   --input: rgb(255 255 255 / 0.15);
   --page: #232323;
+  --heading: #f2f2f2;
 }
 
 @theme inline {
-  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display), ui-serif, Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-display), "Bebas Neue", Impact, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -214,11 +227,14 @@
   --color-edition-surface-foreground: var(--edition-surface-foreground);
   --color-page: var(--page);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 10px);
+  /* Angles droits partout (seuls rounded-full et les avatars restent ronds). */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
 }
 
 /* ---------- Tons de section ---------- */
@@ -228,7 +244,7 @@
     --background: var(--color-kola-50);
   }
   .tone-sand {
-    --background: var(--color-kola-100);
+    --background: var(--color-sable);
     --muted: var(--color-kola-200);
   }
   .tone-white {
@@ -248,27 +264,37 @@
     --secondary-foreground: var(--color-kola-50);
     --accent: color-mix(in oklab, var(--color-ocre-400) 18%, transparent);
     --accent-foreground: var(--color-kola-50);
-    --gold: var(--color-ocre-400);
+    --gold: var(--color-laterite-400);
     --border: color-mix(in oklab, var(--color-kola-50) 16%, transparent);
     --input: color-mix(in oklab, var(--color-kola-50) 24%, transparent);
-    --primary: var(--color-ocre-400);
-    --primary-foreground: var(--color-kola-900);
+    --primary: #ffffff;
+    --primary-foreground: var(--color-brand);
+    --heading: #ffffff;
+  }
+  /* Aplats « panneau » : vert de marque avec halo lumineux en haut à gauche. */
+  .tone-dark,
+  .tone-forest,
+  .tone-indigo,
+  .tf-panel {
+    background-image:
+      radial-gradient(110% 80% at 12% 8%, rgb(255 255 255 / 0.14), transparent 60%),
+      linear-gradient(165deg, transparent 35%, rgb(1 20 12 / 0.35));
   }
   .tone-dark {
-    --background: var(--color-kola-900);
+    --background: var(--color-brand);
   }
   /* Vert profond et pur, comme le pied de page : texte blanc, accents vert vif du drapeau. */
   .tone-forest,
   .tone-indigo {
-    --background: var(--color-kola-900);
+    --background: var(--color-brand);
     --foreground: #ffffff;
-    --card: #0b3a24;
+    --card: rgb(255 255 255 / 0.06);
     --card-foreground: #ffffff;
     --muted-foreground: color-mix(in oklab, #ffffff 85%, transparent);
-    --gold: var(--color-indigo-300);
+    --gold: var(--color-laterite-400);
     --border: color-mix(in oklab, var(--color-indigo-400) 35%, transparent);
-    --primary: var(--color-indigo-300);
-    --primary-foreground: var(--color-kola-900);
+    --primary: #ffffff;
+    --primary-foreground: var(--color-brand);
   }
   /* Orange pur du drapeau (#F77F00) : texte blanc, boutons blancs. */
   .tone-laterite {
@@ -305,8 +331,8 @@
     --muted: #333333;
     --muted-foreground: #a3a3a3;
   }
-  .dark .tone-dark {
-    --background: #1a1a1a;
+  .dark .tone-sand {
+    --heading: #f2f2f2;
   }
 }
 
@@ -329,6 +355,15 @@
   h3,
   h4 {
     @apply font-display text-balance;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 0.95;
+    font-synthesis: none;
+  }
+  /* Numérotation automatique des sur-titres de section : 01, 02, 03… */
+  main {
+    counter-reset: tf-section;
   }
   p {
     text-wrap: pretty;
@@ -360,8 +395,75 @@
 
 /* Petit libellé au-dessus des titres */
 @utility eyebrow {
-  @apply font-sans text-[0.8125rem] font-semibold tracking-[0.08em] uppercase;
-  color: var(--gold);
+  @apply font-mono text-[11px] leading-[1.6] font-normal tracking-[0.12em] uppercase;
+  color: var(--eyebrow);
+}
+
+/* Numéro de section (« 01 ») incrémenté automatiquement dans chaque <main>. */
+@utility tf-counter {
+  &::before {
+    counter-increment: tf-section;
+    content: counter(tf-section, decimal-leading-zero);
+  }
+}
+
+/* Texte « interface » : menu, chapeaux, mentions (Space Mono en capitales espacées). */
+@utility tf-mono {
+  @apply font-mono uppercase tracking-[0.06em];
+}
+
+/* Couleur des grands titres selon le ton de section. */
+@utility heading-color {
+  color: var(--heading);
+}
+
+/* Carte à bordure fine : liseré orange et légère élévation au survol. */
+@utility tf-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  transition:
+    border-color 0.35s,
+    transform 0.35s,
+    box-shadow 0.35s;
+  &:hover {
+    border-color: color-mix(in oklab, var(--color-laterite-400) 55%, transparent);
+    transform: translateY(-3px);
+    box-shadow: 0 24px 48px -32px rgb(2 51 31 / 0.45);
+  }
+}
+
+/* Champ de formulaire souligné, sans cadre. */
+@utility tf-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.8rem 0;
+  font-size: 0.95rem;
+  color: var(--foreground);
+  outline: none;
+  transition: border-color 0.3s;
+  &::placeholder {
+    color: var(--muted-foreground);
+    opacity: 0.8;
+  }
+  &:focus {
+    border-bottom-color: var(--color-laterite-400);
+  }
+}
+
+/* Bandeau défilant horizontal. */
+@keyframes tf-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@utility animate-marquee {
+  animation: tf-marquee 40s linear infinite;
 }
 
 /* Texte doré en dégradé pour les grands titres sur fond sombre */
@@ -405,4 +507,27 @@
     rgb(4 26 17 / 0.55) 40%,
     rgb(4 26 17 / 0) 75%
   );
+}
+
+/* ---------- En-tête sur le hero d'accueil (coupé en deux) ---------- */
+/* Transparent tant qu'on n'a pas défilé : partie gauche blanche sur l'aplat vert,
+   actions vertes sur le fond crème (desktop) ou blanches (mobile, hero entièrement vert). */
+body:has([data-hero="split"]) .site-header[data-scrolled="false"] {
+  background-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body:has([data-hero="split"]) .site-header[data-scrolled="false"] .site-header-start {
+  color: #ffffff;
+}
+body:has([data-hero="split"]) .site-header[data-scrolled="false"] .site-header-end {
+  color: #ffffff;
+}
+@media (min-width: 64rem) {
+  body:has([data-hero="split"]) .site-header[data-scrolled="false"] .site-header-end {
+    color: var(--color-brand);
+  }
+  .dark body:has([data-hero="split"]) .site-header[data-scrolled="false"] .site-header-end {
+    color: var(--foreground);
+  }
 }

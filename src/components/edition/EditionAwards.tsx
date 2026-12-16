@@ -23,7 +23,7 @@ export function EditionAwards({ awards, title = "Palmarès", eyebrow = "Distinct
           <RevealItem as="li" key={award.id} className="rounded-2xl bg-card p-6 shadow-soft">
             <Icon icon="solar:cup-star-linear" aria-hidden className="size-8 text-gold" />
             {award.category && <p className="eyebrow mt-4">{award.category}</p>}
-            <h3 className="mt-2 font-display text-xl">{award.title}</h3>
+            <h3 className="mt-2 font-display text-[1.75rem] leading-none">{award.title}</h3>
             <p className="mt-1 font-semibold text-primary">{award.laureate}</p>
             {award.description && <p className="mt-3 text-sm text-muted-foreground">{award.description}</p>}
           </RevealItem>

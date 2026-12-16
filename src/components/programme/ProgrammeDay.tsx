@@ -48,7 +48,7 @@ export function ProgrammeDay({ day, categories, showHeader = true }: ProgrammeDa
                     </Badge>
                     {session.highlight && <Badge variant="gold">Temps fort</Badge>}
                   </div>
-                  <h4 className="mt-2.5 font-display text-xl">{session.title}</h4>
+                  <h4 className="mt-2.5 font-display text-[1.75rem] leading-none">{session.title}</h4>
                   {session.description && <p className="mt-1.5 text-sm text-muted-foreground">{session.description}</p>}
                   {session.venue && (
                     <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">

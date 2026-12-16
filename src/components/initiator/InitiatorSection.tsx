@@ -33,10 +33,10 @@ export function InitiatorSection({ initiator, eyebrow, title, link, detailed = f
             image={initiator.photo}
             ratio="4/5"
             sizes="(min-width: 1024px) 40vw, 100vw"
-            className="rounded-[1.75rem] shadow-lift"
+            className=" shadow-lift"
             fallback={{ motif: "losanges", from: "#33503f", to: "#072619" }}
           />
-          <span aria-hidden className="absolute -top-4 -left-4 -z-10 size-32 rounded-[1.75rem] border border-ocre-400/50" />
+          <span aria-hidden className="absolute -top-4 -left-4 -z-10 size-32 border border-ocre-400/50" />
         </Reveal>
 
         <div>
@@ -50,7 +50,7 @@ export function InitiatorSection({ initiator, eyebrow, title, link, detailed = f
           {initiator.quote && (
             <Reveal>
               <figure className="mt-8 border-l-2 border-ocre-400 pl-6">
-                <blockquote className="font-display text-2xl leading-snug italic">«&nbsp;{initiator.quote.text}&nbsp;»</blockquote>
+                <blockquote className="font-sans font-light text-2xl leading-snug italic">«&nbsp;{initiator.quote.text}&nbsp;»</blockquote>
                 <figcaption className="mt-3 text-sm text-muted-foreground">{initiator.quote.source.label}</figcaption>
               </figure>
             </Reveal>

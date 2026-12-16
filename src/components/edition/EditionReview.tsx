@@ -57,7 +57,7 @@ function TextBlock({ title, icon, paragraphs }: { title: string; icon: string; p
   if (!paragraphs?.length) return null;
   return (
     <Reveal>
-      <h3 className="flex items-center gap-2 font-display text-2xl">
+      <h3 className="flex items-center gap-2 font-display text-3xl leading-none">
         <Icon icon={icon} aria-hidden className="size-6 text-gold" />
         {title}
       </h3>

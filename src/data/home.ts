@@ -11,6 +11,7 @@ export const homeContent: HomeContent = {
     primaryCta: { label: "Participer", href: "/participer" },
     secondaryCta: { label: "Découvrir le festival", href: "/le-festival" },
   },
+  marquee: ["Masques Dan", "Danses", "Musique", "Artisanat", "Traditions", "Man · Tonkpi", "Arts et culture Dan"],
   featuredCultureTopics: ["masques", "danse", "musique", "traditions"],
   cta: {
     eyebrow: "Rejoignez-nous",

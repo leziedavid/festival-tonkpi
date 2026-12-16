@@ -71,12 +71,12 @@ export function Programme({
         </div>
       ) : (
         <Tabs defaultValue={days[0].id}>
-          <TabsList className="mb-8 h-auto w-full justify-start gap-2 overflow-x-auto rounded-full bg-transparent p-0">
+          <TabsList className="mb-8 h-auto w-full justify-start gap-2 overflow-x-auto rounded-none bg-transparent p-0">
             {days.map((day) => (
               <TabsTrigger
                 key={day.id}
                 value={day.id}
-                className="h-11 flex-none rounded-full border border-border px-6 data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                className="h-11 flex-none rounded-none border border-border px-6 data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
               >
                 <Icon icon="solar:calendar-linear" aria-hidden />
                 Jour {day.dayNumber}

@@ -68,7 +68,7 @@ export function Gallery({ items, limit, className }: GalleryProps) {
 
       <Dialog open={index !== null} onOpenChange={(open) => !open && setIndex(null)}>
         <DialogContent
-          className="max-w-[min(92vw,80rem)] border-none bg-kola-950 p-0 text-kola-50 sm:max-w-[min(92vw,80rem)] [&>button]:top-3 [&>button]:right-3 [&>button]:z-10 [&>button]:rounded-full [&>button]:bg-black/50 [&>button]:p-1.5 [&>button]:text-white"
+          className="max-w-[min(92vw,80rem)] border-none bg-kola-950 p-0 text-kola-50 sm:max-w-[min(92vw,80rem)] [&>button]:top-3 [&>button]:right-3 [&>button]:z-10 [&>button]:rounded-none [&>button]:bg-black/50 [&>button]:p-1.5 [&>button]:text-white"
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             thumbnails.current[lastIndex.current]?.focus();
@@ -93,13 +93,13 @@ export function Gallery({ items, limit, className }: GalleryProps) {
                   {current.image.credit && <span className="text-kola-300"> · © {current.image.credit}</span>}
                 </span>
                 <span className="flex shrink-0 items-center gap-2">
-                  <button type="button" onClick={() => go(-1)} aria-label="Image précédente" className="rounded-full p-2 hover:bg-white/10">
+                  <button type="button" onClick={() => go(-1)} aria-label="Image précédente" className="rounded-none p-2 hover:bg-white/10">
                     <Icon icon="solar:alt-arrow-left-linear" aria-hidden className="size-5" />
                   </button>
                   <span className="tabular-nums text-kola-300">
                     {index! + 1} / {visible.length}
                   </span>
-                  <button type="button" onClick={() => go(1)} aria-label="Image suivante" className="rounded-full p-2 hover:bg-white/10">
+                  <button type="button" onClick={() => go(1)} aria-label="Image suivante" className="rounded-none p-2 hover:bg-white/10">
                     <Icon icon="solar:alt-arrow-right-linear" aria-hidden className="size-5" />
                   </button>
                 </span>

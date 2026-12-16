@@ -27,8 +27,8 @@ export interface ContactProps {
   className?: string;
 }
 
-const field =
-  "w-full rounded-xl border border-input bg-card px-4 py-3 text-[0.9375rem] transition-colors placeholder:text-muted-foreground/70 focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 aria-[invalid=true]:border-destructive disabled:opacity-60";
+const field = "tf-input aria-[invalid=true]:border-destructive disabled:opacity-60";
+const label = "block font-mono text-[10.5px] tracking-[0.12em] text-muted-foreground uppercase";
 
 /** Message d'erreur d'un champ, relié par aria-describedby. */
 function FieldError({ id, message }: { id: string; message?: string }) {
@@ -72,52 +72,65 @@ export function Contact({ channels, subjects, defaultSubject, recipientEmail, cl
   const errorText = (name: string) => <FieldError id={errorId(name)} message={errors[name]} />;
 
   return (
-    <div className={cn("grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16", className)}>
-      <div>
+    <div className={cn("grid border border-border lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]", className)}>
+      <div className="tone-dark relative bg-background p-8 text-foreground md:p-12">
+        <p className="eyebrow mb-6 flex items-center gap-3 text-white/70">
+          <span aria-hidden className="h-px w-8 bg-current" />
+          Nous contacter
+        </p>
+        <p className="font-display text-[clamp(2.6rem,1.8rem+2.4vw,3.75rem)] leading-[0.95] text-white uppercase">
+          Écrivez au
+          <br />
+          comité
+        </p>
         {channels.length > 0 ? (
-          <ul className="space-y-5">
+          <ul className="mt-10 border-t border-white/15">
             {channels.map((channel) => (
-              <li key={channel.value} className="flex gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-muted text-gold">
-                  <Icon icon={CHANNEL_ICONS[channel.kind]} aria-hidden className="size-5" />
-                </span>
+              <li key={channel.value} className="flex gap-4 border-b border-white/15 py-5">
+                <Icon icon={CHANNEL_ICONS[channel.kind]} aria-hidden className="mt-1 size-5 shrink-0 text-white/80" />
                 <span>
-                  <span className="block text-sm text-muted-foreground">{channel.label}</span>
+                  <span className="block font-mono text-[10px] tracking-[0.12em] text-white/60 uppercase">{channel.label}</span>
                   {channel.href ? (
-                    <a href={channel.href} className="font-semibold hover:text-primary">
+                    <a href={channel.href} className="text-white hover:text-laterite-400">
                       {channel.value}
                     </a>
                   ) : (
-                    <span className="font-semibold">{channel.value}</span>
+                    <span className="text-white">{channel.value}</span>
                   )}
                 </span>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-muted-foreground">Les coordonnées officielles du comité d&apos;organisation seront publiées prochainement.</p>
+          <p className="mt-8 font-mono text-[11.5px] leading-[1.8] tracking-[0.04em] text-white/75 uppercase">
+            Les coordonnées officielles du comité d&apos;organisation seront publiées prochainement.
+          </p>
         )}
       </div>
 
-      <form noValidate onSubmit={handleSubmit} className="grid gap-5 rounded-2xl border border-border bg-card p-6 shadow-soft md:grid-cols-2 md:p-8" aria-describedby={disabled ? `${uid}-disabled` : undefined}>
+      <form noValidate onSubmit={handleSubmit} className="grid content-start gap-x-8 gap-y-7 bg-card p-8 md:grid-cols-2 md:p-12" aria-describedby={disabled ? `${uid}-disabled` : undefined}>
+        <div className="flex items-baseline justify-between gap-4 md:col-span-2">
+          <p className="font-display text-3xl heading-color uppercase">Envoyer un message</p>
+          <p className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">* obligatoire</p>
+        </div>
         {disabled && (
-          <p id={`${uid}-disabled`} className="flex items-start gap-2 rounded-xl bg-accent p-4 text-sm md:col-span-2">
-            <Icon icon="solar:info-circle-linear" aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
+          <p id={`${uid}-disabled`} className="flex items-start gap-2 border-l-2 border-laterite-400 bg-muted/60 p-4 text-sm md:col-span-2">
+            <Icon icon="solar:info-circle-linear" aria-hidden className="mt-0.5 size-4 shrink-0 text-laterite-400" />
             Le formulaire sera activé dès que l&apos;adresse officielle du comité sera configurée.
           </p>
         )}
         <div>
-          <label htmlFor={`${uid}-name`} className="mb-1.5 block text-sm font-semibold">Nom complet</label>
-          <input {...fieldProps("name")} autoComplete="name" className={field} />
+          <label htmlFor={`${uid}-name`} className={label}>Nom complet *</label>
+          <input {...fieldProps("name")} autoComplete="name" placeholder="Votre nom" className={field} />
           {errorText("name")}
         </div>
         <div>
-          <label htmlFor={`${uid}-email`} className="mb-1.5 block text-sm font-semibold">E-mail</label>
-          <input {...fieldProps("email")} type="email" autoComplete="email" className={field} />
+          <label htmlFor={`${uid}-email`} className={label}>E-mail *</label>
+          <input {...fieldProps("email")} type="email" autoComplete="email" placeholder="vous@exemple.com" className={field} />
           {errorText("email")}
         </div>
         <div className="md:col-span-2">
-          <label htmlFor={`${uid}-subject`} className="mb-1.5 block text-sm font-semibold">Objet</label>
+          <label htmlFor={`${uid}-subject`} className={label}>Objet</label>
           <select
             {...fieldProps("subject")}
             className={field}
@@ -129,14 +142,14 @@ export function Contact({ channels, subjects, defaultSubject, recipientEmail, cl
           </select>
         </div>
         <div className="md:col-span-2">
-          <label htmlFor={`${uid}-message`} className="mb-1.5 block text-sm font-semibold">Message</label>
-          <textarea {...fieldProps("message")} rows={5} className={field} />
+          <label htmlFor={`${uid}-message`} className={label}>Message *</label>
+          <textarea {...fieldProps("message")} rows={4} placeholder="Votre message…" className={field} />
           {errorText("message")}
         </div>
         <div className="md:col-span-2">
-          <Button type="submit" size="lg" disabled={disabled}>
-            <Icon icon="solar:plain-2-linear" aria-hidden />
+          <Button type="submit" disabled={disabled}>
             Envoyer le message
+            <Icon icon="solar:plain-2-linear" aria-hidden />
           </Button>
         </div>
       </form>

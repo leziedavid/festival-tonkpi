@@ -5,7 +5,7 @@ import { AppLink, CtaBanner, FAQ, SponsorGrid, Statistics, Testimonials } from "
 import { CurrentEdition } from "@/components/edition";
 import { ExhibitionGrid, fromArtisan, fromExhibition, fromVillage } from "@/components/exhibition";
 import { GallerySection } from "@/components/gallery";
-import { CultureHighlights, FestivalIntro, Hero, RegionIntro, TouristSites } from "@/components/home";
+import { CultureHighlights, FestivalIntro, Hero, Marquee, RegionIntro, TouristSites } from "@/components/home";
 import { InitiatorSection } from "@/components/initiator";
 import { ArticleList } from "@/components/presse";
 import { Programme } from "@/components/programme";
@@ -175,6 +175,7 @@ export default async function HomePage() {
           ...(edition.theme ? [{ icon: "solar:star-shine-linear", label: `Thème ${edition.year} : ${edition.theme}` }] : []),
         ]}
       />
+      <Marquee items={content.marquee} />
 
       {content.sections
         .filter((config) => config.enabled)

@@ -17,7 +17,7 @@ export function PressList({ articles, className }: PressListProps) {
       {articles.map((article) => {
         const body = (
           <>
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted text-gold">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-none bg-muted text-gold">
               <Icon icon="solar:document-text-linear" aria-hidden className="size-5" />
             </span>
             <span className="flex-1">

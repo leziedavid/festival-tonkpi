@@ -29,7 +29,7 @@ export function EditionCard({ edition, basePath = "/editions" }: EditionCardProp
         <div className="flex flex-1 flex-col p-6">
           <FlagStripe className="mb-4 w-14" />
           <p className="eyebrow"><OrdinalText text={editionLabel(edition.number)} /></p>
-          <h3 className="mt-2 font-display text-2xl">
+          <h3 className="mt-2 font-display text-3xl leading-none">
             <AppLink href={`${basePath}/${edition.slug}`} className="after:absolute after:inset-0">
               {edition.theme ?? `Édition ${edition.year}`}
             </AppLink>

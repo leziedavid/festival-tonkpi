@@ -40,7 +40,7 @@ export default async function ParticipatePage() {
               <li key={option.id}>
                 <AppLink
                   href={`#${option.id}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:border-gold hover:text-gold"
+                  className="inline-flex items-center gap-2 border border-border px-4 py-2 font-mono text-[11px] tracking-[0.1em] uppercase transition-colors hover:border-gold hover:text-gold"
                 >
                   <Icon icon={option.icon} aria-hidden className="size-4" />
                   {option.title}

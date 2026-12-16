@@ -41,7 +41,7 @@ export function PressEditionReviews({ reviews }: PressEditionReviewsProps) {
                 </div>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {review.keyFacts.map((fact) => (
-                    <li key={fact} className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3.5 py-1.5 text-sm">
+                    <li key={fact} className="inline-flex items-center gap-2 rounded-none border border-border bg-background/60 px-3.5 py-1.5 text-sm">
                       <Icon icon="solar:star-shine-linear" aria-hidden className="size-4 text-gold" />
                       {fact}
                     </li>

@@ -35,8 +35,8 @@ interface LogoProps {
   className?: string;
   /** Affiche la signature « Festival des Arts et de la Culture Dan ». */
   withTagline?: boolean;
-  /** `light` : texte crème pour fonds sombres. */
-  tone?: "dark" | "light";
+  /** `light` : texte crème pour fonds sombres ; `current` : couleur du parent. */
+  tone?: "dark" | "light" | "current";
 }
 
 /** Logotype : emblème et nom du festival. */
@@ -45,18 +45,18 @@ export function Logo({ className, withTagline = false, tone = "dark" }: LogoProp
     <span
       className={cn(
         "inline-flex items-center gap-3",
-        tone === "light" ? "text-kola-50" : "text-kola-900",
+        tone === "light" ? "text-kola-50" : tone === "dark" ? "text-brand" : "text-current",
         className,
       )}
     >
       <Emblem className="size-10 shrink-0 md:size-11" />
       <span className="flex flex-col leading-none">
-        <span className="text-[0.625rem] font-semibold tracking-[0.32em] uppercase opacity-80">Festival</span>
-        <span className="font-display text-xl font-medium tracking-tight md:text-[1.375rem]">
+        <span className="font-mono text-[0.5625rem] tracking-[0.32em] uppercase opacity-80">Festival</span>
+        <span className="mt-0.5 font-display text-[1.6rem] leading-none tracking-[0.01em] uppercase md:text-[1.75rem]">
           Tonkpi Nihidaley
         </span>
         {withTagline && (
-          <span className="mt-1 text-[0.6875rem] tracking-wide opacity-75">
+          <span className="mt-1.5 font-mono text-[0.625rem] tracking-[0.12em] uppercase opacity-75">
             Arts et Culture Dan
           </span>
         )}

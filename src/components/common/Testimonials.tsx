@@ -10,7 +10,7 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
     <figure className="flex h-full flex-col rounded-2xl border border-border bg-card p-7 md:p-8">
       <Icon icon="solar:chat-square-like-linear" aria-hidden className="size-8 text-gold" />
-      <blockquote className="mt-5 flex-1 font-display text-xl leading-snug">« {testimonial.quote} »</blockquote>
+      <blockquote className="mt-5 flex-1 font-sans font-light text-xl leading-snug">« {testimonial.quote} »</blockquote>
       <figcaption className="mt-6 flex items-center gap-3">
         {testimonial.photo && (
           <MediaImage image={testimonial.photo} ratio="1/1" sizes="48px" className="size-12 shrink-0 rounded-full" />

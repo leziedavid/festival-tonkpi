@@ -104,7 +104,7 @@ export function EditionChronicle({
               <li key={entry.id} className="shrink-0">
                 <a
                   href={`#${entry.id}`}
-                  className="flex items-center gap-2.5 rounded-full border border-border px-3.5 py-2 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:border-primary hover:text-foreground lg:rounded-lg lg:border-transparent lg:px-3"
+                  className="flex items-center gap-2.5 rounded-none border border-border px-3.5 py-2 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:border-primary hover:text-foreground lg:rounded-lg lg:border-transparent lg:px-3"
                 >
                   <Icon
                     icon={entry.icon}
@@ -139,10 +139,10 @@ function ChronicleBlock({ section }: { section: ChronicleSectionView }) {
     >
       <Reveal>
         <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <span className="flex size-11 items-center justify-center rounded-none bg-primary/10 text-primary">
             <Icon icon={icon} aria-hidden className="size-5" />
           </span>
-          <h3 id={`${id}-title`} className="font-display text-2xl md:text-3xl">
+          <h3 id={`${id}-title`} className="font-display text-3xl leading-none md:text-3xl">
             {title}
           </h3>
           <BasisBadge basis={section.basis} />
@@ -178,7 +178,7 @@ function ChronicleBlock({ section }: { section: ChronicleSectionView }) {
               <li key={moment.label} className="relative">
                 <span
                   aria-hidden
-                  className="absolute top-1.5 -left-[1.95rem] size-3.5 rounded-full border-2 border-primary bg-background"
+                  className="absolute top-1.5 -left-[1.95rem] size-3.5 rounded-none border-2 border-primary bg-background"
                 />
                 <p className="flex flex-wrap items-center gap-2 font-display text-lg text-foreground">
                   {moment.label}
@@ -232,7 +232,7 @@ function BasisBadge({ basis }: { basis: ChronicleBasis }) {
   return (
     <span
       title="Texte rédigé pour le site à partir de l'esprit du festival, à compléter par le comité d'organisation."
-      className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-border px-2.5 py-0.5 text-xs text-muted-foreground"
+      className="inline-flex items-center gap-1.5 rounded-none border border-dashed border-border px-2.5 py-0.5 text-xs text-muted-foreground"
     >
       <Icon
         icon="solar:pen-new-square-linear"

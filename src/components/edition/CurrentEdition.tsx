@@ -29,7 +29,7 @@ export function CurrentEdition({ edition, eyebrow = "Édition en cours", primary
     <EditionThemeScope theme={identity.theme}>
       <section id="edition-en-cours" aria-labelledby="edition-en-cours-title" className="py-16 md:py-24">
         <Container>
-          <Reveal preset="scaleIn" className="tone-edition relative isolate overflow-hidden rounded-[2rem] bg-background text-foreground">
+          <Reveal preset="scaleIn" className="tone-edition relative isolate overflow-hidden bg-background text-foreground">
             <MotifPattern variant={identity.theme.motif} fade="radial" color={identity.theme.accent} className="-z-10 opacity-[0.09]" />
             <div className="grid gap-10 p-8 md:p-14 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-16 lg:p-20">
               <p aria-hidden className="font-display text-[clamp(5rem,16vw,11rem)] leading-[0.85] font-medium text-edition-accent">

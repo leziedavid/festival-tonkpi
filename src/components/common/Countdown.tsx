@@ -61,15 +61,15 @@ export function Countdown({
 
   if (!target) {
     return (
-      <div className={cn("inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm backdrop-blur-md", className)}>
-        <span className="size-2 rounded-full bg-ocre-400 motion-safe:animate-pulse" aria-hidden />
+      <div className={cn("inline-flex items-center gap-3 border border-white/30 px-5 py-2.5 font-mono text-[11px] tracking-[0.12em] uppercase", className)}>
+        <span className="size-2 bg-laterite-400 motion-safe:animate-pulse" aria-hidden />
         {pendingLabel}
       </div>
     );
   }
 
   if (remaining === null) {
-    return <p className={cn("font-display text-display-sm text-ocre-300", className)}>{endedLabel}</p>;
+    return <p className={cn("font-display text-display-sm text-laterite-400", className)}>{endedLabel}</p>;
   }
 
   return (
@@ -82,19 +82,19 @@ export function Countdown({
               key={unit.key}
               aria-hidden
               className={cn(
-                "flex flex-col items-center rounded-xl border border-white/15 bg-white/[0.06] backdrop-blur-md",
+                "flex flex-col items-center border border-white/20",
                 size === "lg" ? "min-w-[4.25rem] px-3 py-3 sm:min-w-[5.5rem] sm:py-4" : "min-w-14 px-2 py-2",
               )}
             >
               <span className={cn("font-display tabular-nums leading-none", size === "lg" ? "text-3xl sm:text-5xl" : "text-2xl")}>
                 {value === undefined ? "--" : String(value).padStart(2, "0")}
               </span>
-              <span className="mt-1.5 text-[0.625rem] font-semibold tracking-[0.2em] text-kola-300 uppercase">{unit.label}</span>
+              <span className="mt-1.5 font-mono text-[0.5625rem] tracking-[0.14em] text-white/65 uppercase">{unit.label}</span>
             </div>
           );
         })}
       </div>
-      {caption && <p className="mt-3 text-sm text-kola-300">{caption}</p>}
+      {caption && <p className="mt-3 font-mono text-[11px] tracking-[0.08em] text-white/70 uppercase">{caption}</p>}
     </div>
   );
 }

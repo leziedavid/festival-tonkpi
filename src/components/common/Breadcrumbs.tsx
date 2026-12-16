@@ -19,7 +19,7 @@ interface BreadcrumbsProps {
 export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
   const all = [{ name: "Accueil", path: "/" }, ...items];
   return (
-    <nav aria-label="Fil d'Ariane" className={cn("text-sm", className)}>
+    <nav aria-label="Fil d'Ariane" className={cn("font-mono text-[11px] tracking-[0.1em] uppercase", className)}>
       <ol className="flex flex-wrap items-center gap-1.5 text-muted-foreground">
         {all.map((item, index) => {
           const isLast = index === all.length - 1;

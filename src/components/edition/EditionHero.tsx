@@ -4,7 +4,6 @@ import { Container } from "@/components/common/Container";
 import { EditionThemeScope } from "@/components/common/EditionThemeScope";
 import { MediaImage } from "@/components/common/MediaImage";
 import { FlagStripe, MotifPattern } from "@/components/common/Motif";
-import { Mountains } from "@/components/common/Mountains";
 import { StatusBadge } from "@/components/common/StatusBadge";
 import { Badge } from "@/components/ui/badge";
 import { editionLabel, formatDateRange } from "@/lib/format";
@@ -54,7 +53,7 @@ export function EditionHero({ edition, breadcrumbs }: EditionHeroProps) {
           </h1>
           {identity.slogan && (
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <p className="font-display text-display-sm text-foreground/85 italic">« {identity.slogan} »</p>
+              <p className="font-display text-display-sm text-foreground/85 uppercase">« {identity.slogan} »</p>
               {/* Un slogan non validé par le comité est signalé comme proposition. */}
               {!identity.sloganIsOfficial && <StatusBadge status="draft" showDraft label="Slogan proposé" />}
             </div>
@@ -78,7 +77,6 @@ export function EditionHero({ edition, breadcrumbs }: EditionHeroProps) {
             )}
           </ul>
         </Container>
-        <Mountains className="absolute inset-x-0 bottom-0 h-16 text-page md:h-24" />
       </header>
     </EditionThemeScope>
   );

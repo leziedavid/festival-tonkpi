@@ -101,7 +101,7 @@ export function ExhibitionGrid({ items, title, eyebrow, description, action, ton
                     <Icon icon={item.icon ?? "solar:star-shine-linear"} aria-hidden />
                     {item.label}
                   </Badge>
-                  <h3 className="mt-3 font-display text-xl">{item.title}</h3>
+                  <h3 className="mt-3 font-display text-[1.75rem] leading-none">{item.title}</h3>
                   {item.description && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>}
                   {item.years && item.years.length > 0 && (
                     <p className="mt-4 flex items-center gap-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">

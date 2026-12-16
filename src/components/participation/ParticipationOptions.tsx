@@ -38,10 +38,10 @@ export function ParticipationOptions({
           >
             {/* L'ancre est portée par un élément statique : RevealItem ne transmet pas d'id. */}
             <span id={option.id} aria-hidden className="absolute -top-28" />
-            <span className="flex size-12 items-center justify-center rounded-full bg-accent text-gold">
+            <span className="flex size-12 items-center justify-center rounded-none bg-accent text-gold">
               <Icon icon={option.icon} aria-hidden className="size-6" />
             </span>
-            <h3 className="mt-5 font-display text-2xl">
+            <h3 className="mt-5 font-display text-3xl leading-none">
               {option.cta ? (
                 <AppLink href={option.cta.href} className="after:absolute after:inset-0 after:rounded-2xl">
                   {option.title}
