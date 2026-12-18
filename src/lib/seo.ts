@@ -45,10 +45,11 @@ export function buildMetadata({
       url: path,
       title: fullTitle,
       description,
-      images: [{ url: image, width: 1200, height: 630, alt: fullTitle }],
+      images: [{ url: image, width: 1200, height: 630, alt: fullTitle, type: image.endsWith(".png") ? "image/png" : "image/jpeg" }],
     },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: [image] },
-    robots: noIndex ? { index: false, follow: false } : undefined,
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [{ url: image, alt: fullTitle }] },
+    // Sans noIndex, la clé est absente : la page garde les règles robots du layout racine.
+    ...(noIndex ? { robots: { index: false, follow: false } } : {}),
   };
 }
 

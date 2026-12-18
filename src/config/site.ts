@@ -23,9 +23,12 @@ export const siteConfig = {
   country: "Côte d'Ivoire",
   region: "Tonkpi",
   city: "Man",
+  /** Image de partage (1200 × 630), générée par scripts/organize-images.mjs depuis archives-photos/partage/. */
   ogImage: "/images/og/default.jpg",
   keywords: [
     "Festival Tonkpi Nihidaley",
+    "Tonkpi Nihidaley",
+    "Festival des Arts et de la Culture Dan",
     "culture Dan",
     "masques Dan",
     "Man",

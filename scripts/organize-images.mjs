@@ -165,7 +165,9 @@ for (const [target, id] of Object.entries(COPIES)) {
   mkdirSync(dirname(dest), { recursive: true });
   copyFileSync(await sourceOf(id), dest);
 }
-// 3. Image de partage (OpenGraph / Twitter) : 1200 × 630.
+// 3. Image de partage (OpenGraph / Twitter) : 1200 × 630, tirée de l'aperçu du site
+//    (archives-photos/partage/apercu-site.webp), recadrée à gauche pour garder le titre.
+const OG_SOURCE = join(ROOT, "..", "..", "archives-photos", "partage", "apercu-site.webp");
 mkdirSync(join(ROOT, "og"), { recursive: true });
-await sharp(g("2019-defile-masques")).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 82, mozjpeg: true }).toFile(join(ROOT, "og", "default.jpg"));
+await sharp(OG_SOURCE).resize(1200, 630, { fit: "cover", position: "left" }).jpeg({ quality: 86, mozjpeg: true }).toFile(join(ROOT, "og", "default.jpg"));
 console.log(`${Object.keys(COPIES).length} copies rangées, bénévoles et image de partage à jour.`);

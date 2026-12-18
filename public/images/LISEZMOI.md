@@ -19,7 +19,7 @@ image d'une rubrique sans toucher aux autres.
 | `patrimoine/` | Masques, villages et pagne Dan pour les expositions et la page Culture Dan (Wikimedia Commons) | Remplacer le fichier, mettre à jour `patrimoine/SOURCES.md` et le crédit dans `src/data/culture.ts` |
 | `initiator/portrait.jpg` | Portrait de l'initiateur | Remplacer (photo officielle attendue) |
 | `benevoles/<année>/` | Photos des bénévoles (section « Nos bénévoles » de la page Participer) | Déposer dans `gallery/<année>/` avec le nom `<année>-benevole-<n>.jpg`, puis relancer le script |
-| `og/default.jpg` | Image de partage sur les réseaux sociaux (1200 × 630) | Générée par le script |
+| `og/default.jpg` | Image de partage sur les réseaux sociaux (1200 × 630) | Remplacer `archives-photos/partage/apercu-site.webp`, puis relancer le script |
 | `artisans/`, `speakers/`, `sponsors/`, `partners/`, `news/` | En attente de contenus | — |
 
 ## Après un ajout ou un remplacement
@@ -32,7 +32,7 @@ Le script :
 1. optimise les photos trop lourdes de `gallery/` (1600 px max) et met l'original de côté dans `archives-photos/originaux/` ;
 2. recopie chaque photo de référence dans les dossiers des rubriques (liste `COPIES` du script) ;
 3. regroupe les photos de bénévoles dans `benevoles/<année>/` ;
-4. régénère l'image de partage `og/default.jpg`.
+4. régénère l'image de partage `og/default.jpg` depuis `archives-photos/partage/apercu-site.webp`.
 
 Crédits : chaque photo garde son crédit (média ou « Bénévoles du festival ») dans `src/data/photos.ts`.
 Les photos de presse restent soumises à l'accord des médias.
